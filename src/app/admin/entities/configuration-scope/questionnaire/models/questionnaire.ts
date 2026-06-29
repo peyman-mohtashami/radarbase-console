@@ -87,26 +87,28 @@ export interface RadarQuestion {
 
 export interface AppQuestion {
   id?: string;
-  field_name: string;
-  field_type: string;
-  required_field?: string;
-  field_label: Record<string, string>;
-  section_header?: Record<string, string>;
-  select_choices_or_calculations?: AppQuestionChoice[];
-  text_validation_type_or_show_slider_number?: string;
-  text_validation_min?: string;
-  text_validation_max?: string;
-  field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
-  field_note?: Record<string, string>;
-  range?: {min: number; max: number; step: number; labelLeft?: Record<string, string>; labelRight?: Record<string, string>};
-  matrix_group_name?: string;
-  matrix_ranking?: string;
-  branching_logic?: string;
+  name: string;
+  type: string;
+  required?: string;
+  title: AppLocalizedText; //Record<string, string>;
+  preTitle?: AppLocalizedText; //Record<string, string>;
+  subTitle?: AppLocalizedText; //Record<string, string>;
+  choices?: AppQuestionChoice[];
+  maxSelectedChoices?: number;
+  // text_validation_type_or_show_slider_number?: string;
+  minValue?: string;
+  maxValue?: string;
+  stepValue?: string;
+  annotation?: AppQuestionAnnotation;//{image: string; timer: {start: number; end: number;}; unit: string;};
+  range?: AppQuestionRange;//{min: number; max: number; step: number; labelLeft?: Record<string, string>; labelRight?: Record<string, string>};
+  // matrix_group_name?: string;
+  // matrix_ranking?: string;
+  conditionalLogic?: string;
   show_selected_label?: boolean;
-  multi_line?: boolean;
-  date_min?: string;
-  date_max?: string;
-  date_type?: string;
+  multiline?: boolean;
+  // date_min?: string;
+  // date_max?: string;
+  // date_type?: string;
   subQuestions?: AppQuestion[];
   valid?: boolean;
 }
