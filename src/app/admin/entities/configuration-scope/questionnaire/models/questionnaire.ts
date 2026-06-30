@@ -20,7 +20,7 @@ export interface RadarQuestionnaire {
   warningEnabled?: boolean;
   warn?: Record<string, string>;
   //
-  questions: RadarQuestion[];
+  sections: RadarQuestion[][];
   //
   schedule?: {
     onDemand?: boolean;

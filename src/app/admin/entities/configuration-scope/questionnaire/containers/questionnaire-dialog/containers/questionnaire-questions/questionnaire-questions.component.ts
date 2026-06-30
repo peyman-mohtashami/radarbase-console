@@ -9,7 +9,8 @@ import {QuestionDialogComponent} from './question-dialog/question-dialog.compone
 import {DialogMode} from '../../../../../../../base-entities/enums/dialog';
 import {QUESTION_TYPES} from '../../components/question-type/question-type.registry';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
-import {QuestionMatrixButtonComponent} from './question-matrix-button/question-matrix-button.component';
+import {JsonPipe} from '@angular/common';
+// import {QuestionMatrixButtonComponent} from './question-matrix-button/question-matrix-button.component';
 
 export type AppUiQuestion = AppQuestion & {
   _dragId: string;
@@ -25,7 +26,8 @@ export type AppUiQuestion = AppQuestion & {
     QuestionButtonComponent,
     MatButton,
     CdkDrag,
-    QuestionMatrixButtonComponent,
+    JsonPipe,
+    // QuestionMatrixButtonComponent,
   ],
   styles: `
     .cdk-drag-preview {
@@ -63,57 +65,80 @@ export class QuestionnaireQuestionsComponent implements OnInit {
   changeEvent = output<Partial<AppQuestionnaire>>();
   validEvent = output<boolean>();
 
-  questions: AppUiQuestion[] = [];
+  sections: AppUiQuestion[][] = [];
 
   ngOnInit() {
-    this.questions = this.dialogState.selectedQuestionnaire()?.questions?.map(q => ({
-      ...q,
-      _dragId: crypto.randomUUID(),
-      valid: true,
-    })) ?? [];
+    // this.questions = this.dialogState.selectedQuestionnaire()?.questions?.map(q => ({
+    //   ...q,
+    //   _dragId: crypto.randomUUID(),
+    //   valid: true,
+    // })) ?? [];
+    console.log('Class: QuestionnaireQuestionsComponent, Function: ngOnInit, Line 76 this.dialogState.selectedQuestionnaire()?.sections' , this.dialogState.selectedQuestionnaire()?.sections);
+    this.sections = this.dialogState.selectedQuestionnaire()?.sections?.map(questions => {
+      return questions.map(q => ({
+        ...q,
+        _dragId: crypto.randomUUID(),
+        valid: true,
+      }));
+    }) ?? [];
+    console.log('Class: QuestionnaireQuestionsComponent, Function: ngOnInit, Line 83 this.sections' , this.sections);
   }
 
   protected addQuestion(type: string) {
-    this.questions.push({
-      id: `${Date.now()}`,
-      field_name: '',
-      field_label: {},
-      field_type: type,
-      _dragId: crypto.randomUUID(),
+    if (type.includes('matrix')) {
+      this.sections.push([]);
+    } else {
+      this.sections.push([{
+        id: `${Date.now()}`,
+        field_name: '',
+        field_label: {},
+        field_type: type,
+        _dragId: crypto.randomUUID(),
+      }]);
+    }
+
+    this.changeEvent.emit({sections: this.sections});
+  }
+
+  protected removeQuestion(sectionIndex: number, index: number) {
+    this.sections = this.sections.map((questions, i) => {
+      if (i === sectionIndex) {
+        questions.splice(index, 1);
+      }
+      return questions;
     });
 
-    this.changeEvent.emit({questions: this.questions});
+    this.sections = this.sections.filter(questions => questions.length);
+
+    //this.sections.splice(index, 1);
+
+    const isValid = this.sections.every(questions => questions.every(q => q.valid))
+    // this.validEvent.emit(this.sections.every(q => q.valid));
+    this.validEvent.emit(isValid);
+    this.changeEvent.emit({sections: this.sections});
   }
 
-  protected removeQuestion(index: number) {
-    this.questions.splice(index, 1);
-
-    this.validEvent.emit(this.questions.every(q => q.valid));
-    this.changeEvent.emit({questions: this.questions});
-  }
-
-  protected onSelectQuestion(index: number, question: AppQuestion) {
-    this.openQuestionDialog(index, question);
+  protected onSelectQuestion(sectionIndex: number, index: number, question: AppQuestion) {
+    this.openQuestionDialog(sectionIndex, index, question);
   }
 
   protected onDrop(event: CdkDragDrop<any>) {
     moveItemInArray(
-      this.questions,
+      this.sections,
       event.previousIndex,
       event.currentIndex
     );
 
-    this.questions = [...this.questions];
+    this.sections = [...this.sections];
 
-    this.changeEvent.emit({
-      questions: this.questions
-    });
+    this.changeEvent.emit({sections: this.sections});
   }
 
-  openQuestionDialog(index: number, question: AppQuestion) {
+  openQuestionDialog(sectionIndex: number, index: number, question: AppQuestion) {
+    console.log('Class: QuestionnaireQuestionsComponent, Function: openQuestionDialog, Line 125 sectionIndex, index, question' , sectionIndex, index, question);
     const dialogRef = this.dialog.open(QuestionDialogComponent, {
       id: 'question-dialog',
-      data: {id: 'question-dialog', entity: question, questions: this.questions, index: index, mode: DialogMode.EDIT},
+      data: {id: 'question-dialog', entity: question, questions: this.sections, sectionIndex: sectionIndex, index: index, mode: DialogMode.EDIT},
       panelClass: 'tailwind-slide-panel',
       width: '70%',
       height: '100vh',
@@ -127,10 +152,17 @@ export class QuestionnaireQuestionsComponent implements OnInit {
     const dialogActionSubscription =
       dialogRef.componentInstance.changeEvent.subscribe(
         (value) => {
-          this.questions = this.questions.map((q, i) => i === index ? {...q, ...value} : q);
-          console.log('Class: QuestionnaireQuestionsComponent, Function: , Line 131 this.questions' , this.questions);
-          this.validEvent.emit(this.questions.every(q => q.valid));
-          this.changeEvent.emit({questions: this.questions});
+          // this.sections = this.sections.map((q, i) => i === index ? {...q, ...value} : q);
+          this.sections = this.sections.map((questions, sectionInd) => {
+            const qs = questions.map((q, i) => i === index ? {...q, ...value} : q);
+            return sectionInd === sectionIndex ? [...qs] : [...questions]
+          });
+          console.log('Class: QuestionnaireQuestionsComponent, Function: , Line 131 this.questions' , this.sections);
+          const isValid = this.sections.every(questions => questions.every(q => q.valid))
+          // this.validEvent.emit(this.sections.every(q => q.valid));
+          this.validEvent.emit(isValid);
+          // this.validEvent.emit(this.sections.every(q => q.valid));
+          this.changeEvent.emit({sections: this.sections});
         }
       );
 
@@ -141,9 +173,14 @@ export class QuestionnaireQuestionsComponent implements OnInit {
 
   protected onMatrixQuestionChange(index: number, value: Partial<AppQuestion>) {
     console.log('^^^Class: QuestionnaireQuestionsComponent, Function: onMatrixQuestionChange, Line 143 value' , value);
-    this.questions = this.questions.map((q, i) => i === index ? {...q, ...value} : q);
-    console.log('Class: QuestionnaireQuestionsComponent, Function: onMatrixQuestionChange, Line 146 this.questions' , this.questions);
-    this.validEvent.emit(this.questions.every(q => q.valid));
-    this.changeEvent.emit({questions: this.questions});
+    this.sections = this.sections.map((q, i) => i === index ? {...q, ...value} : q);
+    console.log('Class: QuestionnaireQuestionsComponent, Function: onMatrixQuestionChange, Line 146 this.questions' , this.sections);
+    const isValid = this.sections.every(questions => questions.every(q => q.valid))
+    // this.validEvent.emit(this.sections.every(q => q.valid));
+    this.validEvent.emit(isValid);
+    // this.validEvent.emit(this.sections.every(q => q.valid));
+    this.changeEvent.emit({sections: this.sections});
+    // this.validEvent.emit(this.sections.every(q => q.valid));
+    // this.changeEvent.emit({questions: this.sections});
   }
 }

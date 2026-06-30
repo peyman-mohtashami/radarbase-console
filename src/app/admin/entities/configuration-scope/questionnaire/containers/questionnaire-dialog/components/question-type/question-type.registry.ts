@@ -12,9 +12,9 @@ import {AudioQuestionComponent} from './audio-question/audio-question.component'
 import {DurationQuestionComponent} from './duration-question/duration-question.component';
 import {TimedQuestionComponent} from './timed-question/timed-question.component';
 import {DatetimeQuestionComponent} from './datetime-question/datetime-question.component';
-import {
-  SingleSelectMatrixQuestionComponent
-} from './single-select-matrix-question/single-select-matrix-question.component';
+// import {
+//   SingleSelectMatrixQuestionComponent
+// } from './single-select-matrix-question/single-select-matrix-question.component';
 
 export enum QuestionType {
   RADIO = 'radio',
@@ -31,7 +31,7 @@ export enum QuestionType {
   TIMED = 'timed',
   AUDIO = 'audio',
   // MATRIX_RADIO = 'matrix-radio',
-  SINGLE_SELECT_MATRIX = 'singleSelectMatrix',
+  // SINGLE_SELECT_MATRIX = 'singleSelectMatrix',
 }
 
 export const QUESTION_COMPONENTS: Record<string, Type<any>> = {
@@ -48,7 +48,7 @@ export const QUESTION_COMPONENTS: Record<string, Type<any>> = {
   [QuestionType.DURATION]: DurationQuestionComponent,
   [QuestionType.AUDIO]: AudioQuestionComponent,
   [QuestionType.TIMED]: TimedQuestionComponent,
-  [QuestionType.SINGLE_SELECT_MATRIX]: SingleSelectMatrixQuestionComponent,
+  // [QuestionType.SINGLE_SELECT_MATRIX]: SingleSelectMatrixQuestionComponent,
 
 };
 
@@ -71,7 +71,7 @@ export const QUESTION_TYPES = [
       // {type: 'range-info', icon: '', label: 'RangeInfo', disabled: false},
       {type: 'rating', icon: '', label: 'Rating', disabled: true},
       {type: 'svgCheckbox', icon: '', label: 'SVG Checkbox', disabled: true},
-      {type: 'singleSelectMatrix', icon: '', label: 'Single Select Matrix', disabled: false},
+      // {type: 'singleSelectMatrix', icon: '', label: 'Single Select Matrix', disabled: false},
       {type: 'multiSelectMatrix', icon: '', label: 'Multi Select Matrix', disabled: true},
     ]
   },

@@ -188,7 +188,7 @@ export class QuestionnaireService extends BaseEntityService<AppQuestionnaire, Ra
     return {
       ...rest,
       schedule: updatedSchedule,
-      questions: entity.questions ?? [],
+      sections: entity.sections ?? [],
     }
   }
 

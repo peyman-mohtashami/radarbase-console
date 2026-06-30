@@ -18,26 +18,31 @@
     <div class="p-2 relative">
       <span class="font-bold">{{ `${_prefix}.questionsLabel` | translate }}</span>
       <div #choicesContainer cdkDropList (cdkDropListDropped)="onDrop($event)" cdkDropListOrientation="vertical">
-        @for (question of questions; track question._dragId; let index = $index) {
-          <div
+        @for (section of sections; track $index; let sectionIndex = $index) {
+          <div class="flex items-center gap-2 border p-2 rounded mb-2"
             cdkDrag
             [cdkDragBoundary]="choicesContainer"
             cdkDragLockAxis="y">
-            @if (question.field_type !== 'singleSelectMatrix') {
-              <app-question-button [entity]="question"
+          <div class="rounded-full bg-primary/50 text-white size-8 p-1 flex justify-center items-center">
+<!--               [class]="entity().field_name === dialogState.selectedQuestion()?.field_name ? 'bg-secondary': ''">-->
+            <span>{{ sectionIndex + 1 }}</span>
+          </div>
+            @for (question of section; track question._dragId; let index = $index) {
+<!--            @if (question.field_type !== 'singleSelectMatrix') {-->
+              <app-question-button class="grow" [entity]="question"
                                    [index]="$index"
-                                   (removeEvent)="removeQuestion(index)"
-                                   (selectEvent)="onSelectQuestion(index, question)"/>
-            } @else {
-              <app-question-matrix-button [entity]="question"
-                                          [index]="$index"
-                                          (removeEvent)="removeQuestion(index)"
-                                          (selectEvent)="onSelectQuestion(index, question)"
-                                          (changeEvent)="onMatrixQuestionChange(index, $event)"/>
-              <!--              (validEvent)="onMatrixQuestionChange(index, question)"/>-->
+                                   (removeEvent)="removeQuestion(sectionIndex, index)"
+                                   (selectEvent)="onSelectQuestion(sectionIndex, index, question)"/>
+<!--            } @else {-->
+<!--              <app-question-matrix-button [entity]="section"-->
+<!--                                          [index]="$index"-->
+<!--                                          (removeEvent)="removeQuestion(index)"-->
+<!--                                          (selectEvent)="onSelectQuestion(index, section)"-->
+<!--                                          (changeEvent)="onMatrixQuestionChange(index, $event)"/>-->
+<!--              &lt;!&ndash;              (validEvent)="onMatrixQuestionChange(index, section)"/>&ndash;&gt;-->
+<!--            }-->
             }
           </div>
-
         }
       </div>
     </div>

@@ -74,8 +74,9 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
     id: string;
     mode: DialogMode;
     entity: AppQuestion;
-    questions: AppQuestion[];
+    sections: AppQuestion[][];
     index: number;
+    sectionIndex: number;
   };
 
   changeEvent = output<Partial<AppQuestion>>();
@@ -121,8 +122,9 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
   ngOnInit() {
     this.dialogState.selectedQuestion.set(this.dialogData.entity);
     this.dialogState.selectedQuestionIndex.set(this.dialogData.index);
+    this.dialogState.selectedSectionIndex.set(this.dialogData.sectionIndex);
     this.question = this.dialogData.entity;
-
+    //
     this.form.controls.field_name.addValidators(this.duplicateValidator);
     this.form.controls.field_name.updateValueAndValidity();
 
@@ -161,11 +163,16 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   private duplicateValidator = (control: AbstractControl) => {
-    return (this.dialogData.questions ?? []).find(entity =>
-      control.value === entity.field_name && this.dialogData.entity?.field_name !== entity.field_name
-    )
-      ? {duplicate: true}
-      : null;
+    // return (this.dialogData.questions ?? []).find(entity =>
+    //   control.value === entity.field_name && this.dialogData.entity?.field_name !== entity.field_name
+    // )
+    //   ? {duplicate: true}
+    //   : null;
+    return (this.dialogData.sections ?? []).find(questions => {
+      return !!questions.find(q => {
+        return control.value === q.field_name && this.dialogData.entity?.field_name !== q.field_name
+      })
+    }) ? {duplicate: true} : null;
   }
 
   protected editConditionalLogic() {
@@ -173,30 +180,30 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   openConditionalLogicDialog() {
-    const dialogRef = this.dialog.open(ConditionalLogicDialogComponent, {
-      id: 'conditional-logic-dialog',
-      data: {id: 'conditional-logic-dialog', entity: {value: this.form.controls.branching_logic?.value}, questions: this.dialogData.questions, selectedIndex: this.dialogData.index, mode: DialogMode.EDIT},
-      panelClass: 'tailwind-slide-panel',
-      width: '60%',
-      height: '100vh',
-      position: {top: '0', right: '0'},
-      hasBackdrop: true,
-      disableClose: true,
-      autoFocus: false,
-      restoreFocus: false
-    });
-
-    const dialogActionSubscription =
-      dialogRef.componentInstance.dialogActionEvent.subscribe(
-        (value) => {
-          this.form.patchValue({branching_logic: value.entity?.value});
-          dialogRef.close();
-        }
-      );
-
-    dialogRef.afterClosed().subscribe(() => {
-      dialogActionSubscription.unsubscribe();
-    });
+    // const dialogRef = this.dialog.open(ConditionalLogicDialogComponent, {
+    //   id: 'conditional-logic-dialog',
+    //   data: {id: 'conditional-logic-dialog', entity: {value: this.form.controls.branching_logic?.value}, questions: this.dialogData.questions, selectedIndex: this.dialogData.index, mode: DialogMode.EDIT},
+    //   panelClass: 'tailwind-slide-panel',
+    //   width: '60%',
+    //   height: '100vh',
+    //   position: {top: '0', right: '0'},
+    //   hasBackdrop: true,
+    //   disableClose: true,
+    //   autoFocus: false,
+    //   restoreFocus: false
+    // });
+    //
+    // const dialogActionSubscription =
+    //   dialogRef.componentInstance.dialogActionEvent.subscribe(
+    //     (value) => {
+    //       this.form.patchValue({branching_logic: value.entity?.value});
+    //       dialogRef.close();
+    //     }
+    //   );
+    //
+    // dialogRef.afterClosed().subscribe(() => {
+    //   dialogActionSubscription.unsubscribe();
+    // });
   }
 
   protected readonly QUESTION_TYPES = QUESTION_TYPES;

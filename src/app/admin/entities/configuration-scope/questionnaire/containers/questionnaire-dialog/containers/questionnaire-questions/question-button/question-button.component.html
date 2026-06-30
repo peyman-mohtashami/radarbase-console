@@ -4,7 +4,7 @@
        [class]="entity().field_name === dialogState.selectedQuestion()?.field_name ? 'bg-secondary': ''">
     <span>{{ index() + 1 }}</span>
   </div>
-  <div class="w-full border border-primary hover:border-secondary/50 rounded px-4 py-1 mt-2 text-sm!"
+  <div class="w-full border border-primary hover:border-secondary/50 rounded px-4 py-1 text-sm!"
        role="button"
        tabindex="0"
        (click)='selectQuestion($event)'
