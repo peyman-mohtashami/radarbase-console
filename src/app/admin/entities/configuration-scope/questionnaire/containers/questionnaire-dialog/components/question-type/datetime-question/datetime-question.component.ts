@@ -1,10 +1,6 @@
 import {Component, inject, Input, InputSignal, OnInit, output, signal} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {
-  RadarOption
-} from '../../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestion} from '../../../../../models/questionnaire';
-import {
   MatDatepicker,
   MatDatepickerInput,
   MatDatepickerInputEvent,
@@ -13,16 +9,13 @@ import {
 import {MatFormField, MatHint, MatInput, MatLabel, MatSuffix} from '@angular/material/input';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {MatButton, MatIconButton} from '@angular/material/button';
-import {
-  QuestionHeaderComponent
-} from '../../../containers/questionnaire-preview/question/question-header/question-header.component';
-import {Validator as CustomValidator} from '../../../../../../../../../shared/utils/validators';
 import {MatOption} from '@angular/material/core';
 import {MatSelect} from '@angular/material/select';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatIcon} from '@angular/material/icon';
-import {AnswerWithTimeLog} from '../../../containers/questionnaire-preview/models/kafka';
+import {QuestionHeaderComponent} from '../../question-header/question-header.component';
+import {AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
 
 @Component({
   selector: 'app-datetime-question',
@@ -53,9 +46,9 @@ export class DatetimeQuestionComponent implements OnInit {
 
   @Input({ required: true }) type!: 'form' | 'button'| 'preview' | 'logic';
   @Input() language = signal(this.dialogState.selectedQuestionnaire()!.defaultLanguage);
-  @Input({ required: true }) entity!:  InputSignal<AppQuestion>;
+  @Input({ required: true }) entity!:  InputSignal<AppQuestionnaireQuestion>;
   @Input({ required: true }) form!: FormGroup;
-  @Input({ required: true }) languages!: RadarOption[];
+  @Input({ required: true }) languages!: AppQuestionnaireLanguage[];
   @Input({ required: true }) index!: number;
   @Input({ required: true }) value!: string;
   @Input({ required: true }) operator!: string;

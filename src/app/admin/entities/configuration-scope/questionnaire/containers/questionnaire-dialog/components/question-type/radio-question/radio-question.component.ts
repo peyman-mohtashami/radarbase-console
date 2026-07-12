@@ -3,10 +3,6 @@ import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/f
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
 import {
-  RadarOption
-} from '../../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestion} from '../../../../../models/questionnaire';
-import {
   QuestionChoicesFormArray
 } from '../../../containers/questionnaire-questions/question-choices-form-array/question-choices-form-array';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
@@ -15,10 +11,9 @@ import {MatOption} from '@angular/material/core';
 import {MatSelect, MatSelectChange} from '@angular/material/select';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {MatButton} from '@angular/material/button';
-import {ReplacePlaceholdersPipe} from '../../../containers/questionnaire-preview/pipes/replace-placeholders.pipe';
-import {
-  QuestionHeaderComponent
-} from '../../../containers/questionnaire-preview/question/question-header/question-header.component';
+import {ReplacePlaceholdersPipe} from '../../../pipes/replace-placeholders.pipe';
+import {QuestionHeaderComponent} from '../../question-header/question-header.component';
+import {AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
 
 @Component({
   selector: 'app-radio-question',
@@ -44,9 +39,9 @@ export class RadioQuestionComponent implements OnInit {
 
   @Input({ required: true }) type!: 'form' | 'button'| 'preview' | 'logic';
   @Input() language = signal(this.dialogState.selectedQuestionnaire()!.defaultLanguage);
-  @Input({ required: true }) entity!:  InputSignal<AppQuestion>;
+  @Input({ required: true }) entity!:  InputSignal<AppQuestionnaireQuestion>;
   @Input({ required: true }) form!: FormGroup;
-  @Input({ required: true }) languages!: RadarOption[];
+  @Input({ required: true }) languages!: AppQuestionnaireLanguage[];
   @Input({ required: true }) index!: number;
   @Input({ required: true }) value!: string;
   @Input({ required: true }) operator!: string;

@@ -39,7 +39,7 @@ export class PermissionTableRowComponent extends BaseEntityTableRowComponent<App
     }
 
     if (this.projectName() && this.organizationName()) {
-      return !!(this.entity()._roles._sysAdmin || (this.entity()._roles._organizationAdmin && this.entity()._roles._organizations?.find(o => o._name === this.organizationName())));
+      return !!(this.entity()._roles._sysAdmin || (this.entity()._roles._organizationAdmin && this.entity()._roles._organizations?.find(o => o.name === this.organizationName())));
     } else if (!this.projectName() && this.organizationName()) {
       return !!this.entity()._roles._sysAdmin;
     }

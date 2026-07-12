@@ -31,7 +31,6 @@
         <ng-template matTabContent>
           <app-questionnaire-general [questionnaires]="dialogData.questionnaireFullList | async"
                                      (valid)="onSectionValidEvent('general', $event)" />
-<!--                                     (changeEvent)="onEntityUpdate($event)"-->
         </ng-template>
       </mat-tab>
 
@@ -43,9 +42,7 @@
           }
         </ng-template>
         <ng-template matTabContent>
-          <app-questionnaire-questions
-                                       (validEvent)="onSectionValidEvent('questions', $event)" />
-<!--          (changeEvent)="onEntityUpdate($event)"-->
+          <app-questionnaire-questions (validEvent)="onSectionValidEvent('questions', $event)" />
         </ng-template>
       </mat-tab>
 
@@ -60,7 +57,7 @@
         </ng-template>
         <ng-template matTabContent>
           <app-questionnaire-scheduling (valid)="onSectionValidEvent('scheduling', $event)" />
-<!--          (changeEvent)="onEntityUpdate($event)"-->
+
         </ng-template>
       </mat-tab>
 
@@ -74,9 +71,7 @@
           }
         </ng-template>
         <ng-template matTabContent>
-          <app-questionnaire-custom-messages
-                                             (valid)="onSectionValidEvent('customMessages', $event)" />
-<!--          (changeEvent)="onEntityUpdate($event)"-->
+          <app-questionnaire-custom-messages (valid)="onSectionValidEvent('customMessages', $event)" />
         </ng-template>
       </mat-tab>
 
@@ -92,8 +87,6 @@
         </ng-template>
         <ng-template matTabContent>
           <app-questionnaire-notifications (valid)="onSectionValidEvent('notifications', $event)" />
-<!--          (changeEvent)="onEntityUpdate($event)"-->
-<!---->
         </ng-template>
       </mat-tab>
 
@@ -107,7 +100,7 @@
           }
         </ng-template>
         <ng-template matTabContent>
-          <app-questionnaire-translation (valid)="onSectionValidEvent('translations', $event)" />
+<!--          <app-questionnaire-translation (valid)="onSectionValidEvent('translations', $event)" />-->
 <!--          (changeEvent)="onEntityUpdate($event)"-->
         </ng-template>
       </mat-tab>
@@ -124,7 +117,7 @@
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>Preview</h2>
         </ng-template>
         <ng-template matTabContent>
-          <app-questionnaire-preview />
+<!--          <app-questionnaire-preview />-->
         </ng-template>
       </mat-tab>
       <mat-tab [disabled]="!sectionsValidity.general">

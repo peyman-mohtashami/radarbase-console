@@ -1,14 +1,9 @@
 import {Component, inject, Input, InputSignal, OnInit, output, signal} from '@angular/core';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {
-  RadarOption
-} from '../../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestion} from '../../../../../models/questionnaire';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {MatSelectChange} from '@angular/material/select';
-import {
-  QuestionHeaderComponent
-} from '../../../containers/questionnaire-preview/question/question-header/question-header.component';
+import {AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
+import {QuestionHeaderComponent} from '../../question-header/question-header.component';
 
 @Component({
   selector: 'app-descriptive-question',
@@ -23,9 +18,9 @@ export class DescriptiveQuestionComponent implements OnInit {
 
   @Input({ required: true }) type!: 'form' | 'button'| 'preview' | 'logic';
   @Input() language = signal(this.dialogState.selectedQuestionnaire()!.defaultLanguage);
-  @Input({ required: true }) entity!:  InputSignal<AppQuestion>;
+  @Input({ required: true }) entity!:  InputSignal<AppQuestionnaireQuestion>;
   @Input({ required: true }) form!: FormGroup;
-  @Input({ required: true }) languages!: RadarOption[];
+  @Input({ required: true }) languages!: AppQuestionnaireLanguage[];
   @Input({ required: true }) index!: number;
   @Input({ required: true }) value!: string;
   @Input({ required: true }) operator!: string;

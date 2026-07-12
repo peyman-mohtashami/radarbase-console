@@ -1,13 +1,19 @@
 import {Component, inject, input, Input, OnInit, signal} from '@angular/core';
-import {AbstractControl, FormArray, FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/drag-drop';
 import {MatIcon} from '@angular/material/icon';
 import {MatIconButton} from '@angular/material/button';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {ValidatorError} from '../../../../../../../../../shared/utils/validators';
-import {AppQuestionChoice} from '../../../../../models/questionnaire';
-import {TextFormGroupComponent} from '../text-form-group/text-form-group.component';
+// import {TextFormGroupComponent} from '../text-form-group/text-form-group.component';
+import {AppQuestionnaireQuestionChoice} from '../../../../../models/questionnaire';
+// import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+
+interface ChoiceFormModel {
+  code: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-question-choices-form-array',
@@ -22,8 +28,9 @@ import {TextFormGroupComponent} from '../text-form-group/text-form-group.compone
     MatError,
     MatFormField,
     MatInput,
-    TextFormGroupComponent,
+    // TextFormGroupComponent,
     CdkDragHandle,
+    // CdkTextareaAutosize,
   ],
   styles: `
     .cdk-drag-preview {
@@ -57,7 +64,7 @@ export class QuestionChoicesFormArray implements OnInit {
   protected readonly ValidatorError = ValidatorError;
 
   index = input.required<number>();
-  _choices = input<AppQuestionChoice[]>();
+  _choices = input<AppQuestionnaireQuestionChoice[]>();
 
   @Input({ required: true })
   choices!: FormArray;
@@ -69,7 +76,7 @@ export class QuestionChoicesFormArray implements OnInit {
       this._choices()?.forEach((choice) => {
         this.choices.push(this.fb.group({
           code: choice.code,
-          label: this.fb.group(choice.label ?? {}),
+          label: choice.label,
         }));
       });
     } else {
@@ -84,7 +91,7 @@ export class QuestionChoicesFormArray implements OnInit {
   addChoice() {
     this.choices.push(this.fb.group({
       code: '',
-      label: this.fb.group({}),
+      label: '',
     }));
   }
 
@@ -103,7 +110,11 @@ export class QuestionChoicesFormArray implements OnInit {
     this.choices.insert(event.currentIndex, control);
   }
 
-  protected asFormGroup(control: AbstractControl): FormGroup {
-    return control as FormGroup;
+  // protected asFormGroup(control: AbstractControl): FormGroup {
+  //   return control as FormGroup;
+  // }
+
+  protected asFormControl(control: AbstractControl): FormControl {
+    return control as FormControl;
   }
 }

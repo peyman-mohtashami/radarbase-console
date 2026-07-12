@@ -27,21 +27,42 @@
                                    [options]="ISO_LANGUAGES"
                                    [label]="`${_prefix}.defaultLanguageLabel` | translate"
                                    [required]="true"
-                                   [multiple]="false"/>
+                                   [multiple]="false"
+                                   [adapter]="languageAdapter" />
     </div>
 
     <div class="mb-4">
-      <app-text-form-group [label]="`${_prefix}.titleLabel` | translate"
-                           [textGroup]="form.controls.title"
-                           [value]="dialogState.selectedQuestionnaire()?.title"/>
+      <label for="title" class="text-sm">{{ `${_prefix}.titleLabel` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <input matInput formControlName='title'>
+        <mat-error>
+          @if (form.controls.title.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.titleLabel` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.titleLabel` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
 
     <div class="mb-4">
-      <app-text-form-group [label]="`${_prefix}.descriptionLabel` | translate"
-                           [textarea]="true"
-                           [textareaAutosize]="true"
-                           [textGroup]="form.controls.description"
-                           [value]="dialogState.selectedQuestionnaire()?.description"/>
+      <label for="description" class="text-sm">{{ `${_prefix}.descriptionLabel` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <textarea matInput formControlName='description' rows="5" [cdkTextareaAutosize]="true"></textarea>
+        <mat-error>
+          @if (form.controls.description.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.descriptionLabel` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.descriptionLabel` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
   </div>
 

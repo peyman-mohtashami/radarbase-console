@@ -1,5 +1,5 @@
 import {Component, inject, OnInit, output} from '@angular/core';
-import {AppQuestion, AppQuestionnaire} from '../../../../models/questionnaire';
+import {AppQuestionnaire, AppQuestionnaireQuestion} from '../../../../models/questionnaire';
 import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
 import {TranslatePipe} from '@ngx-translate/core';
 import {QuestionButtonComponent} from './question-button/question-button.component';
@@ -10,7 +10,7 @@ import {DialogMode} from '../../../../../../../base-entities/enums/dialog';
 import {QUESTION_TYPES} from '../../components/question-type/question-type.registry';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
 
-export type AppUiQuestion = AppQuestion & {
+export type AppUiQuestion = AppQuestionnaireQuestion & {
   _dragId: string;
 };
 
@@ -89,7 +89,7 @@ export class QuestionnaireQuestionsComponent implements OnInit {
 
   }
 
-  protected onSelectQuestion(index: number, question: AppQuestion) {
+  protected onSelectQuestion(index: number, question: AppQuestionnaireQuestion) {
     this.openQuestionDialog(index, question);
   }
 
@@ -105,7 +105,7 @@ export class QuestionnaireQuestionsComponent implements OnInit {
     this.dialogState.selectedQuestionnaire.set({...this.dialogState.selectedQuestionnaire(), questions: [...this.questions]} as AppQuestionnaire);
   }
 
-  openQuestionDialog(index: number, question: AppQuestion) {
+  openQuestionDialog(index: number, question: AppQuestionnaireQuestion) {
     const dialogRef = this.dialog.open(QuestionDialogComponent, {
       id: 'question-dialog',
       data: {id: 'question-dialog', entity: question, questions: this.questions, index: index, mode: DialogMode.EDIT},
@@ -133,7 +133,7 @@ export class QuestionnaireQuestionsComponent implements OnInit {
     });
   }
 
-  protected onMatrixQuestionChange(index: number, value: Partial<AppQuestion>) {
+  protected onMatrixQuestionChange(index: number, value: Partial<AppQuestionnaireQuestion>) {
     this.questions = this.questions.map((q, i) => i === index ? {...q, ...value} : q);
     this.validEvent.emit(this.questions.every(q => q.isValid));
     this.dialogState.selectedQuestionnaire.set({...this.dialogState.selectedQuestionnaire(), questions: [...this.questions]} as AppQuestionnaire);

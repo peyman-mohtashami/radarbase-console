@@ -4,7 +4,7 @@ import {MatIcon} from '@angular/material/icon';
 import {ConditionalLogicItem} from '../conditional-logic-dialog/conditional-logic-dialog.component';
 import {ConditionalLogicItemComponent} from '../conditional-logic-item/conditional-logic-item.component';
 import {TagComponent} from '../../../../../../../../../../shared/components/tag/tag.component';
-import {AppQuestion} from '../../../../../../models/questionnaire';
+import {AppQuestionnaireQuestion} from '../../../../../../models/questionnaire';
 
 @Component({
   selector: 'app-conditional-logic-items',
@@ -18,7 +18,7 @@ import {AppQuestion} from '../../../../../../models/questionnaire';
 })
 export class ConditionalLogicItemsComponent implements OnInit {
   @Input() conditionalLogicItems: ConditionalLogicItem[] = [];
-  questions = input.required<AppQuestion[]>();
+  questions = input.required<AppQuestionnaireQuestion[]>();
   selectedIndex = input.required<number>();
 
   itemsEvent = output<ConditionalLogicItem[]>();

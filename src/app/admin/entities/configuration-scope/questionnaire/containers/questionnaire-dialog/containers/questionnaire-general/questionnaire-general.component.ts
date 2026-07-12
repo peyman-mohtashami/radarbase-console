@@ -3,15 +3,26 @@ import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {AbstractControl, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
 import {
-  MatSelectAutocompleteComponent
+  MatSelectAutocompleteAdapter,
+  MatSelectAutocompleteComponent,
 } from '../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestionnaire, DEFAULT_LANGUAGE, ISO_LANGUAGES} from '../../../../models/questionnaire';
+import {
+  AppQuestionnaire,
+  AppQuestionnaireLanguage,
+  ISO_LANGUAGES
+} from '../../../../models/questionnaire';
 import {Validator, ValidatorError} from '../../../../../../../../shared/utils/validators';
-import {RadarOption} from '../../../../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component';
-import {merge, Subscription} from 'rxjs';
+import {Subscription} from 'rxjs';
 import {debounceTime} from 'rxjs/operators';
-import {TextFormGroupComponent} from '../questionnaire-questions/text-form-group/text-form-group.component';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
+import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+
+interface GeneralFormModel {
+  name: string;
+  defaultLanguage: AppQuestionnaireLanguage;
+  title: string;
+  description: string;
+}
 
 @Component({
   selector: 'app-questionnaire-general',
@@ -23,14 +34,13 @@ import {QuestionnaireDialogStateService} from '../../services/questionnaire-dial
     MatSelectAutocompleteComponent,
     ReactiveFormsModule,
     TranslatePipe,
-    TextFormGroupComponent,
+    CdkTextareaAutosize,
   ]
 })
 export class QuestionnaireGeneralComponent implements OnInit, OnDestroy {
   protected dialogState = inject(QuestionnaireDialogStateService);
 
   protected readonly ISO_LANGUAGES = ISO_LANGUAGES;
-
   protected readonly ValidatorError = ValidatorError;
 
   questionnaires = input.required<AppQuestionnaire[] | null>();
@@ -42,13 +52,10 @@ export class QuestionnaireGeneralComponent implements OnInit, OnDestroy {
       validators: [Validator.requiredValidator, Validator.stringIdValidator],
       nonNullable: true
     }),
-    defaultLanguage: new FormControl<RadarOption>(DEFAULT_LANGUAGE, {nonNullable: true}),
-    title: new FormGroup({}),
-    description: new FormGroup({}),
+    defaultLanguage: new FormControl<AppQuestionnaireLanguage>({code: 'en', label: 'English'}, {nonNullable: true}),
+    title: new FormControl<string>('', {nonNullable: true}),
+    description: new FormControl<string>('', {nonNullable: true}),
   });
-
-  defaultLang: RadarOption = DEFAULT_LANGUAGE;
-  languages: RadarOption[] = [DEFAULT_LANGUAGE];
 
   private subscription?: Subscription;
 
@@ -59,84 +66,56 @@ export class QuestionnaireGeneralComponent implements OnInit, OnDestroy {
     this.subscription = this.form.valueChanges.pipe(
       debounceTime(300)
     ).subscribe(() => {
-      const formValue = this.form.getRawValue();
-      const entity = this.dialogState.selectedQuestionnaire();
-      let languages = entity?.languages ?? [];
-      if (!entity?.languages.find(l => l.id === formValue.defaultLanguage.id)) {
-        languages = [...entity?.languages ?? [], formValue.defaultLanguage];
-      }
-      const updated = {
-        ...entity,
-        name: formValue.name,
-        defaultLanguage: formValue.defaultLanguage,
-        title: {...entity?.title, ...formValue.title},
-        description: {...entity?.description, ...formValue.description},
-        languages
-      } as AppQuestionnaire;
+      const appQuestionnaire = this.dialogState.selectedQuestionnaire();
 
-      this.dialogState.selectedQuestionnaire.set(updated);
+      const updated = this.merge(appQuestionnaire, this.form.getRawValue(), this.form.getRawValue().defaultLanguage);
+      const languages = appQuestionnaire?.languages ?? [];
+      const language = this.form.getRawValue().defaultLanguage;
+      if (!languages.find((l) => l.code === language.code)) {
+        languages.push(language);
+      }
+      this.dialogState.selectedQuestionnaire.set({...updated, languages});
       this.valid.emit(this.form.valid);
     });
 
-    const entity = this.dialogState.selectedQuestionnaire();
-    if (entity) {
-      this.languages = entity.languages;
-      this.defaultLang = entity.defaultLanguage;
-      this.form.patchValue(entity);
-      this.valid.emit(this.form.valid);
-    }
-
-
-    // const entity = this.dialogState.selectedQuestionnaire();
-    // if (entity) {
-    //   this.languages = entity.languages;
-    //   this.defaultLang = entity.defaultLanguage;
-    //   this.form.patchValue(entity);
-    //   this.valid.emit(this.form.valid);
-    // }
-
-    // this.form.controls.defaultLanguage.valueChanges.pipe(
-    //   debounceTime(300)
-    // ).subscribe(language => {
-    //     this.onDefaultLanguageChanged(language, entity);
-    // });
-    //
-    // merge(
-    //   this.form.controls.name.valueChanges,
-    //   this.form.controls.title.valueChanges,
-    //   this.form.controls.description.valueChanges
-    // ).pipe(
-    //   debounceTime(300)
-    // ).subscribe(() => {
-    //   this.onOtherFieldsChanged();
-    // });
-  }
-
-  onDefaultLanguageChanged(language: RadarOption, entity?: AppQuestionnaire) {
-    this.defaultLang = language;
-    if (entity) {
-      const languages = [...entity.languages, this.defaultLang];
-      this.languages = Array.from(
-        new Set(languages.map(item => JSON.stringify(item)))
-      ).map(item => JSON.parse(item));
-
-      // this.changeEvent.emit({defaultLanguage: language, languages: this.languages});
-      this.dialogState.selectedQuestionnaire.set({...this.dialogState.selectedQuestionnaire(), defaultLanguage: language, languages: this.languages} as AppQuestionnaire);
-      this.valid.emit(this.form.valid);
-
-      this.form.patchValue({...entity, defaultLanguage: language}, { emitEvent: false });
-    } else {
-      this.languages = [this.defaultLang];
-      // this.changeEvent.emit({defaultLanguage: language, languages: this.languages});
-      this.dialogState.selectedQuestionnaire.set({...this.dialogState.selectedQuestionnaire(), defaultLanguage: language, languages: this.languages} as AppQuestionnaire);
+    const appQuestionnaire = this.dialogState.selectedQuestionnaire();
+    if (appQuestionnaire) {
+      const model = this.toFormModel(appQuestionnaire, appQuestionnaire.defaultLanguage ?? 'en');
+      this.form.patchValue(model);
       this.valid.emit(this.form.valid);
     }
   }
 
-  onOtherFieldsChanged() {
-    // this.changeEvent.emit({...this.form.getRawValue(), languages: this.languages});
-    this.dialogState.selectedQuestionnaire.set({...this.dialogState.selectedQuestionnaire(), ...this.form.getRawValue(), languages: this.languages} as AppQuestionnaire);
-    this.valid.emit(this.form.valid);
+  toFormModel(
+    questionnaire: AppQuestionnaire,
+    language: AppQuestionnaireLanguage
+  ): GeneralFormModel {
+    return {
+      name: questionnaire.name ?? '',
+      defaultLanguage: questionnaire.defaultLanguage ?? 'en',
+      title: questionnaire.title?.[language.code] ?? '',
+      description: questionnaire.description?.[language.code] ?? ''
+    };
+  }
+
+  merge(
+    questionnaire: AppQuestionnaire | undefined,
+    form: GeneralFormModel,
+    language: AppQuestionnaireLanguage
+  ): AppQuestionnaire {
+    return {
+      ...questionnaire,
+      name: form.name,
+      defaultLanguage: form.defaultLanguage,
+      title: {
+        ...questionnaire?.title,
+        [language.code]: form.title
+      },
+      description: {
+        ...questionnaire?.description,
+        [language.code]: form.description
+      }
+    } as AppQuestionnaire;
   }
 
   private duplicateValidator = (control: AbstractControl) => {
@@ -150,4 +129,9 @@ export class QuestionnaireGeneralComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.subscription?.unsubscribe();
   }
+
+  languageAdapter: MatSelectAutocompleteAdapter<AppQuestionnaireLanguage> = {
+    value: l => l.code,
+    label: l => l.label
+  };
 }

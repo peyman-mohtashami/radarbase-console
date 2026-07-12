@@ -8,22 +8,17 @@ import {
   ValidationErrors
 } from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
-import {
-  RadarOption
-} from '../../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestion} from '../../../../../models/questionnaire';
+import {AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
 import {Validator as CustomValidator, ValidatorError} from '../../../../../../../../../shared/utils/validators';
 import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {MatButton} from '@angular/material/button';
 import {MatSlider, MatSliderThumb} from '@angular/material/slider';
-import {ReplacePlaceholdersPipe} from '../../../containers/questionnaire-preview/pipes/replace-placeholders.pipe';
-import {
-  QuestionHeaderComponent
-} from '../../../containers/questionnaire-preview/question/question-header/question-header.component';
-import {
-  TextFormGroupComponent
-} from '../../../containers/questionnaire-questions/text-form-group/text-form-group.component';
+import {QuestionHeaderComponent} from '../../question-header/question-header.component';
+import {ReplacePlaceholdersPipe} from '../../../pipes/replace-placeholders.pipe';
+// import {
+//   TextFormGroupComponent
+// } from '../../../containers/questionnaire-questions/text-form-group/text-form-group.component';
 
 @Component({
   selector: 'app-slider-question',
@@ -38,7 +33,7 @@ import {
     MatSliderThumb,
     ReplacePlaceholdersPipe,
     QuestionHeaderComponent,
-    TextFormGroupComponent,
+    // TextFormGroupComponent,
     FormsModule,
   ],
   templateUrl: './slider-question.component.html'
@@ -51,9 +46,9 @@ export class SliderQuestionComponent implements OnInit {
 
   @Input({ required: true }) type!: 'form' | 'button'| 'preview' | 'logic';
   @Input() language = signal(this.dialogState.selectedQuestionnaire()!.defaultLanguage);
-  @Input({ required: true }) entity!:  InputSignal<AppQuestion>;
+  @Input({ required: true }) entity!:  InputSignal<AppQuestionnaireQuestion>;
   @Input({ required: true }) form!: FormGroup;
-  @Input({ required: true }) languages!: RadarOption[];
+  @Input({ required: true }) languages!: AppQuestionnaireLanguage[];
   @Input({ required: true }) index!: number;
   @Input({ required: true }) value!: string;
   @Input({ required: true }) operator!: string;

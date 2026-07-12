@@ -1,4 +1,5 @@
-import {RadarOption} from '../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
+// import {RadarOption} from '../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
+import {AppQuestionnaireLanguage, AppQuestionnaireLocalizedString} from './questionnaire';
 
 export interface RadarProtocolWrapper extends Record<string, string | string[] | null | RadarProtocol[]> {
   version: string | null;
@@ -9,6 +10,7 @@ export interface RadarProtocolWrapper extends Record<string, string | string[] |
 }
 
 export interface RadarProtocol {
+  id?: string;
   name: string;
   type?: string;
   showIntroduction?: string;
@@ -21,16 +23,16 @@ export interface RadarProtocol {
     avsc: string;
   };
   appQuestionnaire?: string;
-  startText: Record<string, string>;
-  endText: Record<string, string>;
-  warn: Record<string, string>;
+  startText: AppQuestionnaireLocalizedString;
+  endText: AppQuestionnaireLocalizedString;
+  warn: AppQuestionnaireLocalizedString;
   estimatedCompletionTime?: string;
   protocol?: RadarSubProtocol;
   //---
-  title?: Record<string, string>;
-  description?: Record<string, string>;
-  defaultLanguage: RadarOption;
-  languages: RadarOption[];
+  title?: AppQuestionnaireLocalizedString;//Record<string, string>;
+  description?: AppQuestionnaireLocalizedString;//Record<string, string>;
+  defaultLanguage: AppQuestionnaireLanguage;//RadarOption;
+  languages: AppQuestionnaireLanguage[];//RadarOption[];
   warningEnabled?: boolean;
   isValid?: boolean;
   isActive?: boolean;
@@ -51,8 +53,8 @@ export interface RadarSubProtocol {
     unit: string;
     amount: string;
     repeat: string;
-    title?: Record<string, string>;
-    text?: Record<string, string>;
+    title?: AppQuestionnaireLocalizedString;
+    text?: AppQuestionnaireLocalizedString;
   };
   clinicalProtocol?: {
     requiresInClinicCompletion: boolean;
@@ -62,8 +64,8 @@ export interface RadarSubProtocol {
     };
   };
   notification?: {
-    title?: Record<string, string>;
-    text?: Record<string, string>;
+    title?: AppQuestionnaireLocalizedString;
+    text?: AppQuestionnaireLocalizedString;
   };
   completionWindow?: {
     unit: string;
@@ -135,9 +137,9 @@ export interface RadarQuestion {
   field_name: string;
   field_type: string;
   required_field?: string;
-  field_label: string;
+  field_label?: string;
   section_header?: string;
-  select_choices_or_calculations?: {code: string, label: string}[];
+  select_choices_or_calculations?: {code: string, label?: string}[];
   text_validation_type_or_show_slider_number?: string;
   text_validation_min?: string;
   text_validation_max?: string;
@@ -173,18 +175,18 @@ export enum QuestionnaireTimeUnit {
   year = 'year',
 }
 
-export interface QuestionnaireLanguage extends RadarOption {
-  id: string | number;
-  _name: string;
-  nativeName?: string;
-}
-
-export interface AppProtocol extends RadarProtocol {
-  _name: string;
-  _languages: QuestionnaireLanguage[];
-  _onDemand: boolean;
-  _github: boolean;
-  _repeatedProtocol: boolean;
-  _relativeToReferenceTime: boolean;
-  _reminderEnabled: boolean;
-}
+// export interface QuestionnaireLanguage extends RadarOption {
+//   id: string | number;
+//   _name: string;
+//   nativeName?: string;
+// }
+//
+// export interface AppProtocol extends RadarProtocol {
+//   _name: string;
+//   _languages: QuestionnaireLanguage[];
+//   _onDemand: boolean;
+//   _github: boolean;
+//   _repeatedProtocol: boolean;
+//   _relativeToReferenceTime: boolean;
+//   _reminderEnabled: boolean;
+// }

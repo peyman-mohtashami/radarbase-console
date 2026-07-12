@@ -27,30 +27,40 @@ import {
 } from '@angular/material/tabs';
 import {AsyncPipe} from '@angular/common';
 import {QuestionnaireGeneralComponent} from './containers/questionnaire-general/questionnaire-general.component';
-import {QuestionnaireQuestionsComponent} from './containers/questionnaire-questions/questionnaire-questions.component';
-import {
-  QuestionnaireSchedulingComponent
-} from './containers/questionnaire-scheduling/questionnaire-scheduling.component';
-import {
-  QuestionnaireNotificationsComponent
-} from './containers/questionnaire-notifications/questionnaire-notifications.component';
+// import {QuestionnaireQuestionsComponent} from './containers/questionnaire-questions/questionnaire-questions.component';
+// import {
+//   QuestionnaireSchedulingComponent
+// } from './containers/questionnaire-scheduling/questionnaire-scheduling.component';
+// import {
+//   QuestionnaireNotificationsComponent
+// } from './containers/questionnaire-notifications/questionnaire-notifications.component';
 import {
   QuestionnaireInterventionFlowComponent
 } from './containers/questionnaire-intervention-flow/questionnaire-intervention-flow.component';
 import {
   QuestionnaireJsonEditorComponent
 } from './containers/questionnaire-json-editor/questionnaire-json-editor.component';
-import {
-  QuestionnaireCustomMessagesComponent
-} from './containers/questionnaire-custom-messages/questionnaire-custom-messages.component';
-import {QuestionnairePreviewComponent} from './containers/questionnaire-preview/questionnaire-preview.component';
-import {
-  QuestionnaireTranslationComponent
-} from './containers/questionnaire-translation/questionnaire-translation.component';
+// import {
+//   QuestionnaireCustomMessagesComponent
+// } from './containers/questionnaire-custom-messages/questionnaire-custom-messages.component';
+// import {QuestionnairePreviewComponent} from './containers/questionnaire-preview/questionnaire-preview.component';
+// import {
+//   QuestionnaireTranslationComponent
+// } from './containers/questionnaire-translation/questionnaire-translation.component';
 import {MatIcon} from '@angular/material/icon';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {QuestionnaireDialogStateService} from './services/questionnaire-dialog-state.service';
+import {
+  QuestionnaireSchedulingComponent
+} from './containers/questionnaire-scheduling/questionnaire-scheduling.component';
+import {
+  QuestionnaireCustomMessagesComponent
+} from './containers/questionnaire-custom-messages/questionnaire-custom-messages.component';
+import {
+  QuestionnaireNotificationsComponent
+} from './containers/questionnaire-notifications/questionnaire-notifications.component';
+import {QuestionnaireQuestionsComponent} from './containers/questionnaire-questions/questionnaire-questions.component';
 
 @Component({
   selector: 'app-questionnaire-dialog',
@@ -64,20 +74,24 @@ import {QuestionnaireDialogStateService} from './services/questionnaire-dialog-s
     MatTabLabel,
     MatTabContent,
     QuestionnaireGeneralComponent,
-    QuestionnaireQuestionsComponent,
-    QuestionnaireSchedulingComponent,
-    QuestionnaireNotificationsComponent,
+    // QuestionnaireQuestionsComponent,
+    // QuestionnaireSchedulingComponent,
+    // QuestionnaireNotificationsComponent,
     QuestionnaireInterventionFlowComponent,
     QuestionnaireJsonEditorComponent,
-    QuestionnaireCustomMessagesComponent,
+    // QuestionnaireCustomMessagesComponent,
     AsyncPipe,
-    QuestionnairePreviewComponent,
-    QuestionnaireTranslationComponent,
+    // QuestionnairePreviewComponent,
+    // QuestionnaireTranslationComponent,
     MatIcon,
     MatButton,
     MatProgressSpinner,
     MatDialogTitle,
     MatIconButton,
+    QuestionnaireSchedulingComponent,
+    QuestionnaireCustomMessagesComponent,
+    QuestionnaireNotificationsComponent,
+    QuestionnaireQuestionsComponent,
   ]
 })
 export class QuestionnaireDialogComponent extends BaseEntityDialogComponent<AppQuestionnaire> {

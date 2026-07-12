@@ -1,13 +1,18 @@
 import {Component, inject, OnInit, output} from '@angular/core';
-import {AppQuestionnaire, DEFAULT_LANGUAGE, ISO_LANGUAGES} from '../../../../models/questionnaire';
+import {
+  AppQuestionnaire,
+  AppQuestionnaireLanguage,
+  DEFAULT_LANGUAGE,
+  ISO_LANGUAGES
+} from '../../../../models/questionnaire';
 import {AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {RadarOption} from '../../../../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component';
+// import {RadarOption} from '../../../../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component';
 import {
   MatSelectAutocompleteComponent
 } from '../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
 import {TranslatePipe} from '@ngx-translate/core';
 import {debounceTime} from 'rxjs/operators';
-import {TextFormGroupComponent} from '../questionnaire-questions/text-form-group/text-form-group.component';
+// import {TextFormGroupComponent} from '../questionnaire-questions/text-form-group/text-form-group.component';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
 import {JsonPipe} from '@angular/common';
 
@@ -18,7 +23,7 @@ import {JsonPipe} from '@angular/common';
     MatSelectAutocompleteComponent,
     ReactiveFormsModule,
     TranslatePipe,
-    TextFormGroupComponent,
+    // TextFormGroupComponent,
     JsonPipe,
   ]
 })
@@ -30,7 +35,7 @@ export class QuestionnaireTranslationComponent implements OnInit {
   valid = output<boolean>();
 
   form = new FormGroup({
-    languages: new FormControl<RadarOption[]>([this.dialogState.selectedQuestionnaire()?.defaultLanguage ?? DEFAULT_LANGUAGE], {nonNullable: true}),
+    languages: new FormControl<AppQuestionnaireLanguage[]>([this.dialogState.selectedQuestionnaire()?.defaultLanguage ?? DEFAULT_LANGUAGE], {nonNullable: true}),
     title: new FormGroup({}),//new FormControl<Record<string, string>>({}, {nonNullable: true}),
     description: new FormGroup({}),//new FormControl<Record<string, string>>({}, {nonNullable: true}),
     endText: new FormGroup({}),//new FormControl<Record<string, string>>({}, {nonNullable: true}),

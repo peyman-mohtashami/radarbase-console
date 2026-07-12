@@ -2,13 +2,13 @@ import {Component, effect, inject, input, output, viewChild, ViewContainerRef} f
 import {MatIconButton} from "@angular/material/button";
 import {TranslatePipe} from "@ngx-translate/core";
 import {MatIcon} from '@angular/material/icon';
-import {AppQuestion} from '../../../../../models/questionnaire';
 import {TagComponent} from '../../../../../../../../../shared/components/tag/tag.component';
 import {MatTooltip} from '@angular/material/tooltip';
 import {UpperCasePipe} from '@angular/common';
 import {QUESTION_COMPONENTS} from '../../../components/question-type/question-type.registry';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {DialogMode} from '../../../../../../../../base-entities/enums/dialog';
+import {AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
 
 @Component({
   selector: 'app-question-button',
@@ -25,7 +25,7 @@ import {DialogMode} from '../../../../../../../../base-entities/enums/dialog';
 export class QuestionButtonComponent {
   protected dialogState = inject(QuestionnaireDialogStateService);
 
-  entity = input.required<AppQuestion>();
+  entity = input.required<AppQuestionnaireQuestion>();
   index = input.required<number>();
   matrixIndex = input<number>();
 

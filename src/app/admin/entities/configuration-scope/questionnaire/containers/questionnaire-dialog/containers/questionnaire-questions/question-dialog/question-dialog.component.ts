@@ -11,7 +11,7 @@ import {
 import {AbstractControl, FormControl, FormGroup, ReactiveFormsModule,} from '@angular/forms';
 import {Validator as CustomValidator, ValidatorError} from "../../../../../../../../../shared/utils/validators";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogContent, MatDialogRef, MatDialogTitle} from '@angular/material/dialog';
-import {AppQuestion} from '../../../../../models/questionnaire';
+
 import {DialogMode} from '../../../../../../../../base-entities/enums/dialog';
 import {debounceTime} from 'rxjs/operators';
 import {Subscription} from 'rxjs';
@@ -25,7 +25,7 @@ import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {MatIcon} from '@angular/material/icon';
 import {MatOption, MatSelect} from '@angular/material/select';
 import {QUESTION_COMPONENTS, QUESTION_TYPES} from '../../../components/question-type/question-type.registry';
-import {TextFormGroupComponent} from '../text-form-group/text-form-group.component';
+// import {TextFormGroupComponent} from '../text-form-group/text-form-group.component';
 import {
   ConditionalLogicDialogComponent
 } from '../conditional-logic/conditional-logic-dialog/conditional-logic-dialog.component';
@@ -35,6 +35,24 @@ import {JsonPipe} from '@angular/common';
 import {
   OPERATOR_SYMBOLS
 } from '../conditional-logic/conditional-logic-operator-selector/conditional-logic-operator-selector.component';
+import {
+  AppQuestionnaire,
+  AppQuestionnaireLanguage,
+  AppQuestionnaireQuestion
+} from '../../../../../models/questionnaire';
+import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+
+interface QuestionFormModel {
+  field_name: string;
+  field_type: string;
+  field_label: string;
+  section_header: string;
+  required_field: boolean;
+  field_note: string;
+  // branching_logic: new FormControl<string>('', {nonNullable: true}),
+  conditionalLogic: {operand: string; operator: string; value: string}[][];
+
+}
 
 @Component({
   selector: 'app-question-dialog',
@@ -51,10 +69,11 @@ import {
     MatIcon,
     MatSelect,
     MatOption,
-    TextFormGroupComponent,
+    // TextFormGroupComponent,
     MatSlideToggle,
     MatDialogTitle,
-    JsonPipe
+    JsonPipe,
+    CdkTextareaAutosize
   ],
   templateUrl: './question-dialog.component.html'
 })
@@ -74,21 +93,32 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
   dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
     mode: DialogMode;
-    entity: AppQuestion;
-    questions: AppQuestion[];
+    entity: AppQuestionnaireQuestion;
+    questions: AppQuestionnaireQuestion[];
     index: number;
     matrixIndex?: number;
   };
 
-  changeEvent = output<Partial<AppQuestion>>();
+  changeEvent = output<Partial<AppQuestionnaireQuestion>>();
+
+  // form = new FormGroup({
+  //   field_name: new FormControl('', {validators: [CustomValidator.requiredValidator], nonNullable: true}),
+  //   field_type: new FormControl({value: '', disabled: true}, {validators: [CustomValidator.requiredValidator], nonNullable: true}),
+  //   field_label: new FormGroup({}, {validators: [CustomValidator.requiredValidator]}),
+  //   section_header: new FormGroup({}),
+  //   required_field: new FormControl('true', {nonNullable: true}),
+  //   field_note: new FormGroup({}),
+  //   // branching_logic: new FormControl<string>('', {nonNullable: true}),
+  //   conditionalLogic: new FormControl<({operand: string; operator: string; value: string}[][])>([], {nonNullable: true}),
+  // });
 
   form = new FormGroup({
     field_name: new FormControl('', {validators: [CustomValidator.requiredValidator], nonNullable: true}),
     field_type: new FormControl({value: '', disabled: true}, {validators: [CustomValidator.requiredValidator], nonNullable: true}),
-    field_label: new FormGroup({}, {validators: [CustomValidator.requiredValidator]}),
-    section_header: new FormGroup({}),
-    required_field: new FormControl('true', {nonNullable: true}),
-    field_note: new FormGroup({}),
+    field_label: new FormControl('', {nonNullable: true, validators: [CustomValidator.requiredValidator]}),
+    section_header: new FormControl<string>('', {nonNullable: true}),
+    required_field: new FormControl(true, {nonNullable: true}),
+    field_note: new FormControl<string>('', {nonNullable: true}),
     // branching_logic: new FormControl<string>('', {nonNullable: true}),
     conditionalLogic: new FormControl<({operand: string; operator: string; value: string}[][])>([], {nonNullable: true}),
   });
@@ -97,7 +127,7 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
 
   private subscription?: Subscription;
 
-  question?: Partial<AppQuestion>;
+  question?: Partial<AppQuestionnaireQuestion>;
 
   @ViewChild('questionHost', { read: ViewContainerRef })
   host!: ViewContainerRef;
@@ -134,18 +164,66 @@ export class QuestionDialogComponent implements OnInit, AfterViewInit, OnDestroy
     this.subscription = this.form.valueChanges.pipe(
       debounceTime(300)
     ).subscribe(change => {
-      logErrors(this.form);
-      console.log('Class: QuestionDialogComponent, Function: , Line 130 ' , this.form.valid);
-      this.question = {...this.question, ...change, branching_logic: this.branchingLogicString(), isValid: this.form.valid};
+
+      const appQuestionnaire = this.dialogState.selectedQuestionnaire()!;
+      // this.question = {...this.question, ...change, branching_logic: this.branchingLogicString(), isValid: this.form.valid};
+      this.question = this.merge(this.question, this.form.getRawValue(), appQuestionnaire.defaultLanguage);
+
       this.changeEvent.emit(this.question);
     });
 
-    if (this.dialogData.entity) {
-      this.form.patchValue(this.dialogData.entity);
+    const appQuestionnaire = this.dialogState.selectedQuestionnaire()!;
+    const appQuestion = this.dialogData.entity;
+    if (appQuestion) {
+      const model = this.toFormModel(appQuestion, appQuestionnaire.defaultLanguage ?? 'en');
+      this.form.patchValue(model);
       this.branchingLogicString.set(this.dialogData.entity?.conditionalLogic?.map((conditionalLogicItems) =>
         conditionalLogicItems.map(i => `[${i.operand}]${OPERATOR_SYMBOLS[i.operator]}'${i.value}'`).join(' and ')
       ).join(' or ') ?? '');
     }
+  }
+
+  toFormModel(
+    question: AppQuestionnaireQuestion,
+    language: AppQuestionnaireLanguage
+  ): QuestionFormModel {
+    return {
+      field_name: question.field_name ?? '',
+      field_type: question.field_type ?? '',
+      field_label: question.field_label[language.code] ?? '',
+      section_header: question.section_header?.[language.code] ?? '',
+      required_field: question.required_field === 'true',
+      field_note: question.field_note?.[language.code] ?? '',
+      // branching_logic: new FormControl<string>('', {nonNullable: true}),
+      conditionalLogic: question.conditionalLogic ?? [],
+    };
+  }
+
+  merge(
+    question: Partial<AppQuestionnaireQuestion> | undefined,
+    form: QuestionFormModel,
+    language: AppQuestionnaireLanguage
+  ): AppQuestionnaireQuestion {
+    return {
+      ...question,
+      field_name: form.field_name,
+      field_type: form.field_type,
+      field_label: {
+        ...question?.field_label,
+        [language.code]: form.field_label
+      },
+      section_header: {
+        ...question?.section_header,
+        [language.code]: form.section_header,
+      },
+      required_field: `${form.required_field}`,
+      field_note: {
+        ...question?.field_note,
+        [language.code]: form.field_note,
+      },
+      // branching_logic: new FormControl<string>('', {nonNullable: true}),
+      conditionalLogic: form.conditionalLogic,
+    } as AppQuestionnaireQuestion;
   }
 
   ngOnDestroy() {

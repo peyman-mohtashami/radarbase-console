@@ -1,15 +1,15 @@
 import {Injectable, signal} from "@angular/core";
-import {AppQuestion, AppQuestionnaire} from '../../../models/questionnaire';
-import {
-  RadarOption
-} from '../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
+import {AppQuestionnaire, AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../models/questionnaire';
+// import {
+//   RadarOption
+// } from '../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
 
 @Injectable({providedIn: 'root'})
 export class QuestionnaireDialogStateService {
   selectedQuestionnaire = signal<AppQuestionnaire | undefined>(undefined);
-  selectedQuestion = signal<AppQuestion | null>(null);
+  selectedQuestion = signal<AppQuestionnaireQuestion | null>(null);
   selectedQuestionIndex = signal<number | null>(null);
   selectedLanguage = signal<string | null>(null);
   //
-  defaultLanguage = signal<RadarOption>({id: 'en', _name: 'English'});
+  defaultLanguage = signal<AppQuestionnaireLanguage>({code: 'en', label: 'English'});
 }

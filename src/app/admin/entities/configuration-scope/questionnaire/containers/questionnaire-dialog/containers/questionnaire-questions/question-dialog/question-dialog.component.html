@@ -59,14 +59,30 @@
     </mat-form-field>
 
     <div class="mb-4">
-      <!--        <app-text-editor />-->
-      <app-text-form-group [textGroup]="form.controls.field_label"
-                           label="Field Label"
-                           [required]="true"
-                           [textarea]="true"
-                           [textareaAutosize]="true"
-                           [value]="dialogData.entity.field_label"/>
+      <label for="field_label" class="text-sm">{{ `${_prefix}.Field Label` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <textarea matInput formControlName='field_label' rows="5" [cdkTextareaAutosize]="true"></textarea>
+        <mat-error>
+          @if (form.controls.field_label.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.Field Label` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.Field Label` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
+<!--    <div class="mb-4">-->
+      <!--        <app-text-editor />-->
+<!--      <app-text-form-group [textGroup]="form.controls.field_label"-->
+<!--                           label="Field Label"-->
+<!--                           [required]="true"-->
+<!--                           [textarea]="true"-->
+<!--                           [textareaAutosize]="true"-->
+<!--                           [value]="dialogData.entity.field_label"/>-->
+<!--    </div>-->
 
     <div class="mb-4">
       <div>
@@ -76,20 +92,52 @@
     </div>
 
     <div class="mb-4">
-      <app-text-form-group [textGroup]="form.controls.section_header"
-                           label="Section Header"
-                           [textarea]="true"
-                           [textareaAutosize]="true"
-                           [value]="dialogData.entity.section_header"/>
+      <label for="section_header" class="text-sm">{{ `${_prefix}.Section Header` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <textarea matInput formControlName='section_header' rows="5" [cdkTextareaAutosize]="true"></textarea>
+        <mat-error>
+          @if (form.controls.section_header.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.Section Header` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.Section Header` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
+<!--    <div class="mb-4">-->
+<!--      <app-text-form-group [textGroup]="form.controls.section_header"-->
+<!--                           label="Section Header"-->
+<!--                           [textarea]="true"-->
+<!--                           [textareaAutosize]="true"-->
+<!--                           [value]="dialogData.entity.section_header"/>-->
+<!--    </div>-->
 
     <div class="mb-4">
-      <app-text-form-group [textGroup]="form.controls.field_note"
-                           label="Field Note"
-                           [textarea]="true"
-                           [textareaAutosize]="true"
-                           [value]="dialogData.entity.field_note"/>
+      <label for="field_note" class="text-sm">{{ `${_prefix}.Field Note` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <textarea matInput formControlName='field_note' rows="5" [cdkTextareaAutosize]="true"></textarea>
+        <mat-error>
+          @if (form.controls.field_note.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.Field Note` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.Field Note` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
+<!--    <div class="mb-4">-->
+<!--      <app-text-form-group [textGroup]="form.controls.field_note"-->
+<!--                           label="Field Note"-->
+<!--                           [textarea]="true"-->
+<!--                           [textareaAutosize]="true"-->
+<!--                           [value]="dialogData.entity.field_note"/>-->
+<!--    </div>-->
 
     <ng-container #questionHost></ng-container>
 

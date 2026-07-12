@@ -34,20 +34,39 @@
   </div>
 
   @if (form.controls.showIntroduction.value !== 'no') {
-    <app-text-form-group class="mb-4"
-                         [label]="`${_prefix}.startTextLabel` | translate"
-                         [textarea]="true"
-                         [textareaAutosize]="true"
-                         [textGroup]="form.controls.startText"
-                         [value]="dialogState.selectedQuestionnaire()?.startText"/>
+    <div class="mb-4">
+      <label for="startText" class="text-sm">{{ `${_prefix}.startTextLabel` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <textarea matInput formControlName='startText' rows="5" [cdkTextareaAutosize]="true"></textarea>
+        <mat-error>
+          @if (form.controls.startText.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.startTextLabel` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.startTextLabel` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
+    </div>
   }
 
   <div class="mb-4">
-    <app-text-form-group [label]="`${_prefix}.endTextLabel` | translate"
-                         [textarea]="true"
-                         [textareaAutosize]="true"
-                         [textGroup]="form.controls.endText"
-                         [value]="dialogState.selectedQuestionnaire()?.endText"/>
+    <label for="endText" class="text-sm">{{ `${_prefix}.endTextLabel` | translate }} *</label>
+    <mat-form-field class='small-input' appearance='outline'>
+      <textarea matInput formControlName='endText' rows="5" [cdkTextareaAutosize]="true"></textarea>
+      <mat-error>
+        @if (form.controls.endText.errors; as errors) {
+          @if (errors['required']) {
+            {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.endTextLabel` | translate} }}
+          }
+          @if (errors['pattern']) {
+            {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.endTextLabel` | translate} }}
+          }
+        }
+      </mat-error>
+    </mat-form-field>
   </div>
 
   <mat-slide-toggle formControlName='warningEnabled' class="my-4" color="primary">
@@ -56,9 +75,20 @@
 
   @if (form.controls.warningEnabled.value) {
     <div class="mb-4">
-      <app-text-form-group [label]="`${_prefix}.warningTextLabel` | translate"
-                           [textGroup]="form.controls.warn"
-                           [value]="dialogState.selectedQuestionnaire()?.warn"/>
+      <label for="warn" class="text-sm">{{ `${_prefix}.warningTextLabel` | translate }} *</label>
+      <mat-form-field class='small-input' appearance='outline'>
+        <input matInput formControlName='warn'>
+        <mat-error>
+          @if (form.controls.warn.errors; as errors) {
+            @if (errors['required']) {
+              {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.warningTextLabel` | translate} }}
+            }
+            @if (errors['pattern']) {
+              {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.warningTextLabel` | translate} }}
+            }
+          }
+        </mat-error>
+      </mat-form-field>
     </div>
   }
 </form>

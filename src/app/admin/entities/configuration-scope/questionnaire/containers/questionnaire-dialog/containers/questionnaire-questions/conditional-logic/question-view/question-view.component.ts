@@ -1,6 +1,6 @@
 import {Component, effect, input, output, viewChild, ViewContainerRef} from '@angular/core';
 import {ConditionalLogicItem} from '../conditional-logic-dialog/conditional-logic-dialog.component';
-import {AppQuestion} from '../../../../../../models/questionnaire';
+import {AppQuestionnaireQuestion} from '../../../../../../models/questionnaire';
 import {QUESTION_COMPONENTS} from '../../../../components/question-type/question-type.registry';
 
 @Component({
@@ -9,7 +9,7 @@ import {QUESTION_COMPONENTS} from '../../../../components/question-type/question
 })
 export class QuestionViewComponent {
 
-  question = input.required<AppQuestion>();
+  question = input.required<AppQuestionnaireQuestion>();
   operator = input.required<string>();
   conditionalLogicItem = input<ConditionalLogicItem>();
 

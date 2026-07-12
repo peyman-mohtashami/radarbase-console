@@ -31,10 +31,24 @@
           </mat-error>
         </mat-form-field>
 
-        <app-text-form-group class='small-input grow'
-                             [label]="undefined"
-                             [required]="true"
-                             [textGroup]="asFormGroup(choiceGroup.controls['label'])"/>
+<!--        <label for="section_header" class="text-sm">{{ `${_prefix}.Section Header` | translate }} *</label>-->
+        <mat-form-field class='small-input grow' appearance='outline'>
+          <input matInput [formControl]="asFormControl(choiceGroup.controls['label'])" required/>
+<!--          <mat-error>-->
+<!--            @if (choiceGroup.controls['label'].errors; as errors) {-->
+<!--              @if (errors['required']) {-->
+<!--                {{ ValidatorError.requiredValidator | translate: {value: `${_prefix}.Section Header` | translate} }}-->
+<!--              }-->
+<!--              @if (errors['pattern']) {-->
+<!--                {{ ValidatorError.stringIdValidator | translate: {value: `${_prefix}.Section Header` | translate} }}-->
+<!--              }-->
+<!--            }-->
+<!--          </mat-error>-->
+        </mat-form-field>
+<!--        <app-text-form-group class='small-input grow'-->
+<!--                             [label]="undefined"-->
+<!--                             [required]="true"-->
+<!--                             [textGroup]="asFormGroup(choiceGroup.controls['label'])"/>-->
 
         <button class="tiny" [disabled]="i === 0"
                 mat-icon-button color="warn"

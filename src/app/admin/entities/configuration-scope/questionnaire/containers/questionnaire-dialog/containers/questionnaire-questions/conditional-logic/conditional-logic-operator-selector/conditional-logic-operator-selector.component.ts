@@ -4,7 +4,7 @@ import {MatFormField} from '@angular/material/input';
 import {MatOption} from '@angular/material/core';
 import {MatSelect, MatSelectChange} from '@angular/material/select';
 import {ConditionalLogicItem} from '../conditional-logic-dialog/conditional-logic-dialog.component';
-import {AppQuestion} from '../../../../../../models/questionnaire';
+import {AppQuestionnaireQuestion} from '../../../../../../models/questionnaire';
 import {QuestionnaireDialogStateService} from '../../../../services/questionnaire-dialog-state.service';
 import {QuestionType} from '../../../../components/question-type/question-type.registry';
 
@@ -110,7 +110,7 @@ export const OPERATORS: Record<string, {name: string; value: string}[]> = {
 export class OperatorSelectorComponent {
   questionnaireStateService = inject(QuestionnaireDialogStateService);
 
-  question = input.required<AppQuestion>();
+  question = input.required<AppQuestionnaireQuestion>();
   conditionalLogicItem = input<ConditionalLogicItem>();
 
   selectionChange= output<string>();

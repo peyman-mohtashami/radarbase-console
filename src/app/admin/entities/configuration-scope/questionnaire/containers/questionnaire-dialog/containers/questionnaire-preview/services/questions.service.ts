@@ -15,7 +15,7 @@ import {Injectable} from '@angular/core'
 import {evaluateConditionalLogic} from "./parsers";
 import {QuestionType} from '../models/question';
 import {AnswerWithTimeLog} from '../models/kafka';
-import {AppQuestion} from '../../../../../models/questionnaire';
+import {AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
 
 // import {RemoteConfigService} from "../../../core/configuration/remote-config/remote-config.service";
 // import {ConfigKeys} from "../../../core/configuration/remote-config/enums/config";
@@ -29,9 +29,9 @@ export class QuestionsService {
   // private kafkaService = inject(KafkaService);
   // private scheduleService = inject(ScheduleService);
 
-  async groupQuestionsByMatrixGroup(questions: AppQuestion[]): Promise<Record<string, AppQuestion[]>> {
+  async groupQuestionsByMatrixGroup(questions: AppQuestionnaireQuestion[]): Promise<Record<string, AppQuestionnaireQuestion[]>> {
     // const autoNextQuestionnaireTypes = await this.getAutoNextQuestionnaireTypes();
-    const groupedQuestions: Record<string, AppQuestion[]> = {};
+    const groupedQuestions: Record<string, AppQuestionnaireQuestion[]> = {};
     const fieldNames = new Set<string>();
 
     for (const [i, question] of questions.entries()) {
@@ -143,7 +143,7 @@ export class QuestionsService {
   //   return this.questionnaireService.getProtocolOfTask(task);
   // }
 
-  shouldShowQuestion(questions: AppQuestion[], answers: Record<string, AnswerWithTimeLog[]>): boolean {
+  shouldShowQuestion(questions: AppQuestionnaireQuestion[], answers: Record<string, AnswerWithTimeLog[]>): boolean {
     let shouldBeShown = true;
     for (const question of questions) {
       if (!question.branching_logic) {
@@ -162,7 +162,7 @@ export class QuestionsService {
     return shouldBeShown;
   }
 
-  shouldShowQuestion2(question: AppQuestion, answers: Record<string, AnswerWithTimeLog[]>) {
+  shouldShowQuestion2(question: AppQuestionnaireQuestion, answers: Record<string, AnswerWithTimeLog[]>) {
     console.log('C---lass: QuestionsService, Function: shouldShowQuestion2, Line 166 ' , question, answers, question.branching_logic);
     if (!question.branching_logic) {
       console.log('Class: QuestionsService, Function: shouldShowQuestion2, Line 168 ' , );

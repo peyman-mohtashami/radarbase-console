@@ -14,10 +14,11 @@ import {AppQuestionnaire} from '../../../../models/questionnaire';
 import {LocaleService} from '../../../../../../../../core/locale/services/locale.service';
 import {Subscription} from 'rxjs';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
+
+import {UNITS} from '../../models/unit';
 import {
   TimeFromZeroFormArrayComponent
 } from '../../components/time-from-zero-form-array/time-from-zero-form-array.component';
-import {UNITS} from '../../models/unit';
 
 @Component({
   selector: 'app-questionnaire-scheduling',

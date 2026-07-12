@@ -29,15 +29,15 @@ export class OrganizationService extends BaseEntityService<AppOrganization, Rada
 
   override getByKey(key: number | string): Observable<AppOrganization> {
     if (!this.cacheLoaded) {
-      return this.getWithQuery().pipe(map(items => items.find(item => item._name === key)!));
+      return this.getWithQuery().pipe(map(items => items.find(item => item.name === key)!));
     }
-    const organization = this.cache.find(item => item._name === key)
+    const organization = this.cache.find(item => item.name === key)
     if (!organization) throw new Error(`Organization with id ${key} not found`);
     return of(organization);
   }
 
   override getEntity(key: number | string): AppOrganization {
-    const organization = this.cache.find(item => item._name === key);
+    const organization = this.cache.find(item => item.name === key);
     if (!organization) throw new Error(`Organization with id ${key} not found`);
     return organization;
   }

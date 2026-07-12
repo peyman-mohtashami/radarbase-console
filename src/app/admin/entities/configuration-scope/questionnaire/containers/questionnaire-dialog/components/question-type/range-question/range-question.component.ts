@@ -3,10 +3,6 @@ import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule} fro
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
 import {
-  RadarOption
-} from '../../../../../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestion, AppQuestionChoice} from '../../../../../models/questionnaire';
-import {
   QuestionChoicesFormArray
 } from '../../../containers/questionnaire-questions/question-choices-form-array/question-choices-form-array';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
@@ -14,10 +10,9 @@ import {MatFormField, MatInput} from '@angular/material/input';
 import {MatOption, MatSelect, MatSelectChange} from '@angular/material/select';
 import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
 import {MatButton} from '@angular/material/button';
-import {ReplacePlaceholdersPipe} from '../../../containers/questionnaire-preview/pipes/replace-placeholders.pipe';
-import {
-  QuestionHeaderComponent
-} from '../../../containers/questionnaire-preview/question/question-header/question-header.component';
+import {QuestionHeaderComponent} from '../../question-header/question-header.component';
+import {AppQuestionnaireLanguage, AppQuestionnaireQuestion} from '../../../../../models/questionnaire';
+import {ReplacePlaceholdersPipe} from '../../../pipes/replace-placeholders.pipe';
 
 @Component({
   selector: 'app-range-question',
@@ -43,9 +38,9 @@ export class RangeQuestionComponent implements OnInit {
 
   @Input({ required: true }) type!: 'form' | 'button'| 'preview' | 'logic';
   @Input() language = signal(this.dialogState.selectedQuestionnaire()!.defaultLanguage);
-  @Input({ required: true }) entity!: InputSignal<AppQuestion>;
+  @Input({ required: true }) entity!: InputSignal<AppQuestionnaireQuestion>;
   @Input() form!: FormGroup;
-  @Input() languages!: RadarOption[];
+  @Input() languages!: AppQuestionnaireLanguage[];
   @Input() index!: number;
   @Input() value!: string;
   @Input() operator!: string;
@@ -82,7 +77,7 @@ export class RangeQuestionComponent implements OnInit {
     }
     if (this.type === 'preview') {
       this.previewValue = this.answer()?.value !== undefined ? this.answer().value : null;
-      this.previewSelectedLabel = this.entity().select_choices_or_calculations?.find(e => e.code === this.previewValue)?.label[this.language().id] ?? null;
+      this.previewSelectedLabel = this.entity().select_choices_or_calculations?.find(e => e.code === this.previewValue)?.label[this.language().code] ?? null;
     }
   }
 
@@ -126,7 +121,7 @@ export class RangeQuestionComponent implements OnInit {
 
   protected onPreviewInputChange(value: string | null) {
     this.previewValue = value;
-    this.previewSelectedLabel = this.entity().select_choices_or_calculations?.find(e => e.code === this.previewValue)?.label[this.language().id] ?? null;
+    this.previewSelectedLabel = this.entity().select_choices_or_calculations?.find(e => e.code === this.previewValue)?.label[this.language().code] ?? null;
     this.previewValueChange.emit(value);
   }
 

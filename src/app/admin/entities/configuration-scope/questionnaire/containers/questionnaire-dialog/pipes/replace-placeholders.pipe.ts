@@ -1,10 +1,14 @@
 import {inject, Pipe, PipeTransform} from '@angular/core';
 // import DOMPurify from "dompurify";
 import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
-import {PreviewStateService} from '../services/preview-state.service';
-import {AnswerWithTimeLog} from '../models/kafka';
-import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
-import {QuestionType} from '../models/question';
+import {PreviewStateService} from '../containers/questionnaire-preview/services/preview-state.service';
+import {QuestionnaireDialogStateService} from '../services/questionnaire-dialog-state.service';
+import {QuestionType} from '../components/question-type/question-type.registry';
+import {AnswerWithTimeLog} from '../containers/questionnaire-preview/models/kafka';
+// import {PreviewStateService} from '../services/preview-state.service';
+// import {AnswerWithTimeLog} from '../models/kafka';
+// import {QuestionnaireDialogStateService} from '../../../services/questionnaire-dialog-state.service';
+// import {QuestionType} from '../models/question';
 
 @Pipe({
   name: 'replacePlaceholders',

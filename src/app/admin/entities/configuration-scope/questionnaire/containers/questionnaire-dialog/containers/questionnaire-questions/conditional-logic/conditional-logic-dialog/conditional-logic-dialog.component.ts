@@ -18,8 +18,8 @@ import {
 import {TagComponent} from '../../../../../../../../../../shared/components/tag/tag.component';
 import {BaseConfigService} from '../../../../../../../../../base-entities/services/base-config.service';
 import {DialogMode} from '../../../../../../../../../base-entities/enums/dialog';
-import {AppQuestion} from '../../../../../../models/questionnaire';
 import {OPERATOR_SYMBOLS} from '../conditional-logic-operator-selector/conditional-logic-operator-selector.component';
+import {AppQuestionnaireQuestion} from '../../../../../../models/questionnaire';
 
 export interface ConditionalLogicItem {
   operand: string;
@@ -58,7 +58,7 @@ export class ConditionalLogicDialogComponent implements OnInit, AfterViewInit {
     id: string;
     mode: DialogMode;
     entity?: ConditionalLogicItem[][];
-    questions: AppQuestion[];
+    questions: AppQuestionnaireQuestion[];
     selectedIndex: number;
   };
 

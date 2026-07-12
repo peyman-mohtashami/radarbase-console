@@ -1,5 +1,211 @@
-import {RadarOption} from "../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
+// import {RadarOption} from "../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
 
+//Common types:
+// export type AppLanguageCode = string;
+// or:
+// export type LanguageCode = 'en' | 'nl' | 'de';
+
+export type Localized<T> = Partial<Record<string, T>>;
+
+export type AppQuestionnaireLocalizedString = Localized<string>;
+
+// Questionnaire
+export interface AppQuestionnaire {
+  id?: string;
+  // Shared by all languages
+  name: string;
+  version: string;
+  modelVersion: string;
+  schedule: AppQuestionnaireSchedule;
+  defaultLanguage: AppQuestionnaireLanguage;
+  languages: AppQuestionnaireLanguage[];
+  title?: AppQuestionnaireLocalizedString;
+  description?: AppQuestionnaireLocalizedString;
+  estimatedCompletionTime?: string;
+  showInCalendar?: boolean;
+  isDemo?: boolean;
+  order?: string;
+  showIntroduction?: string;
+  startText?: AppQuestionnaireLocalizedString;
+  endText?: AppQuestionnaireLocalizedString;
+  warningEnabled?: boolean;
+  warn?: AppQuestionnaireLocalizedString;
+  questions: AppQuestionnaireQuestion[];
+  isActive?: boolean;
+  isValid?: boolean;
+  _name: string;
+  _search: string;
+}
+
+interface AppQuestionnaireSchedule {
+  onDemand?: boolean;
+  relativeToReferenceTime?: boolean;
+  referenceTimestamp?: string;
+  repeatedProtocol?: boolean;
+  repeatProtocol?: { unit?: string; amount?: string; };
+  repeatQuestionnaire?: { unit?: string; unitsFromZero?: string[]; };
+  completionWindow?: { unit?: string; amount?: string };
+  notification?: {
+    title?: AppQuestionnaireLocalizedString;
+    text?: AppQuestionnaireLocalizedString;
+  };
+  reminders?: {
+    enabled?: boolean;
+    unit?: string;
+    amount?: string;
+    repeat?: string;
+  };
+}
+
+export interface AppQuestionnaireLanguage {
+  code: string; //AppLanguageCode;
+  label: string;
+  nativeLabel?: string;
+  // enabled: boolean;
+  // completed?: boolean;
+  // translatedAt?: Date;
+  // translatedBy?: string;
+}
+
+//Question
+export interface AppQuestionnaireQuestion {
+  id?: string;
+  field_name: string;
+  field_type: string;
+  required_field?: string;
+  field_label: AppQuestionnaireLocalizedString;
+  section_header?: AppQuestionnaireLocalizedString;
+  select_choices_or_calculations?: AppQuestionnaireQuestionChoice[];
+  text_validation_type_or_show_slider_number?: string;
+  text_validation_min?: string;
+  text_validation_max?: string;
+  field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
+  field_note?: AppQuestionnaireLocalizedString;
+  range?: {min: number; max: number; step: number; labelLeft?: Record<string, string>; labelRight?: Record<string, string>};
+  matrix_group_name?: string;
+  matrix_ranking?: string;
+  branching_logic?: string;
+  conditionalLogic?: {operand: string; operator: string; value: string}[][];
+  show_selected_label?: boolean;
+  multi_line?: boolean;
+  calculation_fn?: string;
+  calculation_args?: string;
+  // date_min?: string;
+  // date_max?: string;
+  date_type?: string;
+  isValid?: boolean;
+  visible?: boolean;
+
+  // type: QuestionnaireQuestionType;
+  // required: boolean;
+  // title: AppQuestionnaireLocalizedString;
+  // description?: AppQuestionnaireLocalizedString;
+  // helpText?: AppQuestionnaireLocalizedString;
+  // options?: QuestionOption[];
+  // visibilityCondition?: Condition;
+}
+
+export interface AppQuestionnaireQuestionChoice {
+  id?: string;
+  code: string;
+  label: AppQuestionnaireLocalizedString;
+}
+
+// export interface Condition {
+//   questionId: string;
+//   operator: ConditionOperator;
+//   optionId?: string;
+//   value?: string;
+// }
+
+// ----------- For rendering
+export interface AppQuestionnaireLocalized {
+  // id: string;
+  // name: string;
+  // schedule: Schedule;
+  // title: string;
+  // description: string;
+  // questions: LocalizedQuestion[];
+
+  id?: string;
+  name: string;
+  version: string;
+  modelVersion: string;
+  schedule: AppQuestionnaireSchedule;
+  // defaultLanguage: AppLanguageCode;
+  // languages: AppQuestionnaireLanguage[];
+  title: string;
+  description: string;
+  estimatedCompletionTime?: string;
+  showInCalendar?: boolean;
+  isDemo?: boolean;
+  order?: string;
+  showIntroduction?: string;
+  startText?: string;
+  endText?: string;
+  warningEnabled?: boolean;
+  warn?: string;
+  questions: AppQuestionnaireQuestionLocalized[];
+  isActive?: boolean;
+  isValid?: boolean;
+  _name: string;
+  _search: string;
+}
+
+export interface AppQuestionnaireQuestionLocalized {
+  // id: string;
+  // type: QuestionType;
+  // required: boolean;
+  // title: string;
+  // description?: string;
+  // helpText?: string;
+  // options?: LocalizedQuestionOption[];
+  // visibilityCondition?: Condition;
+
+  id?: string;
+  field_name: string;
+  field_type: string;
+  required_field?: string;
+  field_label: string;
+  section_header?: string;
+  select_choices_or_calculations?: AppQuestionnaireQuestionChoiceLocalized[];
+  text_validation_type_or_show_slider_number?: string;
+  text_validation_min?: string;
+  text_validation_max?: string;
+  field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
+  field_note?: string;
+  range?: {min: number; max: number; step: number; labelLeft?: string; labelRight?: string};
+  matrix_group_name?: string;
+  matrix_ranking?: string;
+  branching_logic?: string;
+  conditionalLogic?: {operand: string; operator: string; value: string}[][];
+  show_selected_label?: boolean;
+  multi_line?: boolean;
+  calculation_fn?: string;
+  calculation_args?: string;
+  // date_min?: string;
+  // date_max?: string;
+  date_type?: string;
+  isValid?: boolean;
+  visible?: boolean;
+}
+
+export interface AppQuestionnaireQuestionChoiceLocalized {
+  // id: string;
+  // value: string;
+  // label: string;
+  //
+  id?: string;
+  code: string;
+  label: string;
+}
+
+
+export interface AppQuestionnaireTranslationProgress {
+  translated: number;
+  total: number;
+  percentage: number;
+}
 
 // export interface RadarQuestionnaire {
 //   name: string;
@@ -46,53 +252,53 @@ import {RadarOption} from "../../../../../shared/components/mat-dynamic-input/ma
 //   isValid?: boolean;
 // }
 
-export interface AppQuestionnaire {
-  _name: string;
-  _search: string;
-
-  name: string;
-  version: string;
-  modelVersion: string;
-  languages: RadarOption[];
-  defaultLanguage: RadarOption;
-  //
-  title?: Record<string, string>;
-  description?: Record<string, string>;
-  estimatedCompletionTime?: string;
-  showInCalendar?: boolean;
-  isDemo?: boolean;
-  order?: string;
-  //
-  showIntroduction?: string;
-  startText?: Record<string, string>;
-  endText?: Record<string, string>;
-  warningEnabled?: boolean;
-  warn?: Record<string, string>;
-  //
-  questions: AppQuestion[];
-  //
-  schedule?: {
-    onDemand?: boolean;
-    relativeToReferenceTime?: boolean;
-    referenceTimestamp?: string;
-    repeatedProtocol?: boolean;
-    repeatProtocol?: { unit?: string; amount?: string; };
-    repeatQuestionnaire?: { unit?: string; unitsFromZero?: string[]; };
-    completionWindow?: { unit?: string; amount?: string };
-    notification?: {
-      title?: Record<string, string>;
-      text?: Record<string, string>;
-    };
-    reminders?: {
-      enabled?: boolean;
-      unit?: string;
-      amount?: string;
-      repeat?: string;
-    };
-  },
-  isActive?: boolean;
-  isValid?: boolean;
-}
+// export interface AppQuestionnaire {
+//   _name: string;
+//   _search: string;
+//
+//   name: string;
+//   version: string;
+//   modelVersion: string;
+//   languages: RadarOption[];
+//   defaultLanguage: RadarOption;
+//   //
+//   title?: Record<string, string>;
+//   description?: Record<string, string>;
+//   estimatedCompletionTime?: string;
+//   showInCalendar?: boolean;
+//   isDemo?: boolean;
+//   order?: string;
+//   //
+//   showIntroduction?: string;
+//   startText?: Record<string, string>;
+//   endText?: Record<string, string>;
+//   warningEnabled?: boolean;
+//   warn?: Record<string, string>;
+//   //
+//   questions: AppQuestion[];
+//   //
+//   schedule?: {
+//     onDemand?: boolean;
+//     relativeToReferenceTime?: boolean;
+//     referenceTimestamp?: string;
+//     repeatedProtocol?: boolean;
+//     repeatProtocol?: { unit?: string; amount?: string; };
+//     repeatQuestionnaire?: { unit?: string; unitsFromZero?: string[]; };
+//     completionWindow?: { unit?: string; amount?: string };
+//     notification?: {
+//       title?: Record<string, string>;
+//       text?: Record<string, string>;
+//     };
+//     reminders?: {
+//       enabled?: boolean;
+//       unit?: string;
+//       amount?: string;
+//       repeat?: string;
+//     };
+//   },
+//   isActive?: boolean;
+//   isValid?: boolean;
+// }
 
 
 // export interface AppQuestionnaire extends RadarQuestionnaire {
@@ -139,38 +345,38 @@ export interface AppQuestionnaire {
 // }
 
 
-export interface AppQuestion {
-  id?: string;
-  field_name: string;
-  field_type: string;
-  required_field?: string;
-  field_label: Record<string, string>;
-  section_header?: Record<string, string>;
-  select_choices_or_calculations?: AppQuestionChoice[];
-  text_validation_type_or_show_slider_number?: string;
-  text_validation_min?: string;
-  text_validation_max?: string;
-  field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
-  field_note?: Record<string, string>;
-  range?: {min: number; max: number; step: number; labelLeft?: Record<string, string>; labelRight?: Record<string, string>};
-  matrix_group_name?: string;
-  matrix_ranking?: string;
-  branching_logic?: string;
-  conditionalLogic?: {operand: string; operator: string; value: string}[][];
-  show_selected_label?: boolean;
-  multi_line?: boolean;
-  calculation_fn?: string;
-  calculation_args?: string;
-  // date_min?: string;
-  // date_max?: string;
-  date_type?: string;
-  isValid?: boolean;
-  visible?: boolean;
-}
-
-export interface AppQuestionChoice {
-  code: string, label: Record<string, string>;
-}
+// export interface AppQuestion {
+//   id?: string;
+//   field_name: string;
+//   field_type: string;
+//   required_field?: string;
+//   field_label: Record<string, string>;
+//   section_header?: Record<string, string>;
+//   select_choices_or_calculations?: AppQuestionChoice[];
+//   text_validation_type_or_show_slider_number?: string;
+//   text_validation_min?: string;
+//   text_validation_max?: string;
+//   field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
+//   field_note?: Record<string, string>;
+//   range?: {min: number; max: number; step: number; labelLeft?: Record<string, string>; labelRight?: Record<string, string>};
+//   matrix_group_name?: string;
+//   matrix_ranking?: string;
+//   branching_logic?: string;
+//   conditionalLogic?: {operand: string; operator: string; value: string}[][];
+//   show_selected_label?: boolean;
+//   multi_line?: boolean;
+//   calculation_fn?: string;
+//   calculation_args?: string;
+//   // date_min?: string;
+//   // date_max?: string;
+//   date_type?: string;
+//   isValid?: boolean;
+//   visible?: boolean;
+// }
+//
+// export interface AppQuestionChoice {
+//   code: string, label: Record<string, string>;
+// }
 
 //--------------------------
 export const ISO_LANGUAGES_MAP: Record<string, {id: string; _name: string; nativeName: string;}> = {
@@ -1089,187 +1295,200 @@ export const ISO_LANGUAGES_MAP: Record<string, {id: string; _name: string; nativ
 export const DEFAULT_LANGUAGE = {"id":"en","_name":"English","nativeName":"English","name":"English"};
 
 
-export const ISO_LANGUAGES = [
-  // {"id":"ab","_name":"Abkhaz","nativeName":"аҧсуа"},
-  // {"id":"aa","_name":"Afar","nativeName":"Afaraf"},
-  // {"id":"af","_name":"Afrikaans","nativeName":"Afrikaans"},
-  // {"id":"ak","_name":"Akan","nativeName":"Akan"},
-  // {"id":"sq","_name":"Albanian","nativeName":"Shqip"},
-  // {"id":"am","_name":"Amharic","nativeName":"አማርኛ"},
-  // {"id":"ar","_name":"Arabic","nativeName":"العربية"},
-  // {"id":"an","_name":"Aragonese","nativeName":"Aragonés"},
-  // {"id":"hy","_name":"Armenian","nativeName":"Հայերեն"},
-  // {"id":"as","_name":"Assamese","nativeName":"অসমীয়া"},
-  // {"id":"av","_name":"Avaric","nativeName":"авар мацӀ, магӀарул мацӀ"},
-  // {"id":"ae","_name":"Avestan","nativeName":"avesta"},
-  // {"id":"ay","_name":"Aymara","nativeName":"aymar aru"},
-  // {"id":"az","_name":"Azerbaijani","nativeName":"azərbaycan dili"},
-  // {"id":"bm","_name":"Bambara","nativeName":"bamanankan"},
-  // {"id":"ba","_name":"Bashkir","nativeName":"башҡорт теле"},
-  // {"id":"eu","_name":"Basque","nativeName":"euskara, euskera"},
-  // {"id":"be","_name":"Belarusian","nativeName":"Беларуская"},
-  // {"id":"bn","_name":"Bengali","nativeName":"বাংলা"},
-  // {"id":"bh","_name":"Bihari","nativeName":"भोजपुरी"},
-  // {"id":"bi","_name":"Bislama","nativeName":"Bislama"},
-  // {"id":"bs","_name":"Bosnian","nativeName":"bosanski jezik"},
-  // {"id":"br","_name":"Breton","nativeName":"brezhoneg"},
-  // {"id":"bg","_name":"Bulgarian","nativeName":"български език"},
-  // {"id":"my","_name":"Burmese","nativeName":"ဗမာစာ"},
-  // {"id":"ca","_name":"Catalan; Valencian","nativeName":"Català"},
-  // {"id":"ch","_name":"Chamorro","nativeName":"Chamoru"},
-  // {"id":"ce","_name":"Chechen","nativeName":"нохчийн мотт"},
-  // {"id":"ny","_name":"Chichewa; Chewa; Nyanja","nativeName":"chiCheŵa, chinyanja"},
-  // {"id":"zh","_name":"Chinese","nativeName":"中文 (Zhōngwén), 汉语, 漢語"},
-  // {"id":"cv","_name":"Chuvash","nativeName":"чӑваш чӗлхи"},
-  // {"id":"kw","_name":"Cornish","nativeName":"Kernewek"},
-  // {"id":"co","_name":"Corsican","nativeName":"corsu, lingua corsa"},
-  // {"id":"cr","_name":"Cree","nativeName":"ᓀᐦᐃᔭᐍᐏᐣ"},
-  // {"id":"hr","_name":"Croatian","nativeName":"hrvatski"},
-  // {"id":"cs","_name":"Czech","nativeName":"česky, čeština"},
-  {"id":"da","_name":"Danish","nativeName":"dansk"},
-  // {"id":"dv","_name":"Divehi; Dhivehi; Maldivian;","nativeName":"ދިވެހި"},
-  {"id":"nl","_name":"Dutch","nativeName":"Nederlands, Vlaams"},
-  {"id":"en","_name":"English","nativeName":"English"},
-  // {"id":"eo","_name":"Esperanto","nativeName":"Esperanto"},
-  // {"id":"et","_name":"Estonian","nativeName":"eesti, eesti keel"},
-  // {"id":"ee","_name":"Ewe","nativeName":"Eʋegbe"},
-  // {"id":"fo","_name":"Faroese","nativeName":"føroyskt"},
-  // {"id":"fj","_name":"Fijian","nativeName":"vosa Vakaviti"},
-  // {"id":"fi","_name":"Finnish","nativeName":"suomi, suomen kieli"},
-  {"id":"fr","_name":"French","nativeName":"français, langue française"},
-  // {"id":"ff","_name":"Fula; Fulah; Pulaar; Pular","nativeName":"Fulfulde, Pulaar, Pular"},
-  // {"id":"gl","_name":"Galician","nativeName":"Galego"},
-  // {"id":"ka","_name":"Georgian","nativeName":"ქართული"},
-  {"id":"de","_name":"German","nativeName":"Deutsch"},
-  // {"id":"el","_name":"Greek, Modern","nativeName":"Ελληνικά"},
-  // {"id":"gn","_name":"Guaraní","nativeName":"Avañeẽ"},
-  // {"id":"gu","_name":"Gujarati","nativeName":"ગુજરાતી"},
-  // {"id":"ht","_name":"Haitian; Haitian Creole","nativeName":"Kreyòl ayisyen"},
-  // {"id":"ha","_name":"Hausa","nativeName":"Hausa, هَوُسَ"},
-  {"id":"he","_name":"Hebrew (modern)","nativeName":"עברית"},
-  // {"id":"hz","_name":"Herero","nativeName":"Otjiherero"},
-  // {"id":"hi","_name":"Hindi","nativeName":"हिन्दी, हिंदी"},
-  // {"id":"ho","_name":"Hiri Motu","nativeName":"Hiri Motu"},
-  // {"id":"hu","_name":"Hungarian","nativeName":"Magyar"},
-  // {"id":"ia","_name":"Interlingua","nativeName":"Interlingua"},
-  // {"id":"id","_name":"Indonesian","nativeName":"Bahasa Indonesia"},
-  // {"id":"ie","_name":"Interlingue","nativeName":"Originally called Occidental; then Interlingue after WWII"},
-  // {"id":"ga","_name":"Irish","nativeName":"Gaeilge"},
-  // {"id":"ig","_name":"Igbo","nativeName":"Asụsụ Igbo"},
-  // {"id":"ik","_name":"Inupiaq","nativeName":"Iñupiaq, Iñupiatun"},
-  // {"id":"io","_name":"Ido","nativeName":"Ido"},
-  // {"id":"is","_name":"Icelandic","nativeName":"Íslenska"},
-  {"id":"it","_name":"Italian","nativeName":"Italiano"},
-  // {"id":"iu","_name":"Inuktitut","nativeName":"ᐃᓄᒃᑎᑐᑦ"},
-  // {"id":"ja","_name":"Japanese","nativeName":"日本語 (にほんご／にっぽんご)"},
-  // {"id":"jv","_name":"Javanese","nativeName":"basa Jawa"},
-  // {"id":"kl","_name":"Kalaallisut, Greenlandic","nativeName":"kalaallisut, kalaallit oqaasii"},
-  // {"id":"kn","_name":"Kannada","nativeName":"ಕನ್ನಡ"},
-  // {"id":"kr","_name":"Kanuri","nativeName":"Kanuri"},
-  // {"id":"ks","_name":"Kashmiri","nativeName":"कश्मीरी, كشميري‎"},
-  // {"id":"kk","_name":"Kazakh","nativeName":"Қазақ тілі"},
-  // {"id":"km","_name":"Khmer","nativeName":"ភាសាខ្មែរ"},
-  // {"id":"ki","_name":"Kikuyu, Gikuyu","nativeName":"Gĩkũyũ"},
-  // {"id":"rw","_name":"Kinyarwanda","nativeName":"Ikinyarwanda"},
-  // {"id":"ky","_name":"Kirghiz, Kyrgyz","nativeName":"кыргыз тили"},
-  // {"id":"kv","_name":"Komi","nativeName":"коми кыв"},
-  // {"id":"kg","_name":"Kongo","nativeName":"KiKongo"},
-  // {"id":"ko","_name":"Korean","nativeName":"한국어 (韓國語), 조선말 (朝鮮語)"},
-  // {"id":"ku","_name":"Kurdish","nativeName":"Kurdî, كوردی‎"},
-  // {"id":"kj","_name":"Kwanyama, Kuanyama","nativeName":"Kuanyama"},
-  // {"id":"la","_name":"Latin","nativeName":"latine, lingua latina"},
-  // {"id":"lb","_name":"Luxembourgish, Letzeburgesch","nativeName":"Lëtzebuergesch"},
-  // {"id":"lg","_name":"Luganda","nativeName":"Luganda"},
-  // {"id":"li","_name":"Limburgish, Limburgan, Limburger","nativeName":"Limburgs"},
-  // {"id":"ln","_name":"Lingala","nativeName":"Lingála"},
-  // {"id":"lo","_name":"Lao","nativeName":"ພາສາລາວ"},
-  // {"id":"lt","_name":"Lithuanian","nativeName":"lietuvių kalba"},
-  // {"id":"lu","_name":"Luba-Katanga","nativeName":""},
-  // {"id":"lv","_name":"Latvian","nativeName":"latviešu valoda"},
-  // {"id":"gv","_name":"Manx","nativeName":"Gaelg, Gailck"},
-  // {"id":"mk","_name":"Macedonian","nativeName":"македонски јазик"},
-  // {"id":"mg","_name":"Malagasy","nativeName":"Malagasy fiteny"},
-  // {"id":"ms","_name":"Malay","nativeName":"bahasa Melayu, بهاس ملايو‎"},
-  // {"id":"ml","_name":"Malayalam","nativeName":"മലയാളം"},
-  // {"id":"mt","_name":"Maltese","nativeName":"Malti"},
-  // {"id":"mi","_name":"Māori","nativeName":"te reo Māori"},
-  // {"id":"mr","_name":"Marathi (Marāṭhī)","nativeName":"मराठी"},
-  // {"id":"mh","_name":"Marshallese","nativeName":"Kajin M̧ajeļ"},
-  // {"id":"mn","_name":"Mongolian","nativeName":"монгол"},
-  // {"id":"na","_name":"Nauru","nativeName":"Ekakairũ Naoero"},
-  // {"id":"nv","_name":"Navajo, Navaho","nativeName":"Diné bizaad, Dinékʼehǰí"},
-  // {"id":"nb","_name":"Norwegian Bokmål","nativeName":"Norsk bokmål"},
-  // {"id":"nd","_name":"North Ndebele","nativeName":"isiNdebele"},
-  // {"id":"ne","_name":"Nepali","nativeName":"नेपाली"},
-  // {"id":"ng","_name":"Ndonga","nativeName":"Owambo"},
-  // {"id":"nn","_name":"Norwegian Nynorsk","nativeName":"Norsk nynorsk"},
-  // {"id":"no","_name":"Norwegian","nativeName":"Norsk"},
-  // {"id":"ii","_name":"Nuosu","nativeName":"ꆈꌠ꒿ Nuosuhxop"},
-  // {"id":"nr","_name":"South Ndebele","nativeName":"isiNdebele"},
-  // {"id":"oc","_name":"Occitan","nativeName":"Occitan"},
-  // {"id":"oj","_name":"Ojibwe, Ojibwa","nativeName":"ᐊᓂᔑᓈᐯᒧᐎᓐ"},
-  // {"id":"cu","_name":"Old Church Slavonic, Church Slavic, Church Slavonic, Old Bulgarian, Old Slavonic","nativeName":"ѩзыкъ словѣньскъ"},
-  // {"id":"om","_name":"Oromo","nativeName":"Afaan Oromoo"},
-  // {"id":"or","_name":"Oriya","nativeName":"ଓଡ଼ିଆ"},
-  // {"id":"os","_name":"Ossetian, Ossetic","nativeName":"ирон æвзаг"},
-  // {"id":"pa","_name":"Panjabi, Punjabi","nativeName":"ਪੰਜਾਬੀ, پنجابی‎"},
-  // {"id":"pi","_name":"Pāli","nativeName":"पाऴि"},
-  // {"id":"fa","_name":"Persian","nativeName":"فارسی"},
-  {"id":"pl","_name":"Polish","nativeName":"polski"},
-  // {"id":"ps","_name":"Pashto, Pushto","nativeName":"پښتو"},
-  // {"id":"pt","_name":"Portuguese","nativeName":"Português"},
-  // {"id":"qu","_name":"Quechua","nativeName":"Runa Simi, Kichwa"},
-  // {"id":"rm","_name":"Romansh","nativeName":"rumantsch grischun"},
-  // {"id":"rn","_name":"Kirundi","nativeName":"kiRundi"},
-  // {"id":"ro","_name":"Romanian, Moldavian, Moldovan","nativeName":"română"},
-  // {"id":"ru","_name":"Russian","nativeName":"русский язык"},
-  // {"id":"sa","_name":"Sanskrit (Saṁskṛta)","nativeName":"संस्कृतम्"},
-  // {"id":"sc","_name":"Sardinian","nativeName":"sardu"},
-  // {"id":"sd","_name":"Sindhi","nativeName":"सिन्धी, سنڌي، سندھی‎"},
-  // {"id":"se","_name":"Northern Sami","nativeName":"Davvisámegiella"},
-  // {"id":"sm","_name":"Samoan","nativeName":"gagana faa Samoa"},
-  // {"id":"sg","_name":"Sango","nativeName":"yângâ tî sängö"},
-  // {"id":"sr","_name":"Serbian","nativeName":"српски језик"},
-  // {"id":"gd","_name":"Scottish Gaelic; Gaelic","nativeName":"Gàidhlig"},
-  // {"id":"sn","_name":"Shona","nativeName":"chiShona"},
-  // {"id":"si","_name":"Sinhala, Sinhalese","nativeName":"සිංහල"},
-  // {"id":"sk","_name":"Slovak","nativeName":"slovenčina"},
-  // {"id":"sl","_name":"Slovene","nativeName":"slovenščina"},
-  // {"id":"so","_name":"Somali","nativeName":"Soomaaliga, af Soomaali"},
-  // {"id":"st","_name":"Southern Sotho","nativeName":"Sesotho"},
-  {"id":"es","_name":"Spanish; Castilian","nativeName":"español, castellano"},
-  // {"id":"su","_name":"Sundanese","nativeName":"Basa Sunda"},
-  // {"id":"sw","_name":"Swahili","nativeName":"Kiswahili"},
-  // {"id":"ss","_name":"Swati","nativeName":"SiSwati"},
-  // {"id":"sv","_name":"Swedish","nativeName":"svenska"},
-  // {"id":"ta","_name":"Tamil","nativeName":"தமிழ்"},
-  // {"id":"te","_name":"Telugu","nativeName":"తెలుగు"},
-  // {"id":"tg","_name":"Tajik","nativeName":"тоҷикӣ, toğikī, تاجیکی‎"},
-  // {"id":"th","_name":"Thai","nativeName":"ไทย"},
-  // {"id":"ti","_name":"Tigrinya","nativeName":"ትግርኛ"},
-  // {"id":"bo","_name":"Tibetan Standard, Tibetan, Central","nativeName":"བོད་ཡིག"},
-  // {"id":"tk","_name":"Turkmen","nativeName":"Türkmen, Түркмен"},
-  // {"id":"tl","_name":"Tagalog","nativeName":"Wikang Tagalog, ᜏᜒᜃᜅ᜔ ᜆᜄᜎᜓᜄ᜔"},
-  // {"id":"tn","_name":"Tswana","nativeName":"Setswana"},
-  // {"id":"to","_name":"Tonga (Tonga Islands)","nativeName":"faka Tonga"},
-  // {"id":"tr","_name":"Turkish","nativeName":"Türkçe"},
-  // {"id":"ts","_name":"Tsonga","nativeName":"Xitsonga"},
-  // {"id":"tt","_name":"Tatar","nativeName":"татарча, tatarça, تاتارچا‎"},
-  // {"id":"tw","_name":"Twi","nativeName":"Twi"},
-  // {"id":"ty","_name":"Tahitian","nativeName":"Reo Tahiti"},
-  // {"id":"ug","_name":"Uighur, Uyghur","nativeName":"Uyƣurqə, ئۇيغۇرچە‎"},
-  // {"id":"uk","_name":"Ukrainian","nativeName":"українська"},
-  // {"id":"ur","_name":"Urdu","nativeName":"اردو"},
-  // {"id":"uz","_name":"Uzbek","nativeName":"zbek, Ўзбек, أۇزبېك‎"},
-  // {"id":"ve","_name":"Venda","nativeName":"Tshivenḓa"},
-  // {"id":"vi","_name":"Vietnamese","nativeName":"Tiếng Việt"},
-  // {"id":"vo","_name":"Volapük","nativeName":"Volapük"},
-  // {"id":"wa","_name":"Walloon","nativeName":"Walon"},
-  // {"id":"cy","_name":"Welsh","nativeName":"Cymraeg"},
-  // {"id":"wo","_name":"Wolof","nativeName":"Wollof"},
-  // {"id":"fy","_name":"Western Frisian","nativeName":"Frysk"},
-  // {"id":"xh","_name":"Xhosa","nativeName":"isiXhosa"},
-  // {"id":"yi","_name":"Yiddish","nativeName":"ייִדיש"},
-  // {"id":"yo","_name":"Yoruba","nativeName":"Yorùbá"},
-  // {"id":"za","_name":"Zhuang, Chuang","nativeName":"Saɯ cueŋƅ, Saw cuengh"}
+export const ISO_LANGUAGES: AppQuestionnaireLanguage[] = [
+  {code:"da", label: "Danish", nativeLabel:"dansk" },
+  {code:"nl", label: "Dutch", nativeLabel:"Nederlands, Vlaams" },
+  {code:"en", label: "English", nativeLabel:"English" },
+  {code:"fr", label: "French", nativeLabel:"français, langue française" },
+  {code:"de", label: "German", nativeLabel:"Deutsch" },
+  {code:"he", label: "Hebrew (modern)", nativeLabel:"עברית" },
+  {code:"it", label: "Italian", nativeLabel:"Italiano" },
+  {code:"pl", label: "Polish", nativeLabel:"polski" },
+  {code:"es", label: "Spanish; Castilian", nativeLabel:"español, castellano" },
 ]
+
+//
+// export const ISO_LANGUAGES = [
+//   // {"id":"ab","_name":"Abkhaz","nativeName":"аҧсуа"},
+//   // {"id":"aa","_name":"Afar","nativeName":"Afaraf"},
+//   // {"id":"af","_name":"Afrikaans","nativeName":"Afrikaans"},
+//   // {"id":"ak","_name":"Akan","nativeName":"Akan"},
+//   // {"id":"sq","_name":"Albanian","nativeName":"Shqip"},
+//   // {"id":"am","_name":"Amharic","nativeName":"አማርኛ"},
+//   // {"id":"ar","_name":"Arabic","nativeName":"العربية"},
+//   // {"id":"an","_name":"Aragonese","nativeName":"Aragonés"},
+//   // {"id":"hy","_name":"Armenian","nativeName":"Հայերեն"},
+//   // {"id":"as","_name":"Assamese","nativeName":"অসমীয়া"},
+//   // {"id":"av","_name":"Avaric","nativeName":"авар мацӀ, магӀарул мацӀ"},
+//   // {"id":"ae","_name":"Avestan","nativeName":"avesta"},
+//   // {"id":"ay","_name":"Aymara","nativeName":"aymar aru"},
+//   // {"id":"az","_name":"Azerbaijani","nativeName":"azərbaycan dili"},
+//   // {"id":"bm","_name":"Bambara","nativeName":"bamanankan"},
+//   // {"id":"ba","_name":"Bashkir","nativeName":"башҡорт теле"},
+//   // {"id":"eu","_name":"Basque","nativeName":"euskara, euskera"},
+//   // {"id":"be","_name":"Belarusian","nativeName":"Беларуская"},
+//   // {"id":"bn","_name":"Bengali","nativeName":"বাংলা"},
+//   // {"id":"bh","_name":"Bihari","nativeName":"भोजपुरी"},
+//   // {"id":"bi","_name":"Bislama","nativeName":"Bislama"},
+//   // {"id":"bs","_name":"Bosnian","nativeName":"bosanski jezik"},
+//   // {"id":"br","_name":"Breton","nativeName":"brezhoneg"},
+//   // {"id":"bg","_name":"Bulgarian","nativeName":"български език"},
+//   // {"id":"my","_name":"Burmese","nativeName":"ဗမာစာ"},
+//   // {"id":"ca","_name":"Catalan; Valencian","nativeName":"Català"},
+//   // {"id":"ch","_name":"Chamorro","nativeName":"Chamoru"},
+//   // {"id":"ce","_name":"Chechen","nativeName":"нохчийн мотт"},
+//   // {"id":"ny","_name":"Chichewa; Chewa; Nyanja","nativeName":"chiCheŵa, chinyanja"},
+//   // {"id":"zh","_name":"Chinese","nativeName":"中文 (Zhōngwén), 汉语, 漢語"},
+//   // {"id":"cv","_name":"Chuvash","nativeName":"чӑваш чӗлхи"},
+//   // {"id":"kw","_name":"Cornish","nativeName":"Kernewek"},
+//   // {"id":"co","_name":"Corsican","nativeName":"corsu, lingua corsa"},
+//   // {"id":"cr","_name":"Cree","nativeName":"ᓀᐦᐃᔭᐍᐏᐣ"},
+//   // {"id":"hr","_name":"Croatian","nativeName":"hrvatski"},
+//   // {"id":"cs","_name":"Czech","nativeName":"česky, čeština"},
+//   {"id":"da","_name":"Danish","nativeName":"dansk"},
+//   // {"id":"dv","_name":"Divehi; Dhivehi; Maldivian;","nativeName":"ދިވެހި"},
+//   {"id":"nl","_name":"Dutch","nativeName":"Nederlands, Vlaams"},
+//   {"id":"en","_name":"English","nativeName":"English"},
+//   // {"id":"eo","_name":"Esperanto","nativeName":"Esperanto"},
+//   // {"id":"et","_name":"Estonian","nativeName":"eesti, eesti keel"},
+//   // {"id":"ee","_name":"Ewe","nativeName":"Eʋegbe"},
+//   // {"id":"fo","_name":"Faroese","nativeName":"føroyskt"},
+//   // {"id":"fj","_name":"Fijian","nativeName":"vosa Vakaviti"},
+//   // {"id":"fi","_name":"Finnish","nativeName":"suomi, suomen kieli"},
+//   {"id":"fr","_name":"French","nativeName":"français, langue française"},
+//   // {"id":"ff","_name":"Fula; Fulah; Pulaar; Pular","nativeName":"Fulfulde, Pulaar, Pular"},
+//   // {"id":"gl","_name":"Galician","nativeName":"Galego"},
+//   // {"id":"ka","_name":"Georgian","nativeName":"ქართული"},
+//   {"id":"de","_name":"German","nativeName":"Deutsch"},
+//   // {"id":"el","_name":"Greek, Modern","nativeName":"Ελληνικά"},
+//   // {"id":"gn","_name":"Guaraní","nativeName":"Avañeẽ"},
+//   // {"id":"gu","_name":"Gujarati","nativeName":"ગુજરાતી"},
+//   // {"id":"ht","_name":"Haitian; Haitian Creole","nativeName":"Kreyòl ayisyen"},
+//   // {"id":"ha","_name":"Hausa","nativeName":"Hausa, هَوُسَ"},
+//   {"id":"he","_name":"Hebrew (modern)","nativeName":"עברית"},
+//   // {"id":"hz","_name":"Herero","nativeName":"Otjiherero"},
+//   // {"id":"hi","_name":"Hindi","nativeName":"हिन्दी, हिंदी"},
+//   // {"id":"ho","_name":"Hiri Motu","nativeName":"Hiri Motu"},
+//   // {"id":"hu","_name":"Hungarian","nativeName":"Magyar"},
+//   // {"id":"ia","_name":"Interlingua","nativeName":"Interlingua"},
+//   // {"id":"id","_name":"Indonesian","nativeName":"Bahasa Indonesia"},
+//   // {"id":"ie","_name":"Interlingue","nativeName":"Originally called Occidental; then Interlingue after WWII"},
+//   // {"id":"ga","_name":"Irish","nativeName":"Gaeilge"},
+//   // {"id":"ig","_name":"Igbo","nativeName":"Asụsụ Igbo"},
+//   // {"id":"ik","_name":"Inupiaq","nativeName":"Iñupiaq, Iñupiatun"},
+//   // {"id":"io","_name":"Ido","nativeName":"Ido"},
+//   // {"id":"is","_name":"Icelandic","nativeName":"Íslenska"},
+//   {"id":"it","_name":"Italian","nativeName":"Italiano"},
+//   // {"id":"iu","_name":"Inuktitut","nativeName":"ᐃᓄᒃᑎᑐᑦ"},
+//   // {"id":"ja","_name":"Japanese","nativeName":"日本語 (にほんご／にっぽんご)"},
+//   // {"id":"jv","_name":"Javanese","nativeName":"basa Jawa"},
+//   // {"id":"kl","_name":"Kalaallisut, Greenlandic","nativeName":"kalaallisut, kalaallit oqaasii"},
+//   // {"id":"kn","_name":"Kannada","nativeName":"ಕನ್ನಡ"},
+//   // {"id":"kr","_name":"Kanuri","nativeName":"Kanuri"},
+//   // {"id":"ks","_name":"Kashmiri","nativeName":"कश्मीरी, كشميري‎"},
+//   // {"id":"kk","_name":"Kazakh","nativeName":"Қазақ тілі"},
+//   // {"id":"km","_name":"Khmer","nativeName":"ភាសាខ្មែរ"},
+//   // {"id":"ki","_name":"Kikuyu, Gikuyu","nativeName":"Gĩkũyũ"},
+//   // {"id":"rw","_name":"Kinyarwanda","nativeName":"Ikinyarwanda"},
+//   // {"id":"ky","_name":"Kirghiz, Kyrgyz","nativeName":"кыргыз тили"},
+//   // {"id":"kv","_name":"Komi","nativeName":"коми кыв"},
+//   // {"id":"kg","_name":"Kongo","nativeName":"KiKongo"},
+//   // {"id":"ko","_name":"Korean","nativeName":"한국어 (韓國語), 조선말 (朝鮮語)"},
+//   // {"id":"ku","_name":"Kurdish","nativeName":"Kurdî, كوردی‎"},
+//   // {"id":"kj","_name":"Kwanyama, Kuanyama","nativeName":"Kuanyama"},
+//   // {"id":"la","_name":"Latin","nativeName":"latine, lingua latina"},
+//   // {"id":"lb","_name":"Luxembourgish, Letzeburgesch","nativeName":"Lëtzebuergesch"},
+//   // {"id":"lg","_name":"Luganda","nativeName":"Luganda"},
+//   // {"id":"li","_name":"Limburgish, Limburgan, Limburger","nativeName":"Limburgs"},
+//   // {"id":"ln","_name":"Lingala","nativeName":"Lingála"},
+//   // {"id":"lo","_name":"Lao","nativeName":"ພາສາລາວ"},
+//   // {"id":"lt","_name":"Lithuanian","nativeName":"lietuvių kalba"},
+//   // {"id":"lu","_name":"Luba-Katanga","nativeName":""},
+//   // {"id":"lv","_name":"Latvian","nativeName":"latviešu valoda"},
+//   // {"id":"gv","_name":"Manx","nativeName":"Gaelg, Gailck"},
+//   // {"id":"mk","_name":"Macedonian","nativeName":"македонски јазик"},
+//   // {"id":"mg","_name":"Malagasy","nativeName":"Malagasy fiteny"},
+//   // {"id":"ms","_name":"Malay","nativeName":"bahasa Melayu, بهاس ملايو‎"},
+//   // {"id":"ml","_name":"Malayalam","nativeName":"മലയാളം"},
+//   // {"id":"mt","_name":"Maltese","nativeName":"Malti"},
+//   // {"id":"mi","_name":"Māori","nativeName":"te reo Māori"},
+//   // {"id":"mr","_name":"Marathi (Marāṭhī)","nativeName":"मराठी"},
+//   // {"id":"mh","_name":"Marshallese","nativeName":"Kajin M̧ajeļ"},
+//   // {"id":"mn","_name":"Mongolian","nativeName":"монгол"},
+//   // {"id":"na","_name":"Nauru","nativeName":"Ekakairũ Naoero"},
+//   // {"id":"nv","_name":"Navajo, Navaho","nativeName":"Diné bizaad, Dinékʼehǰí"},
+//   // {"id":"nb","_name":"Norwegian Bokmål","nativeName":"Norsk bokmål"},
+//   // {"id":"nd","_name":"North Ndebele","nativeName":"isiNdebele"},
+//   // {"id":"ne","_name":"Nepali","nativeName":"नेपाली"},
+//   // {"id":"ng","_name":"Ndonga","nativeName":"Owambo"},
+//   // {"id":"nn","_name":"Norwegian Nynorsk","nativeName":"Norsk nynorsk"},
+//   // {"id":"no","_name":"Norwegian","nativeName":"Norsk"},
+//   // {"id":"ii","_name":"Nuosu","nativeName":"ꆈꌠ꒿ Nuosuhxop"},
+//   // {"id":"nr","_name":"South Ndebele","nativeName":"isiNdebele"},
+//   // {"id":"oc","_name":"Occitan","nativeName":"Occitan"},
+//   // {"id":"oj","_name":"Ojibwe, Ojibwa","nativeName":"ᐊᓂᔑᓈᐯᒧᐎᓐ"},
+//   // {"id":"cu","_name":"Old Church Slavonic, Church Slavic, Church Slavonic, Old Bulgarian, Old Slavonic","nativeName":"ѩзыкъ словѣньскъ"},
+//   // {"id":"om","_name":"Oromo","nativeName":"Afaan Oromoo"},
+//   // {"id":"or","_name":"Oriya","nativeName":"ଓଡ଼ିଆ"},
+//   // {"id":"os","_name":"Ossetian, Ossetic","nativeName":"ирон æвзаг"},
+//   // {"id":"pa","_name":"Panjabi, Punjabi","nativeName":"ਪੰਜਾਬੀ, پنجابی‎"},
+//   // {"id":"pi","_name":"Pāli","nativeName":"पाऴि"},
+//   // {"id":"fa","_name":"Persian","nativeName":"فارسی"},
+//   {"id":"pl","_name":"Polish","nativeName":"polski"},
+//   // {"id":"ps","_name":"Pashto, Pushto","nativeName":"پښتو"},
+//   // {"id":"pt","_name":"Portuguese","nativeName":"Português"},
+//   // {"id":"qu","_name":"Quechua","nativeName":"Runa Simi, Kichwa"},
+//   // {"id":"rm","_name":"Romansh","nativeName":"rumantsch grischun"},
+//   // {"id":"rn","_name":"Kirundi","nativeName":"kiRundi"},
+//   // {"id":"ro","_name":"Romanian, Moldavian, Moldovan","nativeName":"română"},
+//   // {"id":"ru","_name":"Russian","nativeName":"русский язык"},
+//   // {"id":"sa","_name":"Sanskrit (Saṁskṛta)","nativeName":"संस्कृतम्"},
+//   // {"id":"sc","_name":"Sardinian","nativeName":"sardu"},
+//   // {"id":"sd","_name":"Sindhi","nativeName":"सिन्धी, سنڌي، سندھی‎"},
+//   // {"id":"se","_name":"Northern Sami","nativeName":"Davvisámegiella"},
+//   // {"id":"sm","_name":"Samoan","nativeName":"gagana faa Samoa"},
+//   // {"id":"sg","_name":"Sango","nativeName":"yângâ tî sängö"},
+//   // {"id":"sr","_name":"Serbian","nativeName":"српски језик"},
+//   // {"id":"gd","_name":"Scottish Gaelic; Gaelic","nativeName":"Gàidhlig"},
+//   // {"id":"sn","_name":"Shona","nativeName":"chiShona"},
+//   // {"id":"si","_name":"Sinhala, Sinhalese","nativeName":"සිංහල"},
+//   // {"id":"sk","_name":"Slovak","nativeName":"slovenčina"},
+//   // {"id":"sl","_name":"Slovene","nativeName":"slovenščina"},
+//   // {"id":"so","_name":"Somali","nativeName":"Soomaaliga, af Soomaali"},
+//   // {"id":"st","_name":"Southern Sotho","nativeName":"Sesotho"},
+//   {"id":"es","_name":"Spanish; Castilian","nativeName":"español, castellano"},
+//   // {"id":"su","_name":"Sundanese","nativeName":"Basa Sunda"},
+//   // {"id":"sw","_name":"Swahili","nativeName":"Kiswahili"},
+//   // {"id":"ss","_name":"Swati","nativeName":"SiSwati"},
+//   // {"id":"sv","_name":"Swedish","nativeName":"svenska"},
+//   // {"id":"ta","_name":"Tamil","nativeName":"தமிழ்"},
+//   // {"id":"te","_name":"Telugu","nativeName":"తెలుగు"},
+//   // {"id":"tg","_name":"Tajik","nativeName":"тоҷикӣ, toğikī, تاجیکی‎"},
+//   // {"id":"th","_name":"Thai","nativeName":"ไทย"},
+//   // {"id":"ti","_name":"Tigrinya","nativeName":"ትግርኛ"},
+//   // {"id":"bo","_name":"Tibetan Standard, Tibetan, Central","nativeName":"བོད་ཡིག"},
+//   // {"id":"tk","_name":"Turkmen","nativeName":"Türkmen, Түркмен"},
+//   // {"id":"tl","_name":"Tagalog","nativeName":"Wikang Tagalog, ᜏᜒᜃᜅ᜔ ᜆᜄᜎᜓᜄ᜔"},
+//   // {"id":"tn","_name":"Tswana","nativeName":"Setswana"},
+//   // {"id":"to","_name":"Tonga (Tonga Islands)","nativeName":"faka Tonga"},
+//   // {"id":"tr","_name":"Turkish","nativeName":"Türkçe"},
+//   // {"id":"ts","_name":"Tsonga","nativeName":"Xitsonga"},
+//   // {"id":"tt","_name":"Tatar","nativeName":"татарча, tatarça, تاتارچا‎"},
+//   // {"id":"tw","_name":"Twi","nativeName":"Twi"},
+//   // {"id":"ty","_name":"Tahitian","nativeName":"Reo Tahiti"},
+//   // {"id":"ug","_name":"Uighur, Uyghur","nativeName":"Uyƣurqə, ئۇيغۇرچە‎"},
+//   // {"id":"uk","_name":"Ukrainian","nativeName":"українська"},
+//   // {"id":"ur","_name":"Urdu","nativeName":"اردو"},
+//   // {"id":"uz","_name":"Uzbek","nativeName":"zbek, Ўзбек, أۇزبېك‎"},
+//   // {"id":"ve","_name":"Venda","nativeName":"Tshivenḓa"},
+//   // {"id":"vi","_name":"Vietnamese","nativeName":"Tiếng Việt"},
+//   // {"id":"vo","_name":"Volapük","nativeName":"Volapük"},
+//   // {"id":"wa","_name":"Walloon","nativeName":"Walon"},
+//   // {"id":"cy","_name":"Welsh","nativeName":"Cymraeg"},
+//   // {"id":"wo","_name":"Wolof","nativeName":"Wollof"},
+//   // {"id":"fy","_name":"Western Frisian","nativeName":"Frysk"},
+//   // {"id":"xh","_name":"Xhosa","nativeName":"isiXhosa"},
+//   // {"id":"yi","_name":"Yiddish","nativeName":"ייִדיש"},
+//   // {"id":"yo","_name":"Yoruba","nativeName":"Yorùbá"},
+//   // {"id":"za","_name":"Zhuang, Chuang","nativeName":"Saɯ cueŋƅ, Saw cuengh"}
+// ]

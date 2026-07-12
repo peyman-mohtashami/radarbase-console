@@ -9,8 +9,8 @@ import {QuestionViewComponent} from '../question-view/question-view.component';
 import {
   OperatorSelectorComponent
 } from '../conditional-logic-operator-selector/conditional-logic-operator-selector.component';
-import {AppQuestion} from '../../../../../../models/questionnaire';
 import {QuestionnaireDialogStateService} from '../../../../services/questionnaire-dialog-state.service';
+import {AppQuestionnaireQuestion} from '../../../../../../models/questionnaire';
 
 @Component({
   selector: 'app-conditional-logic-item',
@@ -28,7 +28,7 @@ import {QuestionnaireDialogStateService} from '../../../../services/questionnair
 export class ConditionalLogicItemComponent implements OnInit {
   protected dialogState = inject(QuestionnaireDialogStateService);
 
-  questions = input.required<AppQuestion[]>();
+  questions = input.required<AppQuestionnaireQuestion[]>();
   index = input.required<number>();
   conditionalLogicItem = input.required<ConditionalLogicItem>();
   selectedIndex = input.required<number>();
@@ -36,7 +36,7 @@ export class ConditionalLogicItemComponent implements OnInit {
   removeEvent = output<number>();
   itemEvent = output<ConditionalLogicItem>();
 
-  selectedQuestion?: AppQuestion;
+  selectedQuestion?: AppQuestionnaireQuestion;
 
   operand = '';
   operator= '';

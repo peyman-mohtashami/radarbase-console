@@ -1,15 +1,24 @@
 import {Component, inject, OnDestroy, OnInit, output} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
-import {AppQuestionnaire} from '../../../../models/questionnaire';
+import {AppQuestionnaire, AppQuestionnaireLanguage} from '../../../../models/questionnaire';
 import {ValidatorError} from '../../../../../../../../shared/utils/validators';
 import {debounceTime} from 'rxjs/operators';
 import {Subscription} from 'rxjs';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
-import {MatFormField, MatInput} from '@angular/material/input';
+import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
-import {TextFormGroupComponent} from '../questionnaire-questions/text-form-group/text-form-group.component';
 import {QuestionnaireDialogStateService} from '../../services/questionnaire-dialog-state.service';
+import {CdkTextareaAutosize} from '@angular/cdk/text-field';
+
+interface CustomMessagesFormModel {
+  showIntroduction: string;
+  startText: string;
+  endText: string;
+  warningEnabled: boolean;
+  warn: string;
+  estimatedCompletionTime: string;
+}
 
 @Component({
   selector: 'app-questionnaire-custom-messages',
@@ -22,7 +31,8 @@ import {QuestionnaireDialogStateService} from '../../services/questionnaire-dial
     MatInput,
     MatSelect,
     MatOption,
-    TextFormGroupComponent,
+    MatError,
+    CdkTextareaAutosize,
   ]
 })
 export class QuestionnaireCustomMessagesComponent implements OnInit, OnDestroy {
@@ -34,10 +44,10 @@ export class QuestionnaireCustomMessagesComponent implements OnInit, OnDestroy {
 
   form = new FormGroup({
     showIntroduction: new FormControl<string>('no', {nonNullable: true}),
-    startText: new FormGroup({}),
-    endText: new FormGroup({}),
+    startText: new FormControl<string>('', {nonNullable: true}),
+    endText: new FormControl<string>('', {nonNullable: true}),
     warningEnabled: new FormControl<boolean>(false, {nonNullable: true}),
-    warn: new FormGroup({}),
+    warn: new FormControl<string>('', {nonNullable: true}),
     estimatedCompletionTime: new FormControl<string>('', {nonNullable: true}),
   });
 
@@ -47,28 +57,57 @@ export class QuestionnaireCustomMessagesComponent implements OnInit, OnDestroy {
     this.subscription = this.form.valueChanges.pipe(
       debounceTime(300)
     ).subscribe(() => {
-      const formValue = this.form.getRawValue();
-      const entity = this.dialogState.selectedQuestionnaire();
-
-      const updated = {
-        ...entity,
-        showIntroduction: formValue.showIntroduction,
-        startText: {...entity?.startText, ...formValue.startText},
-        endText: {...entity?.endText, ...formValue.endText},
-        warningEnabled: formValue.warningEnabled,
-        warn: {...entity?.warn, ...formValue.warn},
-        estimatedCompletionTime: formValue.estimatedCompletionTime,
-      } as AppQuestionnaire;
-
+      const appQuestionnaire = this.dialogState.selectedQuestionnaire()!;
+      const updated = this.merge(appQuestionnaire, this.form.getRawValue(), appQuestionnaire?.defaultLanguage);
       this.dialogState.selectedQuestionnaire.set(updated);
       this.valid.emit(this.form.valid);
     });
 
-    const entity = this.dialogState.selectedQuestionnaire();
-    if (entity) {
-      this.form.patchValue(entity);
+    const appQuestionnaire = this.dialogState.selectedQuestionnaire();
+    if (appQuestionnaire) {
+      const model = this.toFormModel(appQuestionnaire, appQuestionnaire.defaultLanguage ?? 'en');
+      this.form.patchValue(model);
       this.valid.emit(this.form.valid);
     }
+  }
+
+  toFormModel(
+    questionnaire: AppQuestionnaire,
+    language: AppQuestionnaireLanguage
+  ): CustomMessagesFormModel {
+    return {
+      showIntroduction: questionnaire.showIntroduction ?? '',
+      startText: questionnaire.startText?.[language.code] ?? '',
+      endText: questionnaire.endText?.[language.code] ?? '',
+      warningEnabled: questionnaire.warningEnabled ?? false,
+      warn: questionnaire.warn?.[language.code] ?? '',
+      estimatedCompletionTime: questionnaire.estimatedCompletionTime ?? '',
+    };
+  }
+
+  merge(
+    questionnaire: AppQuestionnaire | undefined,
+    form: CustomMessagesFormModel,
+    language: AppQuestionnaireLanguage
+  ): AppQuestionnaire {
+    return {
+      ...questionnaire,
+      showIntroduction: form.showIntroduction,
+      startText: {
+        ...questionnaire?.startText,
+        [language.code]: form.startText
+      },
+      endText: {
+        ...questionnaire?.endText,
+        [language.code]: form.endText
+      },
+      warningEnabled: form.warningEnabled,
+      warn: {
+        ...questionnaire?.warn,
+        [language.code]: form.warn
+      },
+      estimatedCompletionTime: form.estimatedCompletionTime,
+    } as AppQuestionnaire;
   }
 
   ngOnDestroy() {

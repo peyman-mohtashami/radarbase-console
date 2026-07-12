@@ -53,7 +53,7 @@ export class PermissionService extends UserService {
       if (currentOrganization) {
         if (e._roles?._organizationAdmin) {
           const organization = e._roles._organizations?.find(o =>
-            o._name === currentOrganization);
+            o.name === currentOrganization);
           // o._name === currentOrganization?.name);
           if (organization) {
             return true;
