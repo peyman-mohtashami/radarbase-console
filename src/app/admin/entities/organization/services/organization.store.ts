@@ -45,7 +45,7 @@ export class OrganizationStore {
     }
   }
 
-  async delete(id: number) {
+  async delete(id: string) {
     this.loading.set(true);
     try {
       await firstValueFrom(this.api.delete(id));

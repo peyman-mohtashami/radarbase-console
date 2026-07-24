@@ -34,8 +34,8 @@ export class OrganizationApiService {
     return this.http.put<OrganizationDto>(`${environment.apiUrl}api/organizations`, entity);
   }
 
-  delete(entity: AppOrganization): Observable<void> {
-    return this.http.delete<void>(`${environment.apiUrl}api/organizations/${entity.name}`);
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}api/organizations/${id}`);
   }
 }
 

@@ -1,9 +1,0 @@
-@if (createdBy() && createdBy() !== 'system') {
-  <app-tag [link]='["/admin/users", createdBy() ?? ""]' class="bg-primary/20 text-primary">
-    {{ createdBy() || '-' }}
-  </app-tag>
-} @else {
-  <span class="uppercase">
-    {{ createdBy() || '-' }}
-  </span>
-}

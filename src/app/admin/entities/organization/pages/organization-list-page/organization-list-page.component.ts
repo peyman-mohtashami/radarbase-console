@@ -31,7 +31,16 @@ import {TranslatePipe} from '@ngx-translate/core';
     TranslatePipe,
   ]
 })
-export class OrganizationListPageComponent extends BaseEntityListPageComponent<AppOrganization, RadarOrganization> {
+export class OrganizationListPageComponent { //} extends BaseEntityListPageComponent<AppOrganization, RadarOrganization> {
+  readonly store = inject(UserStore);
+
+  create()
+
+  edit()
+
+  delete()
+
+  refresh()
 
   override entityService = inject(OrganizationService);
   override configService = inject(OrganizationConfigService);
