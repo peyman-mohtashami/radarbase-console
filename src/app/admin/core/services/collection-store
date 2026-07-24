@@ -1,0 +1,15 @@
+readonly items
+
+readonly selected
+
+readonly loading
+
+readonly error
+
+readonly page
+
+readonly total
+
+readonly filter
+
+readonly sort

@@ -51,11 +51,11 @@ import {HttpErrorResponse} from '@angular/common/http';
     FormField,
   ]
 })
-export class OrganizationDialogComponent implements OnInit, AfterViewInit, OnDestroy {
+export class OrganizationFormDialogComponent implements OnInit, AfterViewInit, OnDestroy {
   protected readonly DialogMode = DialogMode;
 
   configService = inject(OrganizationConfigService);
-  dialogRef = inject(MatDialogRef<OrganizationDialogComponent>);
+  dialogRef = inject(MatDialogRef<OrganizationFormDialogComponent>);
   dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
     mode: DialogMode;
