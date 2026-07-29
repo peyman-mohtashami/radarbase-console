@@ -4,10 +4,10 @@ import {MatDialogRef} from '@angular/material/dialog';
 import {HttpErrorResponse} from '@angular/common/http';
 import {AppConfig, ConfigDto} from '../models/config';
 import {ConfigService} from './config.service';
-import {ConfigDialogComponent} from '../containers/config-dialog/config-dialog.component';
-import {ConfigPublishDialogComponent} from '../containers/config-publish-dialog/config-publish-dialog.component';
 import {BaseDialogService} from '../../../../base-entities/services/base-dialog.service';
 import {ConfigConfigService} from './config-config.service';
+import {ConfigDialogComponent} from '../dialogs/config-dialog/config-dialog.component';
+import {ConfigPublishDialogComponent} from '../dialogs/config-publish-dialog/config-publish-dialog.component';
 
 @Injectable({providedIn: 'root'})
 export class ConfigDialogService extends BaseDialogService<AppConfig, ConfigDto, ConfigDialogComponent> {

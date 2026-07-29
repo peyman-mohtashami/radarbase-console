@@ -22,7 +22,7 @@ import {BaseEntityDialogComponent} from '../entity-dialog/base-entity-dialog.com
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-export class BaseEntityListPageComponent<T extends { _name: string; }, U> implements OnInit, OnDestroy {
+export class BaseEntityListPageComponent<T extends { _name?: string; name?: string; }, U> implements OnInit, OnDestroy {
   protected readonly DialogMode = DialogMode;
   protected readonly ROLES = ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;

@@ -10,7 +10,7 @@ import {SubjectDialogMode} from '../../../entities/project-subject/enums/dialog'
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-export class BaseEntityTableRowComponent<T extends ({_name: string;})> {
+export class BaseEntityTableRowComponent<T extends ({_name?: string; name?: string;})> {
   protected readonly ROLES = ROLES;
   protected readonly DialogMode = DialogMode;
   protected readonly DetailType = DetailType;

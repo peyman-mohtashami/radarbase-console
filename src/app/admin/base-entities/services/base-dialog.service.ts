@@ -9,7 +9,7 @@ import {BaseEntityService} from './base-entity.service';
 import {BaseConfigService} from './base-config.service';
 
 @Injectable({providedIn: 'root'})
-export class BaseDialogService<T extends {_name: string;}, U, V extends BaseEntityDialogComponent<T>> {
+export class BaseDialogService<T extends {_name?: string; name?: string}, U, V extends BaseEntityDialogComponent<T>> {
   protected router = inject(Router);
   protected activatedRoute = inject(ActivatedRoute);
   protected dialog = inject(MatDialog);

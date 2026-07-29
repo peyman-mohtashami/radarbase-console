@@ -20,8 +20,8 @@ export class ConfigService extends BaseEntityService<AppConfig, ConfigDto> {
     return {
       ...entity,
       id: entity.name,
-      _name: entity.name,
-      _search: entity.name
+      name: entity.name,
+      search: entity.name
     };
   }
 
@@ -61,7 +61,7 @@ export class ConfigService extends BaseEntityService<AppConfig, ConfigDto> {
   }
 
   override getEntity(key: number | string): AppConfig {
-    const entity = this.updatedList.find(item => item._name === key);
+    const entity = this.updatedList.find(item => item.name === key);
     if (!entity) throw new Error(`Entity with id ${key} not found`);
     return entity;
   }

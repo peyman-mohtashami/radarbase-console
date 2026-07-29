@@ -6,7 +6,7 @@ import {map, tap} from 'rxjs/operators';
 import {RbSort} from '../models/table.model';
 import {BaseConfigService} from './base-config.service';
 
-export class BaseEntityService<T extends {_name: string}, U> {
+export class BaseEntityService<T extends {_name?: string; name?: string}, U> {
   protected http = inject(HttpClient);
   protected configService!: BaseConfigService;
 
