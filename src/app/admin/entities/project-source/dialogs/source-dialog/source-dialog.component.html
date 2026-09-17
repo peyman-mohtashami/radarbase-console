@@ -12,9 +12,8 @@
     <div class='mb-4 text-base'>
       <div class="mt-4">
         <p>
-          {{ `${_i18nShared}.deleteMessage` | translate }} {{ `${_i18nEntity}.sourceName` | translate }}:
-          <code class="italic text-secondary">{{ dialogData.entity?.sourceName }}</code>.
-        </p>
+          {{ `${_i18nShared}.deleteMessage` | translate }} {{ `${_i18nEntity}.title.singular` | translate }}:
+          <code class="italic text-secondary">{{ dialogData.entity?.sourceName }}</code>. </p>
         <p class="font-bold">{{ `${_i18nShared}.deleteWarning` | translate }}</p>
       </div>
     </div>
@@ -23,23 +22,14 @@
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
     <form novalidate>
       @if (dialogData.mode !== DialogMode.ADD) {
-        <app-input-form-field [field]="form.id"
-                              [label]=`${_i18nEntity}.id`
-                              [appearance]='"fill"'/>
+        <app-input-form-field [field]="form.id" [label]=`${_i18nEntity}.id` [appearance]='"fill"'/>
 
-        <app-input-form-field [field]="form.sourceId"
-                              [label]=`${_i18nEntity}.sourceId`
-                              [appearance]='"fill"'/>
+        <app-input-form-field [field]="form.sourceId" [label]=`${_i18nEntity}.sourceId` [appearance]='"fill"'/>
       }
 
-      <app-input-form-field [field]="form.sourceName"
-                            [label]=`${_i18nEntity}.sourceName`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.sourceName" [label]=`${_i18nEntity}.sourceName` [required]="true"/>
 
-<!--      @if (!formFields || formFields['expectedSourceName'] === undefined || formFields['expectedSourceName']) {-->
-        <app-input-form-field [field]="form.expectedSourceName"
-                              [label]="`${_i18nEntity}.expectedSourceName`"/>
-<!--      }-->
+      <app-input-form-field [field]="form.expectedSourceName" [label]="`${_i18nEntity}.expectedSourceName`"/>
 
       <app-searchable-multi-select [field]="form.sourceType"
                                    [label]="`${_i18nEntity}.sourceType`"
@@ -48,22 +38,18 @@
                                    [options]="dialogData.sourceTypeFullList"
                                    [multiple]="false"/>
 
-<!--      @if (!formFields || formFields['attributes'] === undefined || formFields['attributes']) {-->
-        <label for="attributes" class="text-sm">{{ `${_i18nEntity}.attributes` | translate }}</label>
-        <fieldset class="rounded-sm border p-4">
-<!--          @if (!formFields || formFields['attributes.External-identifier'] === undefined || formFields['attributes.External-identifier']) {-->
-            <app-input-form-field [field]="form.attributes?.['External-identifier']"
-                                  [label]="`${_i18nEntity}.attributes.External-identifier`"/>
-<!--          }-->
-        </fieldset>
-<!--      }-->
+      <label for="attributes" class="text-sm">{{ `${_i18nEntity}.attributes` | translate }}</label>
+      <fieldset class="rounded-sm border p-4">
+        <app-input-form-field [field]="form.attributes?.['External-identifier']"
+                              [label]="`${_i18nEntity}.attributes.External-identifier`"/>
+      </fieldset>
     </form>
   }
 </mat-dialog-content>
 
 @if (store.error()) {
   <app-error-box>
-    {{store.error() | json}}
+    {{ store.error() | json }}
   </app-error-box>
 }
 <mat-dialog-actions align="end" class="justify-between!">
@@ -78,7 +64,7 @@
       <button [disabled]='store.loading()' (click)='delete()' color="warn" mat-raised-button>
         @if (store.loading()) {
           <mat-icon>
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="20"/>
           </mat-icon>
         }
 
@@ -92,7 +78,9 @@
     @case (DialogMode.EDIT) {
       <button [disabled]='form().invalid() || store.loading()' (click)='save()' mat-raised-button color="primary">
         @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
+          <mat-icon>
+            <mat-spinner diameter='20'/>
+          </mat-icon>
         }
         {{ `${_i18nShared}.update` | translate }}
       </button>
@@ -100,7 +88,9 @@
     @case (DialogMode.ADD) {
       <button [disabled]='form().invalid() || store.loading()' (click)='save()' color="primary" mat-raised-button>
         @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
+          <mat-icon>
+            <mat-spinner diameter='20'/>
+          </mat-icon>
         }
         {{ `${_i18nShared}.create` | translate }}
       </button>

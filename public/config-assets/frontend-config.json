@@ -100,7 +100,8 @@
     },
     "subject": {
       "fields": {
-        "personName": false,
+        "personName": true,
+        "externalId": true,
         "externalLink": false,
         "dateOfBirth": false,
         "group": true,

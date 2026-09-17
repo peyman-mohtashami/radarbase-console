@@ -1,0 +1,127 @@
+{
+  "mainNavigation": {
+    "internal": {
+      "_comments": [
+        "Enable/disable navigation items. Missing or true = enabled; false = disabled.",
+        "Available attributes: client, sourceType, sourceData, appConfig, protocol, questionnaire, audit, revision, health, metrics, log"
+      ],
+      "questionnaire": true,
+      "audit": true,
+      "revision": false,
+      "health": true,
+      "metrics": true,
+      "log": true
+    },
+    "external": {
+      "_comments": [
+        "Enable/disable navigation items. Missing or true = enabled and default; false = disabled; {url: string;} = external URL to open.",
+        "Available attributes: systemLogs, systemStatus, uploadPortal, dataStorage, grafana, website, wiki"
+      ],
+      "systemLogs": {
+        "url": "http://grafana.localhost"
+      },
+      "_systemStatus": {
+        "url": "http://graylog.localhost"
+      },
+      "uploadPortal": {
+        "url": "http://localhost/upload"
+      },
+      "dataStorage": {
+        "url": "https://s3.localhost"
+      },
+      "grafana": {
+        "url": "http://grafana.localhost"
+      },
+      "website": {
+        "url": "https://radar-base.org/"
+      },
+      "wiki": {
+        "url": "https://radar-base.atlassian.net/wiki/spaces/RAD/overview"
+      }
+    }
+  },
+  "localization": {
+    "translationsBaseUrl": "assets/i18n/",
+    "locales": [
+      {
+        "code": "en",
+        "locale": "en-GB",
+        "label": "English",
+        "shortLabel": "EN",
+        "dateFormat": "dd/mm/yyyy"
+      },
+      {
+        "code": "nl",
+        "locale": "nl-NL",
+        "label": "Nederlands",
+        "dateFormat": "dd-mm-yyyy"
+      }
+    ]
+  },
+  "branding": {
+    "logo": "assets/images/rb-logo-full-white.svg",
+    "theme": {
+      "light": {
+        "primary": "#004F6E",
+        "on-primary": "#ffffff",
+        "accent": "#22A2C9",
+        "on-accent": "#ffffff",
+        "tertiary": "#22A2C9",
+        "on-tertiary": "#ffffff"
+      },
+      "dark": {
+        "primary": "#824dff",
+        "on-primary": "#ffffff",
+        "accent": "#3e288a",
+        "on-accent": "#ffffff",
+        "tertiary": "#ff5ccc",
+        "on-tertiary": "#ffffff"
+      }
+    }
+  },
+  "entities": {
+    "project": {
+      "fields": {
+        "location": true,
+        "description": true,
+        "startDate": true,
+        "endDate": true,
+        "projectStatus": true,
+        "sourceTypes": true,
+        "humanReadableProjectName": true,
+        "attributes": true,
+        "attributes.Privacy-policy-url": true,
+        "attributes.Work-package": true,
+        "attributes.Phase": true,
+        "attributes.External-project-url": true,
+        "attributes.External-project-id": true
+      }
+    },
+    "subject": {
+      "fields": {
+        "personName": false,
+        "externalLink": false,
+        "dateOfBirth": false,
+        "group": true,
+        "status": true,
+        "sources": true,
+        "attributes": false,
+        "attributes.participant_group": true,
+        "attributes.humanReadableIdentifier": true,
+        "enrollmentDate": false,
+        "createdBy": false,
+        "createdDate": false,
+        "lastModifiedBy": false,
+        "lastModifiedDate": false
+      },
+      "extraFields": []
+    },
+    "source": {
+      "fields": {
+        "expectedSourceName": true,
+        "attributes": true,
+        "attributes.External-identifier": true
+      }
+    }
+  }
+}

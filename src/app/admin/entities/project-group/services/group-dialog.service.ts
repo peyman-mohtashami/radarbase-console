@@ -13,6 +13,7 @@ export class GroupDialogService {
   private configService = inject(GroupConfigService);
 
   async openDialog(mode: DialogMode, entity?: AppGroup, restoredModel?: GroupForm) {
+    console.log('Class: GroupDialogService, Function: openDialog, Line 16 ' , );
     if (mode !== DialogMode.ADD && !entity) return;
     await this.createDialogRef(mode, entity, restoredModel);
   }
@@ -21,8 +22,9 @@ export class GroupDialogService {
     if (this.dialog.openDialogs.length) return;
 
     const state = this.configService.getDialogState<StoredGroupDialog>();
+    console.log('Class: GroupDialogService, Function: restorePendingDialog, Line 25 state' , state);
     if (!state) return;
-
+    console.log('Class: GroupDialogService, Function: restorePendingDialog, Line 26 ' , );
     await this.openDialog(state.mode, state.entity, state.model);
   }
 

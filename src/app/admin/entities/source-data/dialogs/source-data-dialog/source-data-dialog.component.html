@@ -12,7 +12,7 @@
     <div class='mb-4 text-base'>
       <div class="mt-4">
         <p>
-          {{ `${_i18nShared}.deleteMessage` | translate }} {{ `${_i18nEntity}.sourceDataName` | translate }}:
+          {{ `${_i18nShared}.deleteMessage` | translate }} {{ `${_i18nEntity}.title.singular` | translate }}:
           <code class="italic text-secondary">{{ dialogData.entity?.sourceDataName }}</code>. </p>
         <p class="font-bold">{{ `${_i18nShared}.deleteWarning` | translate }}</p>
       </div>
@@ -25,9 +25,7 @@
         <app-input-form-field [field]="form.id" [label]=`${_i18nEntity}.id` [appearance]='"fill"'/>
       }
 
-      <app-input-form-field [field]="form.sourceDataType"
-                            [label]=`${_i18nEntity}.sourceDataType`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.sourceDataType" [label]=`${_i18nEntity}.sourceDataType` [required]="true"/>
 
       <app-searchable-multi-select [field]="form.sourceType"
                                    [label]="`${_i18nEntity}.sourceType`"
@@ -36,35 +34,21 @@
                                    [options]="dialogData.sourceTypeFullList"
                                    [multiple]="false"/>
 
-      <app-input-form-field [field]="form.sourceDataName"
-                            [label]=`${_i18nEntity}.sourceDataName`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.sourceDataName" [label]=`${_i18nEntity}.sourceDataName` [required]="true"/>
 
-<!--      @if (!formFields || formFields['processingState'] === undefined || formFields['processingState']) {-->
-        <app-select-form-field [field]="form.processingState"
-                               [label]=`${_i18nEntity}.processingState`
-                               [options]="PROCESSING_STATE.map((state) => ({ value: state, label: `${_i18nEntity}.processingState.${state}` }))"/><!--        <label for="processing-state" class="text-sm">-->
-<!--      }-->
+      <app-select-form-field [field]="form.processingState"
+                             [label]=`${_i18nEntity}.processingState`
+                             [options]="PROCESSING_STATE.map((state) => ({ value: state, label: `${_i18nEntity}.processingState.${state}` }))"/>
 
-      <!--      @if (!formFields || formFields['topic'] === undefined || formFields['topic']) {-->
       <app-input-form-field [field]="form.topic" [label]="`${_i18nEntity}.topic`"/>
-      <!--      }-->
 
-      <!--      @if (!formFields || formFields['keySchema'] === undefined || formFields['keySchema']) {-->
       <app-input-form-field [field]="form.keySchema" [label]="`${_i18nEntity}.keySchema`"/>
-      <!--      }-->
 
-      <!--      @if (!formFields || formFields['valueSchema'] === undefined || formFields['valueSchema']) {-->
       <app-input-form-field [field]="form.valueSchema" [label]="`${_i18nEntity}.valueSchema`"/>
-      <!--      }-->
 
-      <!--      @if (!formFields || formFields['frequency'] === undefined || formFields['frequency']) {-->
       <app-input-form-field [field]="form.frequency" [label]="`${_i18nEntity}.frequency`"/>
-      <!--      }-->
 
-      <!--      @if (!formFields || formFields['unit'] === undefined || formFields['unit']) {-->
       <app-input-form-field [field]="form.unit" [label]="`${_i18nEntity}.unit`"/>
-      <!--      }-->
     </form>
   }
 </mat-dialog-content>

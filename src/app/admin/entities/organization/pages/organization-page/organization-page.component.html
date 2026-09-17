@@ -3,7 +3,7 @@
 @let entity = store.selected()!;
 
 @if (!projectStore.selected()) {
-  <div class='sticky top-0 z-30 flex flex-wrap justify-between gap-2 p-4 w-full bg-primary/10'>
+  <div class='sticky top-0 z-30 flex flex-wrap justify-between gap-2 p-4 w-full app-background-darker'>
     <div class='flex flex-wrap gap-2 items-center'>
       <button class="app-button-small app-button-full-corner"
               mat-flat-button
@@ -22,7 +22,7 @@
   </div>
 }
 
-<div [class]="!projectStore.selected() ? 'm-4' : ''">
+<div [class]="!projectStore.selected() ? '' : ''">
   @if (!projectStore.selected()) {
     <nav class="border-b-2 border-neutral-200" mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="tabPanel">
       @for (link of links; track link) {

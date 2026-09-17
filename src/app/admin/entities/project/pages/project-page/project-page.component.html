@@ -2,7 +2,7 @@
 
 @if (entity) {
   @if (!subjectStore.selected()) {
-    <nav aria-label="breadcrumb" class="bg-tertiary/10 px-4 py-2 flex flex-wrap items-center gap-1">
+    <nav aria-label="breadcrumb" class="app-background-lighter px-4 py-2 flex flex-wrap items-center gap-1">
       <button class="app-button-small" mat-flat-button color="tertiary" [routerLink]="['/admin', 'organizations']">
         <mat-icon class="material-symbols-outlined">{{ ENTITY_REGISTRY.organization.icon }}</mat-icon>
         <span>{{ `ADMIN.organization.title.plural` | translate }}</span>
@@ -14,8 +14,8 @@
       </button>
     </nav>
 
-    <div class='sticky top-0 z-50 w-full bg-white dark:bg-black'>
-      <div class='flex flex-wrap justify-between gap-2 p-4 w-full bg-primary/10 dark:bg-primary/10'>
+    <div class='sticky top-0 z-30 w-full bg-white dark:bg-black'>
+      <div class='flex flex-wrap justify-between gap-2 p-4 w-full app-background-darker'>
         <div class='flex flex-wrap gap-2 items-center'>
           <button class="app-button-small app-button-full-corner" mat-flat-button
                   [routerLink]="['/admin', 'organizations', entity.organization.name, 'projects']">
@@ -33,7 +33,7 @@
     </div>
   }
 
-  <div [class]="!subjectStore.selected() ? 'm-4' : ''">
+  <div [class]="!subjectStore.selected() ? '' : ''">
     @if (!subjectStore.selected()) {
       <nav class="border-b-2 border-neutral-200 dark:border-neutral-600"
            mat-tab-nav-bar

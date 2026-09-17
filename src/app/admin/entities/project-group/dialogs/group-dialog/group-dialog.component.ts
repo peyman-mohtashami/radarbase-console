@@ -146,6 +146,7 @@ export class GroupDialogComponent implements AfterViewInit {
   }
 
   close() {
+    this.configService.clearDialogState();
     animateDialogOut(this.dialogData.id, this.dialogRef);
   }
 

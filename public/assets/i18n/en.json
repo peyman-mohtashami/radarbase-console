@@ -402,15 +402,12 @@
         "confirmationMessage": "Are you sure?",
         "no": "No"
       },
-      "actions": {
-        "tableLabel": "Actions",
-        "label": "Actions"
-      },
+      "actions": "Actions",
       "create": "Add User",
       "edit": "Edit",
-      "remove": "Remove User",
+      "delete": "Remove User",
       "sendActivationLink": "Send Activation Link",
-      "removeMessage": "You are going to remove User",
+      "removeMessage": "You are going to remove",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No User Found",
       "noUserFound": "No user found with the provided email or login.",

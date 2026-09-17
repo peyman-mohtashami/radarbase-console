@@ -12,10 +12,13 @@ export class BaseConfigService {
   protected readonly configurationService = inject(ConfigurationService);
 
   protected config = computed(() => {
+    console.log('Class: BaseConfigService, Function: , Line 15 this.configurationService.customEntitiesConfig()' , this.configurationService.customEntitiesConfig());
     return (this.configurationService.customEntitiesConfig() as Record<string, any>)?.[this.entityMetadata?.name];
   });
 
   getFormFields() {
+    console.log('Class: BaseConfigService, Function: getFormFields, Line 20 this.configurationService.customEntitiesConfig()' , this.configurationService.customEntitiesConfig());
+    console.log('Class: BaseConfigService, Function: getFormFields, Line 19 this.config()' , this.config());
     return this.config()?.fields;
   }
 

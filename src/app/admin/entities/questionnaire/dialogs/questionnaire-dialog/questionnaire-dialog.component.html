@@ -1,4 +1,5 @@
-@let _prefix = 'ADMIN.questionnaire.dialog';
+@let _i18nEntity = 'ADMIN.questionnaire';
+@let _i18nDialog = 'ADMIN.questionnaire.dialog';
 @let isGeneralTabValid = store.selected()?.isGeneralTabValid;
 
 <h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
@@ -8,12 +9,14 @@
 </h2>
 
 <mat-dialog-content [class]="dialogData.mode !== DialogMode.DELETE ? 'p-0!' : ''">
-<!--  <app-rich-text-editor [content]="description" (contentChange)="onDescriptionChange($event)"/>-->
 
   @if (dialogData.mode === DialogMode.DELETE) {
     <div class='mb-4 text-base'>
       <div class="mt-4">
-        <p>{{ "SHARED.dialog.deleteMessage" | translate }} {{ `${_prefix}.name.label` | translate }}: <code class="italic text-secondary">{{ dialogData.entity?.name }}</code>.</p>
+        <p>
+          {{ "SHARED.dialog.deleteMessage" | translate }} {{ `${_i18nEntity}.title.singular` | translate }}:
+          <code class="italic text-secondary">{{ dialogData.entity?.name }}</code>.
+        </p>
         <p class="font-bold">{{ "SHARED.dialog.deleteWarning" | translate }}</p>
       </div>
     </div>
@@ -25,7 +28,7 @@
       <mat-tab>
         <ng-template mat-tab-label>
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-            {{ `${_prefix}.general` | translate}}
+            {{ `${_i18nDialog}.general` | translate}}
           </h2>
           @if (!isGeneralTabValid) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
@@ -38,7 +41,7 @@
 
       <mat-tab [disabled]="!isGeneralTabValid">
         <ng-template mat-tab-label>
-          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_prefix}.questions` | translate}}</h2>
+          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_i18nDialog}.questions` | translate}}</h2>
           @if (store.selected()?.isQuestionsTabValid === false) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
           }
@@ -51,7 +54,7 @@
       <mat-tab [disabled]="store.selected()?.onDemand || !isGeneralTabValid">
         <ng-template mat-tab-label>
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-            {{ `${_prefix}.scheduling` | translate}}
+            {{ `${_i18nDialog}.scheduling` | translate}}
           </h2>
           @if (!store.selected()?.onDemand && !store.selected()?.isSchedulingTabValid) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
@@ -65,7 +68,7 @@
       <mat-tab [disabled]="!isGeneralTabValid">
         <ng-template mat-tab-label>
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-            {{ `${_prefix}.customMessages` | translate}}
+            {{ `${_i18nDialog}.customMessages` | translate}}
           </h2>
           @if (store.selected()?.isCustomMessagesTabValid === false) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
@@ -80,7 +83,7 @@
       <mat-tab [disabled]="store.selected()?.onDemand || !isGeneralTabValid">
         <ng-template mat-tab-label>
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-            {{ `${_prefix}.notifications` | translate}}
+            {{ `${_i18nDialog}.notifications` | translate}}
           </h2>
           @if (store.selected()?.isNotificationsTabValid === false && !store.selected()?.onDemand) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
@@ -94,7 +97,7 @@
       <mat-tab [disabled]="(store.selected()?.languages?.length ?? 0) < 2 || !isGeneralTabValid">
         <ng-template mat-tab-label>
           <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-            {{ `${_prefix}.translations` | translate}}
+            {{ `${_i18nDialog}.translations` | translate}}
           </h2>
           @if ((store.selected()?.languages?.length ?? 0) > 1 && !store.selected()?.isTranslationsTabValid) {
             <mat-icon class="absolute -right-6 material-symbols-outlined text-base! text-red-600! font-bold">warning</mat-icon>
@@ -108,7 +111,7 @@
 <!--      <mat-tab [disabled]="!isGeneralTabValid">-->
 <!--        <ng-template mat-tab-label>-->
 <!--          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>-->
-<!--            {{ `${_prefix}.variables` | translate}}-->
+<!--            {{ `${_i18nDialog}.variables` | translate}}-->
 <!--          </h2>-->
 <!--        </ng-template>-->
 <!--        <ng-template matTabContent>-->
@@ -118,7 +121,7 @@
 
       <mat-tab [disabled]="!isGeneralTabValid">
         <ng-template mat-tab-label>
-          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_prefix}.preview` | translate}}</h2>
+          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_i18nDialog}.preview` | translate}}</h2>
         </ng-template>
         <ng-template matTabContent>
           <app-questionnaire-preview />
@@ -127,7 +130,7 @@
 
       <mat-tab [disabled]="!isGeneralTabValid">
         <ng-template mat-tab-label>
-          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_prefix}.interventionFlow` | translate}}</h2>
+          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_i18nDialog}.interventionFlow` | translate}}</h2>
         </ng-template>
         <ng-template matTabContent>
           <app-questionnaire-intervention-flow />
@@ -136,7 +139,7 @@
 
       <mat-tab [disabled]="!isGeneralTabValid">
         <ng-template mat-tab-label>
-          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_prefix}.jsonEditor` | translate}}</h2>
+          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ `${_i18nDialog}.jsonEditor` | translate}}</h2>
         </ng-template>
         <ng-template matTabContent>
           <app-questionnaire-json-editor />

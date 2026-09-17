@@ -2,7 +2,7 @@
   <app-label-form-field [field]="field()" [label]="label()" [required]="required()"/>
 
   <ng-content/>
-{{field()().value()}}
+
   <mat-form-field class='small-input w-full' [subscriptSizing]="subscriptSizing()" [appearance]='appearance()'>
     <mat-select [id]="field()().name()" [formField]="field()" [placeholder]="placeholder() ?? ''">
       @for (option of options(); track option.value) {
@@ -10,7 +10,7 @@
       }
     </mat-select>
     @if (field()().value()) {
-      <button mat-icon-button matSuffix class="app-icon-button-small"
+      <button mat-icon-button matSuffix class="app-icon-button-small" type="button"
               (click)="clearSelection($event)"
               aria-label="Clear">
         <mat-icon>close</mat-icon>

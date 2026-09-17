@@ -6,7 +6,7 @@
     <span>{{ `${_i18nEntity}.create` | translate }}</span>
   }
   @if (dialogData.mode === DialogMode.DELETE) {
-    <span>{{ `${_i18nEntity}.remove` | translate }}</span>
+    <span>{{ `${_i18nEntity}.delete` | translate }}</span>
   }
 </h2>
 
@@ -95,7 +95,7 @@
       <button [disabled]='store.loading()' (click)='delete()' color="warn" mat-raised-button>
         @if (store.loading()) {
           <mat-icon>
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="20"/>
           </mat-icon>
         }
 
@@ -106,51 +106,15 @@
         }}
       </button>
     }
-    @case (DialogMode.EDIT) {
-      <button [disabled]='form().invalid() || store.loading()' (click)='save()' mat-raised-button color="primary">
-        @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
-        }
-        {{ `${_i18nShared}.update` | translate }}
-      </button>
-    }
     @case (DialogMode.ADD) {
       <button [disabled]='form().invalid() || store.loading()' (click)='save()' color="primary" mat-raised-button>
         @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
+          <mat-icon>
+            <mat-spinner diameter='20'/>
+          </mat-icon>
         }
-        {{ `${_i18nShared}.create` | translate }}
+        {{ `${_i18nEntity}.create` | translate }}
       </button>
     }
   }
-<!--  <div class='ml-auto justify-end flex items-center gap-2'>-->
-<!--    @if (dialogData.mode === DialogMode.DELETE) {-->
-<!--      <button [disabled]='store.loading()' (click)='delete()' color="warn" mat-raised-button type="button">-->
-<!--        @if (store.loading()) {-->
-<!--          <ng-container>-->
-<!--            <mat-icon>-->
-<!--              <mat-spinner diameter='20'/>-->
-<!--            </mat-icon>-->
-<!--            {{ `SHARED.dialog.deletingButton` | translate }}-->
-<!--          </ng-container>-->
-<!--        } @else {-->
-<!--          {{ `ADMIN.permission.remove` | translate }}-->
-<!--        }-->
-<!--      </button>-->
-<!--    }-->
-<!--    @if (dialogData.mode === DialogMode.ADD) {-->
-<!--      <button [disabled]='!form().valid() || store.loading() || !selectedUser() || selectedUserInvalid()'-->
-<!--              (click)='save()'-->
-<!--              color="primary"-->
-<!--              mat-raised-button-->
-<!--              type="button">-->
-<!--        @if (store.loading()) {-->
-<!--          <mat-icon>-->
-<!--            <mat-spinner diameter='20'/>-->
-<!--          </mat-icon>-->
-<!--        }-->
-<!--        {{ `ADMIN.permission.create` | translate }}-->
-<!--      </button>-->
-<!--    }-->
-<!--  </div>-->
 </div>

@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {GroupTableRowComponent} from '../../components/group-table-row/group-table-row.component';
 import {GroupConfigService} from '../../services/group-config.service';
@@ -36,7 +36,7 @@ import {GroupStore} from '../../services/group.store';
     TranslatePipe,
   ]
 })
-export class GroupListPageComponent {
+export class GroupListPageComponent implements OnInit {
   protected readonly DialogMode = DialogMode;
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;

@@ -11,7 +11,9 @@
   @if (dialogData.mode === DialogMode.DELETE) {
     <div class='mb-4 text-base'>
       <div class="mt-4">
-        <p>{{ "SHARED.dialog.deleteMessage" | translate }} {{ `${_i18nEntity}.name` | translate }}: <code class="italic text-secondary">{{ dialogData.entity?.name }}</code>.</p>
+        <p>
+          {{ "SHARED.dialog.deleteMessage" | translate }} {{ `${_i18nEntity}.title.singular` | translate }}:
+          <code class="italic text-secondary">{{ dialogData.entity?.name }}</code>. </p>
         <p class="font-bold">{{ "SHARED.dialog.deleteWarning" | translate }}</p>
       </div>
     </div>
@@ -20,67 +22,43 @@
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
     <form novalidate autocomplete="off">
       @if (dialogData.mode !== DialogMode.ADD) {
-        <app-input-form-field [field]="form.id"
-                              [label]=`${_i18nEntity}.id`
-                              [appearance]='"fill"'/>
+        <app-input-form-field [field]="form.id" [label]=`${_i18nEntity}.id` [appearance]='"fill"'/>
       }
 
-      <app-input-form-field [field]="form.producer"
-                            [label]=`${_i18nEntity}.producer`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.producer" [label]=`${_i18nEntity}.producer` [required]="true"/>
 
-      <app-input-form-field [field]="form.model"
-                            [label]=`${_i18nEntity}.model`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.model" [label]=`${_i18nEntity}.model` [required]="true"/>
 
-      <app-input-form-field [field]="form.catalogVersion"
-                            [label]=`${_i18nEntity}.catalogVersion`
-                            [required]="true"/>
+      <app-input-form-field [field]="form.catalogVersion" [label]=`${_i18nEntity}.catalogVersion` [required]="true"/>
 
-      <app-select-form-field [field]="form.sourceTypeScope"
-                             [label]=`${_i18nEntity}.sourceTypeScope`
-                             [options]="[
+      <app-select-form-field [field]="form.sourceTypeScope" [label]=`${_i18nEntity}.sourceTypeScope` [options]="[
                                 {value: 'PASSIVE', label: `${_i18nEntity}.sourceTypeScope.PASSIVE` | translate},
                                 {value: 'ACTIVE', label: `${_i18nEntity}.sourceTypeScope.ACTIVE` | translate},
-                                ]"
-                             [required]="true"/>
+                                ]" [required]="true"/>
 
       <div>
-      <mat-slide-toggle class="my-2" color="primary" [formField]="form.canRegisterDynamically">
-        {{ `${_i18nEntity}.canRegisterDynamically` | translate }}
-      </mat-slide-toggle>
+        <mat-slide-toggle class="my-2" color="primary" [formField]="form.canRegisterDynamically">
+          {{ `${_i18nEntity}.canRegisterDynamically` | translate }}
+        </mat-slide-toggle>
       </div>
       <p class="text-xs mb-4">
         {{ `${_i18nEntity}.canRegisterDynamically.hint` | translate }}
       </p>
 
-<!--      @if (!formFields || formFields['name'] === undefined || formFields['name']) {-->
-        <app-input-form-field [field]="form.name"
-                              [label]="`${_i18nEntity}.name`"/>
-<!--      }-->
+      <app-input-form-field [field]="form.name" [label]="`${_i18nEntity}.name`"/>
 
-<!--      @if (!formFields || formFields['description'] === undefined || formFields['description']) {-->
-        <app-textarea-form-field [field]="form.description"
-                                 [label]=`${_i18nEntity}.description` />
-<!--      }-->
+      <app-textarea-form-field [field]="form.description" [label]="`${_i18nEntity}.description`"/>
 
-<!--      @if (!formFields || formFields['assessmentType'] === undefined || formFields['assessmentType']) {-->
-        <app-input-form-field [field]="form.assessmentType"
-                              [label]="`${_i18nEntity}.assessmentType`"/>
-<!--      }-->
+      <app-input-form-field [field]="form.assessmentType" [label]="`${_i18nEntity}.assessmentType`"/>
 
-<!--      @if (!formFields || formFields['appProvider'] === undefined || formFields['appProvider']) {-->
-        <app-input-form-field [field]="form.appProvider"
-                              [label]=`${_i18nEntity}.appProvider`
-                              [required]="true"/>
-<!--      }-->
+      <app-input-form-field [field]="form.appProvider" [label]=`${_i18nEntity}.appProvider` [required]="true"/>
     </form>
   }
 </mat-dialog-content>
 
 @if (store.error()) {
   <app-error-box>
-    {{store.error() | json}}
+    {{ store.error() | json }}
   </app-error-box>
 }
 
@@ -96,7 +74,7 @@
       <button [disabled]='store.loading()' (click)='delete()' color="warn" mat-raised-button>
         @if (store.loading()) {
           <mat-icon>
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="20"/>
           </mat-icon>
         }
 
@@ -110,7 +88,9 @@
     @case (DialogMode.EDIT) {
       <button [disabled]='form().invalid() || store.loading()' (click)='save()' mat-raised-button color="primary">
         @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
+          <mat-icon>
+            <mat-spinner diameter='20'/>
+          </mat-icon>
         }
         {{ `${_i18nShared}.update` | translate }}
       </button>
@@ -118,7 +98,9 @@
     @case (DialogMode.ADD) {
       <button [disabled]='form().invalid() || store.loading()' (click)='save()' color="primary" mat-raised-button>
         @if (store.loading()) {
-          <mat-icon><mat-spinner diameter='20' /></mat-icon>
+          <mat-icon>
+            <mat-spinner diameter='20'/>
+          </mat-icon>
         }
         {{ `${_i18nShared}.create` | translate }}
       </button>

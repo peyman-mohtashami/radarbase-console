@@ -3,8 +3,6 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {MAT_DIALOG_DATA, MatDialogContent, MatDialogRef, MatDialogTitle} from '@angular/material/dialog';
 
 import {TranslatePipe} from "@ngx-translate/core";
-import {MatFormField, MatInput} from "@angular/material/input";
-import {MatError} from "@angular/material/form-field";
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {PermissionConfigService} from '../../services/permission-config.service';
 import {AppProject} from '../../../project/models/project';
@@ -19,7 +17,7 @@ import {ActivatedRoute} from '@angular/router';
 import {requiredField} from '../../../../../shared/utils/signal-form-validators';
 import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog.util';
 import {PermissionStore} from '../../services/permission.store';
-import {form, FormField} from '@angular/forms/signals';
+import {form} from '@angular/forms/signals';
 import {JsonPipe} from '@angular/common';
 import {
   InputFormFieldComponent
@@ -73,8 +71,6 @@ export class PermissionDialogComponent implements AfterViewInit {
     userFullList: AppUser[];
   };
 
-  // formFields = this.configService.getFormFields();
-
   private model = signal<PermissionForm>({
     ...this.dialogData.entity,
     email: this.dialogData.entity?.email ?? '',
@@ -106,19 +102,6 @@ export class PermissionDialogComponent implements AfterViewInit {
 
     return false;
   });
-
-  // constructor() {
-  //   effect(() => {
-  //     const model = this.model();
-  //     if (this.dialogData.mode === DialogMode.ADD || this.dialogData.mode === DialogMode.EDIT) {
-  //       this.configService.setDialogState({
-  //         mode: this.dialogData.mode,
-  //         entity: this.dialogData.entity,
-  //         model,
-  //       });
-  //     }
-  //   });
-  // }
 
   ngAfterViewInit() {
     animateDialogIn(this.dialogData.id);

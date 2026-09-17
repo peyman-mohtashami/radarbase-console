@@ -2,17 +2,18 @@
 
 @if (isExpanded()) {
   <div class="flex items-center">
-    <button class="app-icon-button-small"
-            mat-icon-button
-            color="primary"
-            [matTooltip]="`${_i18nEntity}.edit` | translate"
-            (click)='onAction(DialogMode.EDIT)'>
-      <mat-icon>edit</mat-icon>
-    </button>
+<!--    <button class="app-icon-button-small"-->
+<!--            mat-icon-button-->
+<!--            color="primary"-->
+<!--            [matTooltip]="`${_i18nEntity}.edit` | translate"-->
+<!--            (click)='onAction(DialogMode.EDIT)'>-->
+<!--      <mat-icon>edit</mat-icon>-->
+<!--    </button>-->
     <button class="app-icon-button-small"
             mat-icon-button
             color="warn"
             [matTooltip]="`${_i18nEntity}.delete` | translate"
+            [disabled]="disabled()"
             (click)='onAction(DialogMode.DELETE)'>
       <mat-icon>delete</mat-icon>
     </button>
@@ -23,10 +24,10 @@
   </button>
 
   <mat-menu #menu="matMenu">
-    <button (click)='onAction(DialogMode.EDIT)' mat-menu-item type="button">
-      <mat-icon matButtonIconPrefix>edit</mat-icon>
-      {{ `${_i18nEntity}.edit` | translate }}
-    </button>
+<!--    <button (click)='onAction(DialogMode.EDIT)' mat-menu-item type="button">-->
+<!--      <mat-icon matButtonIconPrefix>edit</mat-icon>-->
+<!--      {{ `${_i18nEntity}.edit` | translate }}-->
+<!--    </button>-->
 
     <button (click)='onAction(DialogMode.DELETE)' mat-menu-item type="button">
       <mat-icon matButtonIconPrefix class="text-error!">delete</mat-icon>

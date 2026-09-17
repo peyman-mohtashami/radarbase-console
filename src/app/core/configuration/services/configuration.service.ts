@@ -33,7 +33,11 @@ export class ConfigurationService {
   customNavigation = computed(() => this.customConfiguration()?.mainNavigation);
   customBranding = computed(() => this.customConfiguration()?.branding);
   customLocalization = computed(() => this.customConfiguration()?.localization);
-  customEntitiesConfig = computed(() => this.customConfiguration()?.entities);
+  customEntitiesConfig = computed(() => {
+    const g = this.customConfiguration()?.entities;
+    console.log('Class: ConfigurationService, Function: , Line 38 g' , g);
+    return g;
+  });
 
   // themeCustomization = computed(() => this.instanceCustomization()?.theme);
   // private _navGroupItems = signal<NavGroupItem[]>([]);
@@ -100,9 +104,12 @@ export class ConfigurationService {
       console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 69 config', config);
       // const validatedConfig = sanitizeDeploymentConfiguration(config, DEFAULT_DEPLOYMENT_CONFIGURATION)
       //TODO sanitize
+      console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 107 Object.keys(config as Record<string, unknown>).length' , Object.keys(config as Record<string, unknown>).length);
       const validatedConfig = Object.keys(config as Record<string, unknown>).length > 0 ? config as CustomConfiguration : DEFAULT_CONFIGURATION;
       console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 72 validatedConfig', validatedConfig);
-      this.customConfiguration.set(validatedConfig);
+      this.customConfiguration.set({...validatedConfig});
+      console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 110 this.customConfiguration()' , this.customConfiguration());
+      console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, customEntitiesConfig:', this.customEntitiesConfig());
       // this.setNavGroupItems(validatedConfig);
     } catch {
       // this.setNavGroupItems(DEFAULT_DEPLOYMENT_CONFIGURATION);

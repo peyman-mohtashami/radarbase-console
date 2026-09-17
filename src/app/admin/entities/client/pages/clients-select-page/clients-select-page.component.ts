@@ -1,53 +1,47 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, effect, inject, signal} from '@angular/core';
 import {ActivatedRoute, Router, RouterOutlet} from '@angular/router';
-import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
-import { AppClient } from "../../models/client";
 import {MatFormField} from "@angular/material/input";
 import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
 import {TranslatePipe} from "@ngx-translate/core";
 import {ENTITY_REGISTRY} from "../../../../../shared/consts/entity-registry";
 import {ClientStore} from '../../services/client.store';
-import {JsonPipe} from '@angular/common';
+import {form, FormField} from '@angular/forms/signals';
 
 @Component({
   selector: 'app-clients-select',
   templateUrl: './clients-select-page.component.html',
   imports: [
-    ReactiveFormsModule,
     MatFormField,
     MatSelect,
     MatOption,
     RouterOutlet,
     TranslatePipe,
-    // JsonPipe,
+    FormField,
   ]
 })
-export class ClientsSelectPageComponent implements OnInit {
+export class ClientsSelectPageComponent {
   protected readonly ENTITY_REGISTRY = ENTITY_REGISTRY;
 
   protected store = inject(ClientStore);
-
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
-  // entities: AppClient[] = this.activatedRoute.snapshot.data['clientFullList'];
+  protected model = signal<string>(this.activatedRoute.firstChild?.snapshot.params['clientId']);
+  protected form = form(this.model);
+
   scope = this.activatedRoute.snapshot.data['scope'];
 
-  form = new FormGroup({
-    client: new FormControl(this.activatedRoute.firstChild?.snapshot.params['id'])
-  })
-
-  ngOnInit(): void {
-    this.form.controls.client.valueChanges.subscribe(value => {
-      const client = this.store.allItems().find(c => c.clientId === value);
+  constructor() {
+    effect(() => {
+      const client = this.store.allItems().find(c => c.clientId === this.model());
       if (client) {
         this.store.selected.set(client);
       } else {
         this.store.selected.set(null);
       }
-      if (value) {
-        this.router.navigate([value], {relativeTo: this.activatedRoute} ).then();
+      if (this.model()) {
+        this.router.navigate([this.model()], {relativeTo: this.activatedRoute} ).then();
       }
     })
   }

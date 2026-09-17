@@ -6,6 +6,7 @@ import {ConfigDialogComponent, ConfigForm, StoredConfigDialog} from '../dialogs/
 import {ConfigPublishDialogComponent} from '../dialogs/config-publish-dialog/config-publish-dialog.component';
 import {ConfigConfigService} from './config-config.service';
 import {ConfigStore} from './config.store';
+import {ClientDialogComponent} from '../../client/dialogs/client-dialog/client-dialog.component';
 
 @Injectable({providedIn: 'root'})
 export class ConfigDialogService {
@@ -34,18 +35,30 @@ export class ConfigDialogService {
   private async createDialogRef(mode: DialogMode, entity?: AppConfig, restoredModel?: ConfigForm): Promise<MatDialogRef<ConfigDialogComponent>> {
     const _data = {id: 'config-dialog', mode, entity, restoredModel};
 
-    return this.dialog.open(ConfigDialogComponent, {
-      id: 'config-dialog',
-      data: _data,
-      panelClass: 'tailwind-slide-panel',
-      width: '50%',
-      height: '100vh',
-      position: {right: '0'},
-      hasBackdrop: true,
-      disableClose: true,
-      autoFocus: false,
-      restoreFocus: false
-    });
+    switch (mode) {
+      case DialogMode.DELETE:
+        return this.dialog.open(ConfigDialogComponent, {
+          data: _data,
+          width: '50%',
+          hasBackdrop: true,
+          disableClose: true,
+          autoFocus: false,
+          restoreFocus: false
+        });
+      default:
+        return this.dialog.open(ConfigDialogComponent, {
+          id: 'config-dialog',
+          data: _data,
+          panelClass: 'tailwind-slide-panel',
+          width: '50%',
+          height: '100vh',
+          position: {right: '0'},
+          hasBackdrop: true,
+          disableClose: true,
+          autoFocus: false,
+          restoreFocus: false
+        });
+    }
   }
 
   private async createPublishDialogRef(mode: "publish" | "discard"): Promise<MatDialogRef<ConfigPublishDialogComponent>> {
