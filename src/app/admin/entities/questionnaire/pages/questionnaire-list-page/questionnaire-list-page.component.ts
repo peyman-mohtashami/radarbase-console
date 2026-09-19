@@ -12,7 +12,6 @@ import {
 import {EntityListPageComponent} from '../../../../shared/components/entity-list-page/entity-list-page.component';
 import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
-import {PermissionDirective} from '../../../../../core/auth/directives/show-if-has-role.directive';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ProjectStore} from '../../../project/services/project.store';
 import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.util';
@@ -25,6 +24,7 @@ import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {QuestionnaireStore} from '../../services/questionnaire.store';
 import {AppQuestionnaire} from '../../models/questionnaire';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-questionnaire-list-page',
@@ -36,8 +36,8 @@ import {AppQuestionnaire} from '../../models/questionnaire';
     EntityListPageComponent,
     MatButton,
     MatIcon,
-    PermissionDirective,
     TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class QuestionnaireListPageComponent implements OnInit {

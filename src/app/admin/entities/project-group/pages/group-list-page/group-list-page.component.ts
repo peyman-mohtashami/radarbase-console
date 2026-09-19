@@ -3,7 +3,6 @@ import {LoaderComponent} from '../../../../../shared/components/loader/loader.co
 import {GroupTableRowComponent} from '../../components/group-table-row/group-table-row.component';
 import {GroupConfigService} from '../../services/group-config.service';
 import {GroupDialogService} from '../../services/group-dialog.service';
-import {AppGroup} from '../../models/group';
 import {
   DataTableFilterComponent, FilterEvent,
 } from '../../../../shared/components/data-table-filter/data-table-filter.component';
@@ -17,10 +16,10 @@ import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {GroupStore} from '../../services/group.store';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-group-list-page',
@@ -34,6 +33,7 @@ import {GroupStore} from '../../services/group.store';
     MatIcon,
     PermissionDirective,
     TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class GroupListPageComponent implements OnInit {
@@ -41,37 +41,30 @@ export class GroupListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(GroupStore);
-  readonly projectStore = inject(ProjectStore);
-  readonly configService = inject(GroupConfigService);
-  readonly dialogService = inject(GroupDialogService);
+  protected readonly store = inject(GroupStore);
+  protected readonly projectStore = inject(ProjectStore);
+  protected readonly configService = inject(GroupConfigService);
+  private readonly dialogService = inject(GroupDialogService);
 
-  readonly entities = this.store.items;
-  protected gridView = this.configService.getViewMode() === 'grid';
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppGroup>(true, []);
-
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

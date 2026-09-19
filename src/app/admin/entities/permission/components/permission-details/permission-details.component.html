@@ -15,10 +15,9 @@
       }
       @case ('activated') {
         <span class="flex items-center gap-1">
-        <app-user-activated class="inline-flex" [activated]="_entity.activated"/>
-        <app-user-activate [entity]="_entity"/>
-      </span>
-
+          <app-user-activated class="inline-flex" [activated]="_entity.activated"/>
+          <app-user-activate [entity]="_entity"/>
+        </span>
       }
       @case ('langKey') {
         {{ _entity.langKey?.toUpperCase() || '-' }}

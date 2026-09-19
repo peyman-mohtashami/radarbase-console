@@ -4,7 +4,7 @@ import {
 } from '@angular/core';
 
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle
@@ -38,6 +38,7 @@ import {DialogMode} from '../../../../shared/models/dialog.model';
     MatProgressSpinner,
     ErrorBoxComponent,
     JsonPipe,
+    MatDialogActions,
   ]
 })
 export class UserActivateDialogComponent {

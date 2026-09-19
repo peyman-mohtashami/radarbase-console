@@ -29,15 +29,15 @@ import {SourceTypeStore} from '../../services/source-type.store';
   ]
 })
 export class SourceTypePageComponent implements OnDestroy {
+  protected readonly store = inject(SourceTypeStore);
+
   protected readonly ENTITY_REGISTRY = ENTITY_REGISTRY;
 
-  protected store = inject(SourceTypeStore);
-
-  links: TabLink[] = [
+  protected readonly links: TabLink[] = [
     { path: 'details', label: `ADMIN.${ENTITY_REGISTRY.sourceType.name}.details` },
   ];
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.store.selected.set(null);
   }
 }

@@ -22,8 +22,7 @@ import {AppSourceType, SourceTypeDto} from '../../../source-type/models/source-t
 import {SourceDataConfigService} from '../../services/source-data-config.service';
 import {JsonPipe} from '@angular/common';
 import {ErrorBoxComponent} from '../../../../../shared/components/error-box/error-box.component';
-import {LocaleService} from '../../../../../core/locale/services/locale.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog.util';
 import {SourceDataStore} from '../../services/source-data.store';
 import {form} from '@angular/forms/signals';
@@ -83,15 +82,10 @@ export class SourceDataDialogComponent implements AfterViewInit {
   protected readonly DialogMode = DialogMode;
   protected readonly PROCESSING_STATE = PROCESSING_STATE;
 
-  protected localeService = inject(LocaleService);
   protected store = inject(SourceDataStore);
   protected configService = inject(SourceDataConfigService);
   private dialogRef = inject(MatDialogRef<SourceDataDialogComponent>);
   private router = inject(Router);
-  protected activatedRoute = inject(ActivatedRoute);
-
-  tableFields = this.configService.getTableFields();
-  extraFields = this.configService.getExtraFields();
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
@@ -100,8 +94,6 @@ export class SourceDataDialogComponent implements AfterViewInit {
     sourceTypeFullList: AppSourceType[];
     restoredModel?: SourceDataForm;
   };
-
-  // formFields = this.configService.getFormFields();
 
   private model = signal<SourceDataForm>(this.dialogData.restoredModel ?? {
     ...this.dialogData.entity,

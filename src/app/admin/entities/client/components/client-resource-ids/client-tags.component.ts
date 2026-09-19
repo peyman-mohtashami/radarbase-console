@@ -9,6 +9,6 @@ import {TagComponent} from '../../../../../shared/components/tag/tag.component';
   ]
 })
 export class ClientTagsComponent {
-  colorClass = input<string>('')
-  tags = input<string[] | null>();
+  readonly colorClass = input<string>('')
+  readonly tags = input<string[] | null>();
 }

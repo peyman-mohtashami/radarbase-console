@@ -13,5 +13,5 @@ import {ClientStore} from '../../services/client.store';
   ]
 })
 export class ClientDetailsPageComponent {
-  protected store = inject(ClientStore);
+  protected readonly store = inject(ClientStore);
 }

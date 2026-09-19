@@ -2,7 +2,9 @@ import {Component, inject, input, signal} from "@angular/core";
 import {AppSourceData} from "../../models/source-data";
 import {RouterLink} from "@angular/router";
 import {SourceDataSourceTypeComponent} from "../source-data-source-type/source-data-source-type.component";
-import {SourceDataProcessingStateComponent} from "../source-data-processing-state/source-data-processing-state.component";
+import {
+  SourceDataProcessingStateComponent
+} from "../source-data-processing-state/source-data-processing-state.component";
 import {SourceDataDetailsComponent} from "../source-data-details/source-data-details.component";
 import {SourceDataConfigService} from "../../services/source-data-config.service";
 import {EntityTableRowComponent} from '../../../../shared/components/entity-table-row/entity-table-row.component';

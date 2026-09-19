@@ -16,17 +16,14 @@ import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {PermissionDirective} from '../../../../../core/auth/directives/show-if-has-role.directive';
 import {TranslatePipe} from '@ngx-translate/core';
-// import {DialogMode} from '../../../../shared/models/dialog.model';
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS, TableElement} from '../../../../shared/models/table.model';
-// import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 
 import {SourceTypeStore} from '../../services/source-type.store';
 import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.util';
-import {AppSourceType} from '../../models/source-type';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-source-type-list-page',
@@ -40,6 +37,7 @@ import {AppSourceType} from '../../models/source-type';
     MatIcon,
     PermissionDirective,
     TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class SourceTypeListPageComponent implements OnInit {
@@ -47,36 +45,29 @@ export class SourceTypeListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(SourceTypeStore);
-  readonly configService = inject(SourceTypeConfigService);
-  readonly dialogService = inject(SourceTypeDialogService);
+  protected readonly store = inject(SourceTypeStore);
+  protected readonly configService = inject(SourceTypeConfigService);
+  private readonly dialogService = inject(SourceTypeDialogService);
 
-  readonly entities = this.store.items;
-  protected gridView = this.configService.getViewMode() === 'grid';
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppSourceType>(true, []);
-
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

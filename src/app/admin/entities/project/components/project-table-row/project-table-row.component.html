@@ -10,7 +10,7 @@
   <mat-card card-view
             appearance="outlined"
             class="cursor-pointer flex items-start justify-start h-full"
-            [class]="updated() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : ''"
+            [class]="updated() ? 'bg-primary/5!' : ''"
             [routerLink]='["/admin", "organizations", entity().organization.name, "projects", entity().projectName]'>
     <mat-card-content class="p-0! w-full">
       <div class="rounded-t-sm px-4 py-2 flex gap-2 items-center justify-between bg-primary/20">
@@ -25,7 +25,7 @@
 
       <div class="p-4 flex items-center justify-between gap-2 w-full">
         <div class="flex items-center gap-2">
-          <mat-icon class="p-2 w-10! h-10! rounded-full bg-primary font-bold text-white!">
+          <mat-icon class="p-2 w-10! h-10! rounded-full bg-primary font-bold text-on-primary!">
             folder_open
           </mat-icon>
           <span class='text-base font-bold text-primary'>{{ entity().projectName }}</span>
@@ -36,10 +36,10 @@
       </div>
       <div class="px-4">
         @if (!configFields || configFields['description'] === undefined || configFields['description']) {
-          <div class="text-sm text-gray-500">{{ entity().description }}</div>
+          <div class="text-sm">{{ entity().description }}</div>
         }
         @if (!configFields || configFields['startDate'] === undefined || configFields['startDate']) {
-          <div class="text-sm flex mt-2 gap-4 items-center text-gray-500">
+          <div class="text-sm flex mt-2 gap-4 items-center">
             <mat-icon class="text-xl shrink-0">date_range</mat-icon>
             @if (entity().startDate || entity().endDate) {
               <app-local-date [date]="entity().startDate" [format]="'mediumDate'"/><span> - </span>
@@ -51,8 +51,8 @@
         }
       </div>
       @if (!configFields || configFields['sourceTypes'] === undefined || configFields['sourceTypes']) {
-        <div class="mt-2 border-t-2 border-neutral-100 p-4">
-          <div class="text-xs uppercase text-neutral-400 font-bold mb-1">
+        <div class="mt-2 border-t-2 border-t-outline-variant p-4">
+          <div class="text-xs uppercase mb-1">
             {{ 'ADMIN.project.sourceTypes' | translate }} ({{ entity().sourceTypes?.length ?? 0 }})
           </div>
           <app-project-source-types [sourceTypes]="entity().sourceTypes ?? []"/>
@@ -70,7 +70,7 @@
   @switch (property.name) {
     @case ('projectName') {
       <a [routerLink]='["/admin", "organizations", entity().organization.name, "projects", entity().projectName]'
-         class="font-bold text-primary dark:text-primary-dark underline">
+         class="font-bold text-primary underline">
         <span class=''>{{ entity().projectName }}</span>
       </a>
       @if (!configFields || configFields['description'] === undefined || configFields['description']) {

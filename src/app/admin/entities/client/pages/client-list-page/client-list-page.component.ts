@@ -2,7 +2,6 @@ import {Component, inject, signal, OnInit} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {ClientConfigService} from '../../services/client-config.service';
 import {ClientDialogService} from '../../services/client-dialog.service';
-import {AppClient} from '../../models/client';
 import {ClientTableRowComponent} from '../../components/client-table-row/client-table-row.component';
 import {
   DataTableFilterComponent, FilterEvent,
@@ -17,7 +16,6 @@ import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {ClientStore} from '../../services/client.store';
 import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
@@ -42,36 +40,29 @@ export class ClientListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(ClientStore);
-  readonly configService = inject(ClientConfigService);
-  readonly dialogService = inject(ClientDialogService);
+  protected readonly store = inject(ClientStore);
+  protected readonly configService = inject(ClientConfigService);
+  private readonly dialogService = inject(ClientDialogService);
 
-  readonly entities = this.store.items;
-  // protected gridView = this.configService.getViewMode() === 'grid';
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppClient>(true, []);
-
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

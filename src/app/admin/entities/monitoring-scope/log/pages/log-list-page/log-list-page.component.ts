@@ -7,7 +7,6 @@ import {
   DataTableFilterComponent, FilterEvent,
 } from '../../../../../shared/components/data-table-filter/data-table-filter.component';
 import {EntityListPageComponent} from '../../../../../shared/components/entity-list-page/entity-list-page.component';
-import {TranslatePipe} from '@ngx-translate/core';
 import {getHighestPriorityClass} from '../../../../../shared/utils/table-extension.util';
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS, TableElement} from '../../../../../shared/models/table.model';
@@ -15,6 +14,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {DialogMode} from '../../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../../core/auth/models/auth.model';
 import {LogStore} from '../../services/log.store';
+import {ListPageHeaderComponent} from '../../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-log-list-page',
@@ -24,7 +24,7 @@ import {LogStore} from '../../services/log.store';
     LoaderComponent,
     LogTableRowComponent,
     EntityListPageComponent,
-    TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class LogListPageComponent {

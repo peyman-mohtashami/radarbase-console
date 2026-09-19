@@ -13,5 +13,5 @@ import {OrganizationStore} from '../../services/organization.store';
   ]
 })
 export class OrganizationDetailsPageComponent {
-  protected store = inject(OrganizationStore);
+  protected readonly store = inject(OrganizationStore);
 }

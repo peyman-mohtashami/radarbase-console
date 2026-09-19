@@ -1,5 +1,5 @@
 import {Routes} from "@angular/router";
-import {HealthCheckComponent} from "./containers/health-list-page/health.component";
+import {HealthCheckComponent} from "./pages/health-list-page/health.component";
 
 export const healthRoutes: Routes = [
   {

@@ -1,58 +1,55 @@
-@let entity = store.selected();
+@let entity = store.selected()!;
 
-@if (entity) {
-  @if (!subjectStore.selected()) {
-    <nav aria-label="breadcrumb" class="app-background-lighter px-4 py-2 flex flex-wrap items-center gap-1">
-      <button class="app-button-small" mat-flat-button color="tertiary" [routerLink]="['/admin', 'organizations']">
-        <mat-icon class="material-symbols-outlined">{{ ENTITY_REGISTRY.organization.icon }}</mat-icon>
-        <span>{{ `ADMIN.organization.title.plural` | translate }}</span>
-      </button>
-      <mat-icon class="material-symbols-outlined text-tertiary!">chevron_right</mat-icon>
-      <button class="app-button-small" mat-flat-button color="tertiary"
-              [routerLink]="['/admin', 'organizations', entity.organization.name]">
-        <span>{{ entity.organization.name }}</span>
-      </button>
-    </nav>
+@if (!subjectStore.selected()) {
+  <nav aria-label="breadcrumb" class="app-background-lighter px-4 py-2 flex flex-wrap items-center gap-1">
+    <button class="app-button-small" mat-flat-button color="tertiary" [routerLink]="['/admin', 'organizations']">
+      <mat-icon matButtonIconPrefix>{{ ENTITY_REGISTRY.organization.icon }}</mat-icon>
+      <span>{{ `ADMIN.organization.title.plural` | translate }}</span>
+    </button>
+    <mat-icon class="text-tertiary!">chevron_right</mat-icon>
+    <button class="app-button-small"
+            mat-flat-button
+            color="tertiary"
+            [routerLink]="['/admin', 'organizations', entity.organization.name]">
+      <span>{{ entity.organization.name }}</span>
+    </button>
+  </nav>
 
-    <div class='sticky top-0 z-30 w-full bg-white dark:bg-black'>
-      <div class='flex flex-wrap justify-between gap-2 p-4 w-full app-background-darker'>
-        <div class='flex flex-wrap gap-2 items-center'>
-          <button class="app-button-small app-button-full-corner" mat-flat-button
-                  [routerLink]="['/admin', 'organizations', entity.organization.name, 'projects']">
-            <mat-icon class="material-symbols-outlined">{{ ENTITY_REGISTRY.project.icon }}</mat-icon>
-            <span>{{ `ADMIN.project.title.singular` | translate }}</span>
-          </button>
+  <div class='sticky top-0 z-30 w-full bg-white dark:bg-black'>
+    <div class='flex flex-wrap justify-between gap-2 p-4 w-full app-background-darker'>
+      <div class='flex flex-wrap gap-2 items-center'>
+        <button class="app-button-small app-button-full-corner"
+                mat-flat-button
+                [routerLink]="['/admin', 'organizations', entity.organization.name, 'projects']">
+          <mat-icon matButtonIconPrefix>{{ ENTITY_REGISTRY.project.icon }}</mat-icon>
+          <span>{{ `ADMIN.project.title.singular` | translate }}</span>
+        </button>
 
-          <h2 class='flex items-center gap-2 m-0 text-lg font-bold text-primary'>
-            {{ entity.projectName }}
-          </h2>
-        </div>
-
-        <app-project-actions *appShowIfHasRole='[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: entity.projectName}]' [entity]="entity"/>
+        <h2 class='flex items-center gap-2 m-0 text-lg font-bold text-primary'>
+          {{ entity.projectName }} </h2>
       </div>
-    </div>
-  }
 
-  <div [class]="!subjectStore.selected() ? '' : ''">
-    @if (!subjectStore.selected()) {
-      <nav class="border-b-2 border-neutral-200 dark:border-neutral-600"
-           mat-tab-nav-bar
-           mat-stretch-tabs="false"
-           [tabPanel]="tabPanel">
-        @for (link of links; track link.label) {
-          <a mat-tab-link
-             routerLinkActive #rla="routerLinkActive"
-             [active]="rla.isActive"
-             [routerLink]="['/', 'admin', 'organizations', entity.organization.name, 'projects', entity.projectName, link.path]">
-            <h2 class='flex items-center gap-2 m-0 text-base font-bold'>
-              {{ link.label | translate }}
-            </h2>
-          </a>
-        }
-      </nav>
-    }
-    <mat-tab-nav-panel #tabPanel>
-      <router-outlet/>
-    </mat-tab-nav-panel>
+      <app-project-actions *appShowIfHasRole='[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: entity.projectName}]'
+                           [entity]="entity"/>
+    </div>
   </div>
 }
+
+<div>
+  @if (!subjectStore.selected()) {
+    <nav class="border-b-2 border-b-outline-variant" mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="tabPanel">
+      @for (link of links; track link.label) {
+        <a mat-tab-link
+           routerLinkActive
+           #rla="routerLinkActive"
+           [active]="rla.isActive"
+           [routerLink]="['/', 'admin', 'organizations', entity.organization.name, 'projects', entity.projectName, link.path]">
+          <h2 class='flex items-center gap-2 m-0 text-base font-bold'>{{ link.label | translate }}</h2>
+        </a>
+      }
+    </nav>
+  }
+  <mat-tab-nav-panel #tabPanel>
+    <router-outlet/>
+  </mat-tab-nav-panel>
+</div>

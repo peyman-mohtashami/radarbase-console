@@ -1,6 +1,6 @@
 import {Component, inject, AfterViewInit} from '@angular/core';
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogContent,
   MatDialogRef, MatDialogTitle,
 } from '@angular/material/dialog';
@@ -33,7 +33,8 @@ import {getLastSegment} from '../../../../shared/utils/route.util';
     SubjectDetailsComponent,
     ErrorBoxComponent,
     MatDialogTitle,
-    JsonPipe
+    JsonPipe,
+    MatDialogActions
   ]
 })
 export class SubjectDialogDiscontinueComponent implements AfterViewInit {

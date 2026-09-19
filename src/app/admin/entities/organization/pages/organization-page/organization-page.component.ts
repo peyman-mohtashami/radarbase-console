@@ -34,13 +34,13 @@ import {ProjectStore} from '../../../project/services/project.store';
   ]
 })
 export class OrganizationPageComponent implements OnDestroy {
+  protected readonly store = inject(OrganizationStore);
+  protected readonly projectStore = inject(ProjectStore);
+
   protected readonly ROLES = APP_ROLES;
   protected readonly ENTITY_REGISTRY = ENTITY_REGISTRY;
 
-  protected store = inject(OrganizationStore);
-  protected projectStore = inject(ProjectStore);
-
-  links: TabLink[] = [
+  protected readonly links: TabLink[] = [
     {path: 'projects', label: `ADMIN.${ENTITY_REGISTRY.project.name}.title.plural`},
     {
       path: 'users',
@@ -50,7 +50,7 @@ export class OrganizationPageComponent implements OnDestroy {
     {path: 'details', label: `ADMIN.${ENTITY_REGISTRY.organization.name}.details`},
   ];
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.store.selected.set(null);
   }
 }

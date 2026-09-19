@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal, ChangeDetectionStrategy} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import { combineLatest } from 'rxjs';
 
 import { MetricsService } from '../../services/metrics.service';
@@ -26,11 +26,12 @@ import {MetricsDatasourceComponent} from "../../components/metrics-datasource/me
 import {MatButton} from "@angular/material/button";
 import {Metrics, Thread} from '../../models/radar-metrics.model';
 import {MatIcon} from '@angular/material/icon';
+import {DialogMode} from '../../../../../shared/models/dialog.model';
+import {APP_ROLES} from '../../../../../../core/auth/models/auth.model';
 
 @Component({
   selector: 'app-metrics-page',
   templateUrl: './metrics-page.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     TranslatePipe,
     LoaderComponent,
@@ -47,7 +48,7 @@ import {MatIcon} from '@angular/material/icon';
     MetricsDatasourceComponent,
     JsonPipe,
     MatButton, MatExpansionPanelHeader,
-    MatIcon
+    MatIcon,
   ]
 })
 export class MetricsPageComponent implements OnInit {
@@ -71,4 +72,7 @@ export class MetricsPageComponent implements OnInit {
         this.loading.set(false);
     });
   }
+
+  protected readonly DialogMode = DialogMode;
+  protected readonly ROLES = APP_ROLES;
 }

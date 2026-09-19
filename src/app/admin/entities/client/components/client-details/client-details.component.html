@@ -14,20 +14,16 @@
         }
       }
       @case ('resourceIds') {
-        <app-client-tags [tags]="_entity.resourceIds"
-                         colorClass="bg-primary/10 dark:bg-primary-dark/10 text-primary dark:text-primary-dark"/>
+        <app-client-tags [tags]="_entity.resourceIds" colorClass="bg-primary/10 text-primary"/>
       }
       @case ('authorizedGrantTypes') {
-        <app-client-tags [tags]="_entity.authorizedGrantTypes"
-                         colorClass="bg-secondary/10 dark:bg-secondary-dark/10 text-primary dark:text-primary-dark"/>
+        <app-client-tags [tags]="_entity.authorizedGrantTypes" colorClass="bg-secondary/10 text-primary"/>
       }
       @case ('scope') {
-        <app-client-tags [tags]="_entity.scope"
-                         colorClass="bg-tertiary/10 text-tertiary dark:bg-tertiary-dark/10 dark:text-tertiary-dark"/>
+        <app-client-tags [tags]="_entity.scope" colorClass="bg-tertiary/10 text-tertiary"/>
       }
       @case ('autoApproveScopes') {
-        <app-client-tags [tags]="_entity.autoApproveScopes"
-                         colorClass="bg-secondary/10 text-primary dark:bg-secondary-dark/10 dark:text-primary-dark"/>
+        <app-client-tags [tags]="_entity.autoApproveScopes" colorClass="bg-secondary/10 text-primary"/>
       }
       @case ('accessTokenValiditySeconds') {
         {{ _entity.accessTokenValiditySeconds | duration:'s' }}

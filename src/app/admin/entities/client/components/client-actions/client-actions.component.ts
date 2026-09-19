@@ -22,12 +22,12 @@ import {ClientDialogService} from '../../services/client-dialog.service';
   templateUrl: './client-actions.component.html',
 })
 export class ClientActionsComponent {
+  private readonly dialogService = inject(ClientDialogService);
+
   protected readonly DialogMode = DialogMode;
 
-  private dialogService = inject(ClientDialogService);
-
-  entity = input.required<AppClient>();
-  isExpanded = input<boolean>(true);
+  readonly entity = input.required<AppClient>();
+  readonly isExpanded = input<boolean>(true);
 
   async onAction(mode: DialogMode) {
     await this.dialogService.openDialog(mode, this.entity());

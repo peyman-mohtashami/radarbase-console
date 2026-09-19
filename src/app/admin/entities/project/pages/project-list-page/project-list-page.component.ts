@@ -2,7 +2,6 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {ProjectConfigService} from '../../services/project-config.service';
 import {ProjectDialogService} from '../../services/project-dialog.service';
-import {AppProject} from '../../models/project';
 import {ProjectTableRowComponent} from '../../components/project-table-row/project-table-row.component';
 import {
   DataTableFilterComponent, FilterEvent,
@@ -15,7 +14,6 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {PageEvent} from '@angular/material/paginator';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {ProjectStore} from '../../services/project.store';
@@ -43,39 +41,33 @@ export class ProjectListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(ProjectStore);
-  readonly configService = inject(ProjectConfigService);
-  readonly dialogService = inject(ProjectDialogService);
+  protected readonly store = inject(ProjectStore);
+  protected readonly configService = inject(ProjectConfigService);
+  private readonly dialogService = inject(ProjectDialogService);
 
-  readonly entities = this.store.items;
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppProject>(true, []);
-
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  toggleViewMode() {
+  toggleViewMode(): void {
     this.configService.setViewMode(this.configService.getViewMode() === 'grid' ? 'list' : 'grid');
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

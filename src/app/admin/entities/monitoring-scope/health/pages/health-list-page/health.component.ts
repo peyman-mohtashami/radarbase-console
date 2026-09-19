@@ -17,6 +17,8 @@ import {DetailElementComponent} from '../../../../../shared/components/detail-el
 import {FileSizePipe} from '../../../../../../shared/pipes/file-size.pipe';
 import {MatIcon} from '@angular/material/icon';
 import {HealthDto} from '../../models/health.model';
+import {DialogMode} from '../../../../../shared/models/dialog.model';
+import {APP_ROLES} from '../../../../../../core/auth/models/auth.model';
 
 @Component({
   selector: 'app-health-check',
@@ -33,7 +35,7 @@ import {HealthDto} from '../../models/health.model';
     KeyValuePipe,
     FileSizePipe,
     MatExpansionPanelHeader,
-    MatIcon
+    MatIcon,
   ]
 })
 export class HealthCheckComponent implements OnInit {
@@ -59,4 +61,7 @@ export class HealthCheckComponent implements OnInit {
         }
       });
   }
+
+  protected readonly DialogMode = DialogMode;
+  protected readonly ROLES = APP_ROLES;
 }

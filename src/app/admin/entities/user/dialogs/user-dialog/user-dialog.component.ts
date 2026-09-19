@@ -19,8 +19,7 @@ import {AppOrganization} from '../../../organization/models/organization';
 import {JsonPipe} from '@angular/common';
 import {ErrorBoxComponent} from '../../../../../shared/components/error-box/error-box.component';
 import {UserDetailsComponent} from '../../components/user-details/user-details.component';
-import {LocaleService} from '../../../../../core/locale/services/locale.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog.util';
 import {UserStore} from '../../services/user.store';
 import {disabled, email, form, FormField} from '@angular/forms/signals';
@@ -87,15 +86,10 @@ export class UserDialogComponent implements AfterViewInit {
   protected readonly DialogMode = DialogMode;
   protected readonly DetailType = DetailType;
 
-  protected localeService = inject(LocaleService);
-  protected store = inject(UserStore);
-  protected configService = inject(UserConfigService);
-  private dialogRef = inject(MatDialogRef<UserDialogComponent>);
-  private router = inject(Router);
-  protected activatedRoute = inject(ActivatedRoute);
-
-  tableFields = this.configService.getTableFields();
-  extraFields = this.configService.getExtraFields();
+  protected readonly store = inject(UserStore);
+  protected readonly configService = inject(UserConfigService);
+  private readonly dialogRef = inject(MatDialogRef<UserDialogComponent>);
+  private readonly router = inject(Router);
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;

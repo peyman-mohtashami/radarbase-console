@@ -4,18 +4,8 @@
 
 @let _i18nEntity = `ADMIN.${_entityMetadata.name}`;
 
-<div class='sticky top-0 z-40 flex flex-wrap justify-between gap-2 p-4 w-full bg-app-background dark:bg-app-background-dark'>
+<div class='sticky top-0 z-40 flex flex-wrap justify-between gap-2 p-4 w-full app-background'>
   <app-list-page-header [entityMetadata]="_entityMetadata"/>
-
-<!--  <h2 class='flex items-center gap-2 m-0 text-lg font-bold '>-->
-<!--    <span class="p-2 w-10! h-10! rounded-full bg-primary dark:bg-primary-dark font-bold text-on-primary relative">-->
-<!--      <span class="material-symbols-outlined absolute left-1 top-1 opacity-50">{{ _entityMetadata.icon }}</span>-->
-<!--      <span class="material-symbols-outlined absolute left-2 top-2">{{ _entityMetadata.icon }}</span>-->
-<!--    </span>-->
-<!--    <span class="text-primary dark:text-primary-dark">-->
-<!--      {{ 'ADMIN.' + _entityMetadata.name + '.title.plural' | translate }}-->
-<!--    </span>-->
-<!--  </h2>-->
 
   <div class="flex items-center gap-2">
     <button *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}]"
@@ -23,26 +13,15 @@
             mat-stroked-button
             color="primary"
             type="button">
-      <mat-icon matButtonIconPrefix>add</mat-icon>
+      <mat-icon matButtonIconPrefix class="font-bold!">add</mat-icon>
       <span class="font-bold">{{ `${_i18nEntity}.create` | translate }}</span>
     </button>
-
-<!--    <ng-container *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}]">-->
-<!--      <button (click)="openDialog(DialogMode.ADD)" mat-stroked-button color="primary" type="button">-->
-<!--        <span class="font-bold flex items-center gap-2">-->
-<!--          <mat-icon class="material-symbols-outlined">add</mat-icon>-->
-<!--          {{ 'ADMIN.' + _entityMetadata.name + '.create' | translate }}-->
-<!--        </span>-->
-<!--      </button>-->
-<!--    </ng-container>-->
   </div>
 </div>
 
 <div class="px-4">
   @if (_tableFilters.length && store.total() > MIN_ENTITIES_FOR_FILTERS) {
-    <app-data-table-filter [filters]='_tableFilters'
-                           [filterOpened]='isFilterOpened'
-                           (filterChanged)='handleFilterChange($event)'/>
+    <app-data-table-filter [filters]='_tableFilters' (filterChanged)='handleFilterChange($event)'/>
   }
 </div>
 
@@ -50,7 +29,7 @@
   <app-loader/>
 }
 
-<app-entity-list-page [entities]="entities()"
+<app-entity-list-page [entities]="store.items()"
                       [tableFields]="_tableFields"
                       [entityMetadata]="_entityMetadata"
                       [page]="store.page()"
@@ -60,6 +39,5 @@
                       [customTemplate]="itemTemplate"
                       [totalEntities]="store.total()"/>
 <ng-template #itemTemplate let-entity>
-  <app-client-table-row [entity]="entity"
-                        [extensionClass]="extensionClass()"/>
+  <app-client-table-row [entity]="entity" [extensionClass]="extensionClass()"/>
 </ng-template>

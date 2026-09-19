@@ -4,7 +4,7 @@ import {
   AfterViewInit, signal
 } from '@angular/core';
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogClose,
   MatDialogContent,
   MatDialogRef, MatDialogTitle,
@@ -52,7 +52,8 @@ export interface StoredAssignSubjectsToGroupsDialog {
     ErrorBoxComponent,
     MatDialogTitle,
     JsonPipe,
-    SearchableMultiSelectComponent
+    SearchableMultiSelectComponent,
+    MatDialogActions
   ]
 })
 export class SubjectDialogAssignGroupComponent implements AfterViewInit {

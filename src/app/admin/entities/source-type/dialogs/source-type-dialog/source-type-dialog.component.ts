@@ -12,7 +12,7 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {SourceTypeConfigService} from '../../services/source-type-config.service';
 import {ErrorBoxComponent} from '../../../../../shared/components/error-box/error-box.component';
-import {ActivatedRoute, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {SourceTypeStore} from '../../services/source-type.store';
 import {form, FormField} from '@angular/forms/signals';
 import {MatButton} from '@angular/material/button';
@@ -75,11 +75,10 @@ export interface StoredSourceTypeDialog {
 export class SourceTypeDialogComponent implements AfterViewInit {
   protected readonly DialogMode = DialogMode;
 
-  protected store = inject(SourceTypeStore);
-  private configService = inject(SourceTypeConfigService);
-  private dialogRef = inject(MatDialogRef<SourceTypeDialogComponent>);
-  private router = inject(Router);
-  protected activatedRoute = inject(ActivatedRoute);
+  protected readonly store = inject(SourceTypeStore);
+  private readonly configService = inject(SourceTypeConfigService);
+  private readonly dialogRef = inject(MatDialogRef<SourceTypeDialogComponent>);
+  private readonly router = inject(Router);
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
@@ -88,8 +87,6 @@ export class SourceTypeDialogComponent implements AfterViewInit {
     sourceTypeFullList: AppSourceType[];
     restoredModel?: SourceTypeForm;
   };
-
-  // protected formFields = this.configService.getFormFields();
 
   private model = signal<SourceTypeForm>(this.dialogData.restoredModel ?? {
     ...this.dialogData.entity,
@@ -136,7 +133,7 @@ export class SourceTypeDialogComponent implements AfterViewInit {
   }
 
   async save(): Promise<void> {
-    switch(this.dialogData.mode) {
+    switch (this.dialogData.mode) {
       case DialogMode.ADD:
         await this.store.add(this.toCreateDtoModel(this.model()));
         break;
@@ -169,11 +166,19 @@ export class SourceTypeDialogComponent implements AfterViewInit {
     if (!selectedSourceType) return;
 
     const urlTree = this.router.parseUrl(this.router.url);
-    this.router.navigate(['./admin/source-types', model.producer, model.model, model.canRegisterDynamically, getLastSegment(urlTree)], {queryParams: urlTree.queryParams}).then();
+    this.router.navigate(
+      [
+        './admin/source-types',
+        model.producer,
+        model.model,
+        model.canRegisterDynamically,
+        getLastSegment(urlTree)
+      ], {queryParams: urlTree.queryParams}
+    ).then();
   }
 
   navigateOnDeleteSuccess() {
-    this.router.navigate(['/admin/source-types'], { queryParamsHandling: 'preserve' }).then();
+    this.router.navigate(['/admin/source-types'], {queryParamsHandling: 'preserve'}).then();
   }
 
   toCreateDtoModel(model: SourceTypeForm): CreateSourceTypeDto {
@@ -190,17 +195,4 @@ export class SourceTypeDialogComponent implements AfterViewInit {
       sourceTypeScope: toSourceTypeScope(this.model().sourceTypeScope),
     };
   }
-
-  // override form = new FormGroup({
-  //   id: new FormControl<string | number>({ value: '', disabled: true }, {nonNullable: true}),
-  //   producer: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator, Validator.normalTextValidator]}),
-  //   model: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator, Validator.normalTextValidator]}),
-  //   catalogVersion: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator]}),
-  //   sourceTypeScope: new FormControl<SourceTypeScope | null>(null, {nonNullable: true, validators: [Validator.requiredValidator]}),
-  //   canRegisterDynamically: new FormControl<boolean>(false, {nonNullable: true}),
-  //   name: new FormControl<string>("", {validators: [Validator.normalTextValidator]}),
-  //   description: new FormControl<string>("", {validators: [Validator.longTextValidator]}),
-  //   assessmentType: new FormControl<string>("", {validators: [Validator.normalTextValidator]}),
-  //   appProvider: new FormControl<string>("", {validators: [Validator.normalTextValidator]}),
-  // });
 }

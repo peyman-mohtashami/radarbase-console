@@ -7,7 +7,6 @@ import {
   DataTableFilterComponent, FilterEvent,
 } from '../../../../../shared/components/data-table-filter/data-table-filter.component';
 import {EntityListPageComponent} from '../../../../../shared/components/entity-list-page/entity-list-page.component';
-import {TranslatePipe} from '@ngx-translate/core';
 import {ProjectStore} from '../../../../project/services/project.store';
 import {getHighestPriorityClass} from '../../../../../shared/utils/table-extension.util';
 import {PageEvent} from '@angular/material/paginator';
@@ -16,6 +15,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {DialogMode} from '../../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../../core/auth/models/auth.model';
 import {AuditStore} from '../../services/audit.store';
+import {ListPageHeaderComponent} from '../../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-audit-list-page',
@@ -25,7 +25,7 @@ import {AuditStore} from '../../services/audit.store';
     LoaderComponent,
     AuditTableRowComponent,
     EntityListPageComponent,
-    TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class AuditListPageComponent {

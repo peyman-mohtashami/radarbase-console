@@ -6,7 +6,6 @@ import {PermissionTableRowComponent} from '../../components/permission-table-row
 import {
   DataTableFilterComponent, FilterEvent,
 } from '../../../../shared/components/data-table-filter/data-table-filter.component';
-import {AppUser} from "../../../user/models/user";
 import {EntityListPageComponent} from '../../../../shared/components/entity-list-page/entity-list-page.component';
 import {AuthService} from '../../../../../core/auth/services/auth.service';
 import {MatButton} from '@angular/material/button';
@@ -19,10 +18,10 @@ import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {PermissionStore} from '../../services/permission.store';
 import {OrganizationStore} from '../../../organization/services/organization.store';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-permission-list-page',
@@ -36,6 +35,7 @@ import {OrganizationStore} from '../../../organization/services/organization.sto
     MatIcon,
     PermissionDirective,
     TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
 export class PermissionListPageComponent implements OnInit {
@@ -43,40 +43,33 @@ export class PermissionListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(PermissionStore);
-  readonly projectStore = inject(ProjectStore);
-  readonly organizationStore = inject(OrganizationStore);
-  readonly configService = inject(PermissionConfigService);
-  readonly dialogService = inject(PermissionDialogService);
-  authService = inject(AuthService);
+  protected readonly store = inject(PermissionStore);
+  private projectStore = inject(ProjectStore);
+  private organizationStore = inject(OrganizationStore);
+  protected configService = inject(PermissionConfigService);
+  private dialogService = inject(PermissionDialogService);
+  protected authService = inject(AuthService);
 
-  readonly entities = this.store.items;
-  protected gridView = this.configService.getViewMode() === 'grid';
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  protected readonly projectId = this.projectStore.selected()?.projectName;
+  protected readonly organizationId = this.organizationStore.selected()?.name;
 
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppUser>(true, []);
-
-  projectId = this.projectStore.selected()?.projectName;
-  organizationId = this.organizationStore.selected()?.name;
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.selected.set(null);
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
-    this.store.setFilter(event);
+  async handleFilterChange(event: FilterEvent): Promise<void> {
+    await this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
-    this.store.setPage(page);
+  async switchPage(page: PageEvent): Promise<void> {
+     await this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
-    this.store.toggleSort(element);
+  async switchSort(element: TableElement): Promise<void> {
+    await this.store.toggleSort(element);
   }
 
   protected async openDialog(dialogMode: DialogMode) {

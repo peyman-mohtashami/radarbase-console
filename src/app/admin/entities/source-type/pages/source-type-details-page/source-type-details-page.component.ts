@@ -13,5 +13,5 @@ import {SourceTypeStore} from '../../services/source-type.store';
   ]
 })
 export class SourceTypeDetailsPageComponent {
-  protected store = inject(SourceTypeStore);
+  protected readonly store = inject(SourceTypeStore);
 }

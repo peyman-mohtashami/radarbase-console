@@ -1,8 +1,7 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {SourceConfigService} from '../../services/source-config.service';
 import {SourceDialogService} from '../../services/source-dialog.service';
-import {AppSource} from '../../models/source';
 import {SourceTableRowComponent} from '../../components/source-table-row/source-table-row.component';
 import {
   DataTableFilterComponent, FilterEvent,
@@ -17,10 +16,10 @@ import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.
 import {PageEvent} from '@angular/material/paginator';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {SourceStore} from '../../services/source.store';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-source-list-page',
@@ -34,44 +33,38 @@ import {SourceStore} from '../../services/source.store';
     MatIcon,
     PermissionDirective,
     TranslatePipe,
+    ListPageHeaderComponent,
   ]
 })
-export class SourceListPageComponent {
+export class SourceListPageComponent implements OnInit {
   protected readonly DialogMode = DialogMode;
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(SourceStore);
-  readonly projectStore = inject(ProjectStore);
-  readonly configService = inject(SourceConfigService);
-  readonly dialogService = inject(SourceDialogService);
+  protected readonly store = inject(SourceStore);
+  protected readonly projectStore = inject(ProjectStore);
+  protected readonly configService = inject(SourceConfigService);
+  private readonly dialogService = inject(SourceDialogService);
 
-  readonly entities = this.store.items;
-  protected gridView = this.configService.getViewMode() === 'grid';
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppSource>(true, []);
-
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  async handleFilterChange(event: FilterEvent) {
+  async handleFilterChange(event: FilterEvent): Promise<void> {
     await this.store.setFilter(event);
   }
 
-  async switchPage(page: PageEvent) {
+  async switchPage(page: PageEvent): Promise<void> {
     await this.store.setPage(page);
   }
 
-  async switchSort(element: TableElement) {
+  async switchSort(element: TableElement): Promise<void> {
     await this.store.toggleSort(element);
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

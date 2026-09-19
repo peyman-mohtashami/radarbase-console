@@ -15,7 +15,7 @@
             [value]="(100 * garbageCollectorMetrics['jvm.gc.live.data.size']) / garbageCollectorMetrics['jvm.gc.max.data.size']"
             [bufferValue]="50">
           </mat-progress-bar>
-          <div class="font-bold absolute p-4 text-accent-color dark:text-accent-dark-color">
+          <div class="font-bold absolute p-4 text-accent-color">
             {{ (100 * garbageCollectorMetrics['jvm.gc.live.data.size']) / garbageCollectorMetrics['jvm.gc.max.data.size'] | number: '1.0-2' }}
             %
           </div>
@@ -38,7 +38,7 @@
             [value]="(100 * garbageCollectorMetrics['jvm.gc.memory.promoted']) / garbageCollectorMetrics['jvm.gc.memory.allocated']"
             [bufferValue]="50">
           </mat-progress-bar>
-          <div class="font-bold absolute p-4 text-accent-color dark:text-accent-dark-color">
+          <div class="font-bold absolute p-4 text-accent-color">
             {{ (100 * garbageCollectorMetrics['jvm.gc.memory.promoted']) / garbageCollectorMetrics['jvm.gc.memory.allocated'] | number: '1.0-2' }}
             %
           </div>

@@ -7,7 +7,6 @@ import {
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {OrganizationConfigService} from '../../services/organization-config.service';
 import {OrganizationDialogService} from '../../services/organization-dialog.service';
-import {AppOrganization} from '../../models/organization';
 import {OrganizationTableRowComponent} from '../../components/organization-table-row/organization-table-row.component';
 import {
   DataTableFilterComponent, FilterEvent,
@@ -19,7 +18,6 @@ import {PermissionDirective} from '../../../../../core/auth/directives/show-if-h
 import {TranslatePipe} from '@ngx-translate/core';
 import {PageEvent} from '@angular/material/paginator';
 import {TableElement} from '../../../../shared/models/table.model';
-import {SelectionModel} from '@angular/cdk/collections';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {DialogMode} from '../../../../shared/models/dialog.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
@@ -48,40 +46,34 @@ export class OrganizationListPageComponent implements OnInit {
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(OrganizationStore);
-  readonly configService = inject(OrganizationConfigService);
-  readonly dialogService = inject(OrganizationDialogService);
+  protected readonly store = inject(OrganizationStore);
+  protected readonly configService = inject(OrganizationConfigService);
+  private readonly dialogService = inject(OrganizationDialogService);
 
-  readonly entities = this.store.items;
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppOrganization>(true, []);
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.selected.set(null);
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  toggleViewMode() {
+  toggleViewMode(): void {
     this.configService.setViewMode(this.configService.getViewMode() === 'grid' ? 'list' : 'grid');
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 }

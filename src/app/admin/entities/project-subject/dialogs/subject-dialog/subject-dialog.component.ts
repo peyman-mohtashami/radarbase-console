@@ -19,7 +19,7 @@ import {SubjectDialogMode} from '../../enums/dialog';
 import {SubjectDetailsComponent} from '../../components/subject-details/subject-details.component';
 import {JsonPipe} from '@angular/common';
 import {ErrorBoxComponent} from '../../../../../shared/components/error-box/error-box.component';
-import {ActivatedRoute, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog.util';
 import {SubjectStore} from '../../services/subject.store';
 import {form} from '@angular/forms/signals';
@@ -39,7 +39,6 @@ import {
 import {
   DateFormFieldComponent
 } from '../../../../../shared/components/form-fields/date-form-field/date-form-field.component';
-import {DialogMode} from '../../../../shared/models/dialog.model';
 
 export interface SubjectForm {
   id: string;
@@ -86,9 +85,7 @@ export class SubjectDialogComponent implements AfterViewInit {
   protected configService = inject(SubjectConfigService);
   private dialogRef = inject(MatDialogRef<SubjectDialogComponent>);
   private router = inject(Router);
-  protected activatedRoute = inject(ActivatedRoute);
 
-  tableFields = this.configService.getTableFields();
   extraFields = this.configService.getExtraFields();
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
@@ -213,6 +210,4 @@ export class SubjectDialogComponent implements AfterViewInit {
       attributes: model.attributes
     };
   }
-
-  protected readonly DialogMode = DialogMode;
 }

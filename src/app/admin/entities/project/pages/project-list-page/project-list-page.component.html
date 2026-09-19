@@ -17,30 +17,22 @@
             mat-stroked-button
             color="primary"
             type="button">
-      <mat-icon matButtonIconPrefix>add</mat-icon>
+      <mat-icon matButtonIconPrefix class="font-bold!">add</mat-icon>
       <span class="font-bold">{{ `${_i18nEntity}.create` | translate }}</span>
     </button>
-    <!--      <button *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}]" (click)="openDialog(DialogMode.ADD)" mat-stroked-button color="primary" type="button">-->
-    <!--        <span class="font-bold flex items-center gap-2">-->
-    <!--          <mat-icon class="material-symbols-outlined">add</mat-icon>-->
-    <!--          {{ 'ADMIN.' + entityMetadata.name + '.create' | translate }}-->
-    <!--        </span>-->
-    <!--      </button>-->
   </div>
 </div>
 
 <div class="px-4">
   @if (_tableFilters.length && store.total() > MIN_ENTITIES_FOR_FILTERS) {
-    <app-data-table-filter [filters]='_tableFilters'
-                           [filterOpened]='isFilterOpened'
-                           (filterChanged)='handleFilterChange($event)'/>
+    <app-data-table-filter [filters]='_tableFilters' (filterChanged)='handleFilterChange($event)'/>
   }
 </div>
 
 @if (store.loading()) {
   <app-loader/>
 }
-<app-entity-list-page [entities]="entities()"
+<app-entity-list-page [entities]="store.items()"
                       [tableFields]="_tableFields"
                       [entityMetadata]="_entityMetadata"
                       [page]="store.page()"

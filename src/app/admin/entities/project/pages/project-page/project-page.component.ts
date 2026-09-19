@@ -6,7 +6,6 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 
 import {PermissionDirective} from "../../../../../core/auth/directives/show-if-has-role.directive";
 import {MatTabLink, MatTabNav, MatTabNavPanel} from "@angular/material/tabs";
-import {ProjectConfigService} from '../../services/project-config.service';
 import {MatButton} from '@angular/material/button';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ENTITY_REGISTRY} from "../../../../../shared/consts/entity-registry";
@@ -35,15 +34,13 @@ import {SubjectStore} from '../../../project-subject/services/subject.store';
   ]
 })
 export class ProjectPageComponent implements OnDestroy {
+  protected readonly store = inject(ProjectStore);
+  protected readonly subjectStore = inject(SubjectStore);
+
   protected readonly ROLES = APP_ROLES;
   protected readonly ENTITY_REGISTRY = ENTITY_REGISTRY;
 
-  protected store = inject(ProjectStore);
-  protected subjectStore = inject(SubjectStore);
-  configService = inject(ProjectConfigService);
-
-
-  links: TabLink[] = [
+  protected readonly links: TabLink[] = [
     ...[
       { path: 'subjects', label: `ADMIN.${ENTITY_REGISTRY.subject.name}.title.plural` },
       { path: 'groups', label: `ADMIN.${ENTITY_REGISTRY.group.name}.title.plural` },
@@ -57,12 +54,12 @@ export class ProjectPageComponent implements OnDestroy {
     ],
   ];
 
-  questionnaireTab() {
+  private questionnaireTab(): TabLink[] {
     return this.store.selected()!.sourceTypes?.find(s => s.producer === 'RADAR' && s.model === 'aRMT-App') ?
       [{ path: 'questionnaires', label: `ADMIN.${ENTITY_REGISTRY.questionnaire.name}.title.plural` }] : [];
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.store.selected.set(null);
   }
 }

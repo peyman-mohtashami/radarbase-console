@@ -13,5 +13,5 @@ import {SubjectStore} from '../../services/subject.store';
   ]
 })
 export class SubjectDetailsPageComponent {
-  protected store = inject(SubjectStore);
+  protected readonly store = inject(SubjectStore);
 }

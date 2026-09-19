@@ -17,7 +17,7 @@
             mat-stroked-button
             color="primary"
             type="button">
-      <mat-icon matButtonIconPrefix>add</mat-icon>
+      <mat-icon matButtonIconPrefix class="font-bold!">add</mat-icon>
       <span class="font-bold">{{ `${_i18nEntity}.create` | translate }}</span>
     </button>
   </div>
@@ -25,9 +25,7 @@
 
 <div class="px-4">
   @if (_tableFilters.length && store.total() > MIN_ENTITIES_FOR_FILTERS) {
-    <app-data-table-filter [filters]='_tableFilters'
-                           [filterOpened]='isFilterOpened'
-                           (filterChanged)='handleFilterChange($event)'/>
+    <app-data-table-filter [filters]='_tableFilters' (filterChanged)='handleFilterChange($event)'/>
   }
 </div>
 
@@ -36,7 +34,7 @@
   <app-loader/>
 }
 
-<app-entity-list-page [entities]="entities()"
+<app-entity-list-page [entities]="store.items()"
                       [tableFields]="_tableFields"
                       [entityMetadata]="_entityMetadata"
                       [page]="store.page()"
@@ -47,7 +45,5 @@
                       [gridView]="_gridView"
                       [totalEntities]="store.total()"/>
 <ng-template #itemTemplate let-entity>
-  <app-organization-table-row [entity]="entity"
-                              [gridView]="_gridView"
-                              [extensionClass]="extensionClass()"/>
+  <app-organization-table-row [entity]="entity" [gridView]="_gridView" [extensionClass]="extensionClass()"/>
 </ng-template>

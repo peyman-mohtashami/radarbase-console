@@ -43,8 +43,8 @@ $theme: mat.define-theme((
 $dark-theme: mat.define-theme((
   color: (
     theme-type: dark,
-    primary: palettes.$primary-palette,
-    tertiary: palettes.$primary-palette,
+    primary: palettes.$primary-dark-palette,
+    tertiary: palettes.$primary-dark-palette,
     use-system-variables: true,
   ),
   typography: (

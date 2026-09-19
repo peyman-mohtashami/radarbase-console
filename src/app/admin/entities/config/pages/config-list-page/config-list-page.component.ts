@@ -1,6 +1,5 @@
-import {Component, computed, inject, signal} from '@angular/core';
+import {Component, computed, inject, OnInit, signal} from '@angular/core';
 import { DialogMode } from '../../../../shared/models/dialog.model';
-import {AppConfig} from "../../models/config";
 import {ReactiveFormsModule} from "@angular/forms";
 import {LoaderComponent} from "../../../../../shared/components/loader/loader.component";
 import {TranslatePipe} from "@ngx-translate/core";
@@ -15,13 +14,12 @@ import {MatIcon} from '@angular/material/icon';
 import {EntityListPageComponent} from '../../../../shared/components/entity-list-page/entity-list-page.component';
 import {MIN_ENTITIES_FOR_FILTERS} from '../../../../shared/models/table.model';
 import {PermissionDirective} from '../../../../../core/auth/directives/show-if-has-role.directive';
-import {ProjectStore} from '../../../project/services/project.store';
 import {getHighestPriorityClass} from '../../../../shared/utils/table-extension.util';
-import {SelectionModel} from '@angular/cdk/collections';
 import {PageEvent} from '@angular/material/paginator';
 import {TableElement} from '../../../../shared/models/table.model';
 import {APP_ROLES} from '../../../../../core/auth/models/auth.model';
 import {ConfigStore} from '../../services/config.store';
+import {ListPageHeaderComponent} from '../../../../shared/components/list-page-header/list-page-header.component';
 
 @Component({
   selector: 'app-config-list-page',
@@ -36,55 +34,49 @@ import {ConfigStore} from '../../services/config.store';
     MatIcon,
     EntityListPageComponent,
     PermissionDirective,
+    ListPageHeaderComponent,
   ]
 })
-export class ConfigListPageComponent {
+export class ConfigListPageComponent implements OnInit {
   protected readonly DialogMode = DialogMode;
   protected readonly ROLES = APP_ROLES;
   protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
 
-  readonly store = inject(ConfigStore);
-  readonly projectStore = inject(ProjectStore);
-  readonly configService = inject(ConfigConfigService);
-  readonly dialogService = inject(ConfigDialogService);
+  protected readonly store = inject(ConfigStore);
+  protected readonly configService = inject(ConfigConfigService);
+  private dialogService = inject(ConfigDialogService);
 
-  protected gridView = this.configService.getViewMode() === 'grid';
-
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
-
-  protected isFilterOpened = true;
-  protected selection = new SelectionModel<AppConfig>(true, []);
+  protected readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
 
   isChanged = computed(() => {
     return this.store.differences().length;
   });
 
-  ngOnInit() {
-    // Reopen a dialog that was interrupted by session expiry, with its entered fields.
+  ngOnInit(): void {
     void this.dialogService.restorePendingDialog();
   }
 
-  handleFilterChange(event: FilterEvent) {
+  handleFilterChange(event: FilterEvent): void {
     this.store.setFilter(event);
   }
 
-  switchPage(page: PageEvent) {
+  switchPage(page: PageEvent): void {
     this.store.setPage(page);
   }
 
-  switchSort(element: TableElement) {
+  switchSort(element: TableElement): void {
     this.store.toggleSort(element);
   }
 
-  protected async openDialog(dialogMode: DialogMode) {
+  protected async openDialog(dialogMode: DialogMode): Promise<void> {
     await this.dialogService.openDialog(dialogMode);
   }
 
-  openPublishDialog(mode: "discard" | "publish") {
-    return this.dialogService.openPublishDialog(mode);
+  async openPublishDialog(mode: "discard" | "publish"): Promise<void> {
+    await this.dialogService.openPublishDialog(mode);
   }
 
-  protected showHistory() {
+  protected showHistory(): void {
     // TODO
   }
 }

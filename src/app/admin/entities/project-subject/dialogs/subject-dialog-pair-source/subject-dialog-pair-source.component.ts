@@ -3,7 +3,7 @@ import {
   inject, AfterViewInit
 } from '@angular/core';
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogContent,
   MatDialogRef, MatDialogTitle,
 } from '@angular/material/dialog';
@@ -46,6 +46,7 @@ import {Router} from '@angular/router';
     ErrorBoxComponent,
     MatDialogTitle,
     JsonPipe,
+    MatDialogActions,
   ]
 })
 export class SubjectDialogPairSourceComponent implements AfterViewInit {

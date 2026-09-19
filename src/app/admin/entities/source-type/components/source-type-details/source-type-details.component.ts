@@ -1,5 +1,5 @@
 import {Component, inject, input} from '@angular/core';
-import { AppSourceType } from "../../models/source-type";
+import {AppSourceType} from "../../models/source-type";
 import {SourceTypeScopeComponent} from "../source-type-scope/source-type-scope.component";
 import {
   SourceTypeSourceRegistrationComponent

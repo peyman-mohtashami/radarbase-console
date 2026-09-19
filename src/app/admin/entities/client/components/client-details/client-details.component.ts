@@ -19,8 +19,8 @@ import {DetailType} from '../../../../shared/models/table.model';
   ]
 })
 export class ClientDetailsComponent {
-  configService = inject(ClientConfigService);
+  protected readonly configService = inject(ClientConfigService);
 
-  entity = input.required<AppClient | undefined>();
-  detailType = input<DetailType>();
+  readonly entity = input.required<AppClient | undefined>();
+  readonly detailType = input<DetailType>();
 }

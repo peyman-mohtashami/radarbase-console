@@ -13,5 +13,5 @@ import {SourceDataStore} from '../../services/source-data.store';
   ]
 })
 export class SourceDataDetailsPageComponent {
-  protected store = inject(SourceDataStore);
+  protected readonly store = inject(SourceDataStore);
 }

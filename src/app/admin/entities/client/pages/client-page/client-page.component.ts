@@ -31,11 +31,11 @@ import {ClientStore} from '../../services/client.store';
   ]
 })
 export class ClientPageComponent {
+  protected readonly store = inject(ClientStore);
+
   protected readonly ENTITY_REGISTRY = ENTITY_REGISTRY;
 
-  protected store = inject(ClientStore);
-
-  links: TabLink[] = [
+  protected readonly links: TabLink[] = [
     { path: 'configs', label: `ADMIN.${ENTITY_REGISTRY.config.name}.title.plural` },
     { path: 'details', label: `ADMIN.${ENTITY_REGISTRY.client.name}.details` },
   ];

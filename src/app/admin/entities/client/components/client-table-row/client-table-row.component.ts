@@ -24,12 +24,12 @@ import {ClientConfigService} from '../../services/client-config.service';
   ]
 })
 export class ClientTableRowComponent {
+  protected readonly configService = inject(ClientConfigService);
+
   protected readonly DetailType = DetailType;
 
-  configService = inject(ClientConfigService);
+  readonly entity = input.required<AppClient>();
+  readonly extensionClass = input<string>();
 
-  entity = input.required<AppClient>();
-  extensionClass = input<string>();
-
-  updated = signal(false);
+  protected readonly updated = signal(false);
 }

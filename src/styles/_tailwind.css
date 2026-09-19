@@ -35,11 +35,11 @@
   --text-5xl: 3rem;
   --text-6xl: 4rem;
 
-  --color-app-background: var(--mat-sys-app-background);
+  /*--color-app-background: var(--mat-sys-app-background);*/
   /*--color-app-background-dark: var(--mat-sys-app-background-dark);*/
   --color-background: var(--mat-sys-background);
   /*--color-background-dark: var(--mat-sys-background-dark);*/
-  --color-foreground: var(--mat-sys-foreground);
+  /*--color-foreground: var(--mat-sys-foreground);*/
   /*--color-foreground-dark: var(--mat-sys-foreground-dark);*/
 
 
@@ -60,4 +60,7 @@
 
   --color-error: var(--mat-sys-error);
   --color-on-error: var(--mat-sys-on-error);
+
+  --color-outline: var(--mat-sys-outline);
+  --color-outline-variant: var(--mat-sys-outline-variant);
 }

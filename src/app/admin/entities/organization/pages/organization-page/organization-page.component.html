@@ -8,11 +8,10 @@
       <button class="app-button-small app-button-full-corner"
               mat-flat-button
               [routerLink]="['/admin', 'organizations']">
-        <mat-icon>{{ ENTITY_REGISTRY.organization.icon }}</mat-icon>
+        <mat-icon matButtonIconPrefix>{{ ENTITY_REGISTRY.organization.icon }}</mat-icon>
         <span>{{ `${_i18nEntity}.title.singular` | translate }}</span>
       </button>
-      <h2 class='flex items-center gap-2 m-0 text-lg font-bold text-primary'>
-        {{ entity.name }} </h2>
+      <h2 class='flex items-center gap-2 m-0 text-lg font-bold text-primary'>{{ entity.name }}</h2>
     </div>
 
     <div class='flex gap-1 ml-auto'>
@@ -22,9 +21,9 @@
   </div>
 }
 
-<div [class]="!projectStore.selected() ? '' : ''">
+<div>
   @if (!projectStore.selected()) {
-    <nav class="border-b-2 border-neutral-200" mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="tabPanel">
+    <nav class="border-b-2 border-b-outline-variant" mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="tabPanel">
       @for (link of links; track link) {
         <a mat-tab-link
            *appShowIfHasRole="link.permissions"

@@ -5,7 +5,7 @@ import {
   AfterViewInit, effect, OnInit, OnDestroy
 } from '@angular/core';
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogContent,
   MatDialogRef, MatDialogTitle,
 } from '@angular/material/dialog';
@@ -64,7 +64,8 @@ export interface StoredPairAppDialog {
     ErrorBoxComponent,
     MatDialogTitle,
     FormField,
-    JsonPipe
+    JsonPipe,
+    MatDialogActions
   ]
 })
 export class SubjectDialogPairAppComponent implements OnInit, AfterViewInit, OnDestroy {

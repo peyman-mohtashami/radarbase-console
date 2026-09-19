@@ -1,10 +1,8 @@
-@let configFields = configService.getFormFields();
-
 <app-entity-table-row [gridView]="gridView()"
-            [tableFields]="configService.getTableFields()"
-            [extensionClass]="extensionClass()"
-            [customTemplate]="entityTemplate"
-            [updated]="updated()">
+                      [tableFields]="configService.getTableFields()"
+                      [extensionClass]="extensionClass()"
+                      [customTemplate]="entityTemplate"
+                      [updated]="updated()">
   <app-source-data-details extension-row [entity]='entity()' [detailType]="DetailType.TABLE"/>
   <app-source-data-actions extra-actions [entity]="entity()" [isExpanded]="true"/>
 </app-entity-table-row>
@@ -12,15 +10,12 @@
 <ng-template #entityTemplate let-property>
   @switch (property.name) {
     @case ('sourceDataName') {
-      <a [routerLink]='["/admin/source-data", entity().sourceDataName]'
-         class="underline font-bold text-primary dark:text-primary-dark">
+      <a [routerLink]='["/admin/source-data", entity().sourceDataName]' class="underline font-bold text-primary">
         <span>{{ entity().sourceDataName }}</span>
       </a>
-      @if (!configFields || configFields['topic'] === undefined || configFields['topic']) {
-        <p class="text-neutral-500 dark:text-neutral-300 font-bold">
-          <span class="uppercase text-xs text-neutral-400">{{ `ADMIN.sourceData.topic` | translate }}</span> {{ entity().topic || '-' }}
-        </p>
-      }
+      <p class="font-bold">
+        <span class="uppercase text-xs">{{ `ADMIN.sourceData.topic` | translate }}</span> {{ entity().topic || '-' }}
+      </p>
     }
     @case ('sourceType') {
       <app-source-data-source-type [sourceType]="entity().sourceType"/>

@@ -2,7 +2,7 @@
 @let _i18nDialog = 'ADMIN.questionnaire.dialog';
 @let isGeneralTabValid = store.selected()?.isGeneralTabValid;
 
-<h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
+<h2 mat-dialog-title class="border-b border-b-outline-variant mb-4!">
   <span>{{ `SHARED.dialog.${dialogData.mode}` | translate }}</span>
   <span> {{ `ADMIN.questionnaire.title.singular` | translate }}</span>
   <code class="italic text-secondary"> {{ dialogData.entity?.name ? `${dialogData.entity?.name}` : `` }}</code>

@@ -13,5 +13,5 @@ import {ProjectStore} from '../../services/project.store';
   ]
 })
 export class ProjectDetailsPageComponent {
-  protected store = inject(ProjectStore);
+  protected readonly store = inject(ProjectStore);
 }

@@ -1,7 +1,7 @@
 @let _i18nEntity = "ADMIN.subject.pairApp";
 @let _i18nShared = "SHARED.dialog";
 
-<h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
+<h2 mat-dialog-title class="border-b border-b-outline-variant mb-4!">
   <span>{{ `${_i18nShared}.${dialogData.mode}` | translate }}</span>
   <span> {{ `${_i18nEntity}.title` | translate }}</span>
   <code class="italic text-secondary"> {{ dialogData.entity?.login ? `${dialogData.entity?.login}` : `` }}</code>
@@ -44,9 +44,7 @@
 
   <form novalidate>
     <label for="client" class="text-sm">{{ `${_i18nEntity}.client` | translate }}</label>
-    <mat-form-field class='w-full mb-4'
-                    subscriptSizing="dynamic"
-                    appearance="outline">
+    <mat-form-field class='w-full mb-4' subscriptSizing="dynamic" appearance="outline">
       <mat-select [formField]="form.client">
         @for (client of dialogData.clientFullList; track client.clientId) {
           <mat-option [value]='client.clientId'>
@@ -58,9 +56,7 @@
   </form>
 
   <div class='mb-4 text-base'>
-    <app-subject-details class="py-4"
-                        [entity]='dialogData.entity'
-                        [detailType]="DetailType.SUMMARY" />
+    <app-subject-details class="py-4" [entity]='dialogData.entity' [detailType]="DetailType.SUMMARY"/>
   </div>
 </mat-dialog-content>
 
@@ -70,43 +66,35 @@
   </app-error-box>
 }
 
-<div class='print-hide px-6 py-4 flex flex-wrap justify-between gap-2 w-full border-t border-neutral-400 dark:border-neutral-500'>
-  <div class='flex flex-wrap gap-2'>
-    <button mat-stroked-button
-            color='accent'
-            type='button'
-            class='close-button'
-            (click)='close()'>
-      {{ `${_i18nEntity}.cancel` | translate }}
-    </button>
-  </div>
-  <div class='flex gap-2 justify-end'>
-    <button mat-raised-button
-            color='primary'
-            type='submit'
-            name='update'
-            [disabled]='form().invalid() || !form().dirty() || store.loading()'
-            (click)='generateQRCode(false)'>
-      @if (store.loading()) {
-        <mat-icon>
-          <mat-spinner diameter='20'/>
-        </mat-icon>
-      }
-      {{ `${_i18nEntity}.generateQrCode` | translate }}
-    </button>
+<mat-dialog-actions align="end" class="justify-between!">
+  <button mat-stroked-button color='accent' type='button' class='close-button' (click)='close()'>
+    {{ `${_i18nEntity}.cancel` | translate }}
+  </button>
+  <button mat-raised-button
+          color='primary'
+          type='submit'
+          name='update'
+          [disabled]='form().invalid() || !form().dirty() || store.loading()'
+          (click)='generateQRCode(false)'>
+    @if (store.loading()) {
+      <mat-icon>
+        <mat-spinner diameter='20'/>
+      </mat-icon>
+    }
+    {{ `${_i18nEntity}.generateQrCode` | translate }}
+  </button>
 
-    <button mat-raised-button
-            color='primary'
-            type='submit'
-            name='update'
-            [disabled]='form().invalid() || !form().dirty() || store.loading()'
-            (click)='generateQRCode(true)'>
-      @if (store.loading()) {
-        <mat-icon>
-          <mat-spinner diameter='20'/>
-        </mat-icon>
-      }
-      {{ `${_i18nEntity}.generatePersistentQrCode` | translate }}
-    </button>
-  </div>
-</div>
+  <button mat-raised-button
+          color='primary'
+          type='submit'
+          name='update'
+          [disabled]='form().invalid() || !form().dirty() || store.loading()'
+          (click)='generateQRCode(true)'>
+    @if (store.loading()) {
+      <mat-icon>
+        <mat-spinner diameter='20'/>
+      </mat-icon>
+    }
+    {{ `${_i18nEntity}.generatePersistentQrCode` | translate }}
+  </button>
+</mat-dialog-actions>

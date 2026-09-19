@@ -4,7 +4,7 @@ import {
   AfterViewInit
 } from '@angular/core';
 import {
-  MAT_DIALOG_DATA,
+  MAT_DIALOG_DATA, MatDialogActions,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle
@@ -33,6 +33,7 @@ import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog
     ErrorBoxComponent,
     UpperCasePipe,
     JsonPipe,
+    MatDialogActions,
   ]
 })
 export class ConfigPublishDialogComponent implements AfterViewInit {

@@ -71,12 +71,12 @@
         "on-tertiary": "#ffffff"
       },
       "dark": {
-        "primary": "#824dff",
-        "on-primary": "#ffffff",
-        "accent": "#3e288a",
-        "on-accent": "#ffffff",
-        "tertiary": "#ff5ccc",
-        "on-tertiary": "#ffffff"
+        "primary": "#c5abff",
+        "on-primary": "#000000",
+        "accent": "#7449ff",
+        "on-accent": "#000000",
+        "tertiary": "#ff80d0",
+        "on-tertiary": "#000000"
       }
     }
   },
