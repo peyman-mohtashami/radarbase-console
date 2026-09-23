@@ -37,7 +37,7 @@ export const DEFAULT_CONFIGURATION: CustomConfiguration = {
     },
   },
   "localization": {
-    "translationsBaseUrl": "/assets/i18n/",
+    "translationsBaseUrl": "assets/i18n/",
     "locales": [
       {
         "code": "en",
