@@ -28,7 +28,7 @@
           </h2>
         </div>
 
-        <app-project-actions *appShowIfHasRole='[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: entity.projectName}]' [entity]="entity"/>
+        <app-project-actions *appShowIfHasRole='[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: entity.organization.name}, {role: ROLES.PROJECT_ADMIN, entityName: entity.projectName}]' [entity]="entity"/>
       </div>
     </div>
   }
