@@ -152,9 +152,8 @@ export class SubjectDialogService {
 
     const project = this.projectStore.selected()!;
 
-    if (!this.sourceStore.items().length) {
-      await this.sourceStore.getWithQuery();
-    }
+    // Always refetch: sources are project-scoped, so a cached list may belong to another project.
+    await this.sourceStore.getWithQuery();
     const sourcesFullList = this.sourceStore.items().filter(s => !s.assigned);
 
     const _data = {id: 'subject-pair-source-dialog', mode, entity, project, sourcesFullList};
