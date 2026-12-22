@@ -36,7 +36,7 @@
 <!--    <button type='button' class="small" mat-icon-button color="primary" (click)="toggleViewMode()">-->
 <!--      <span class="material-symbols-outlined">{{ isGridView ? "list" : "grid_view" }}</span>-->
 <!--    </button>-->
-    <ng-container *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}]">
+    <ng-container *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: organizationId }, {role: ROLES.PROJECT_ADMIN, entityName: projectId}]">
       <button (click)="openDialog(DialogMode.ADD)" mat-stroked-button color="primary" type="button">
         <span class="font-bold flex items-center gap-2">
           <mat-icon class="material-symbols-outlined">add</mat-icon>

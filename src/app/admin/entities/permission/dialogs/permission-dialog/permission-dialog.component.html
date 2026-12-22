@@ -115,7 +115,7 @@
       </button>
     }
     @case (DialogMode.ADD) {
-      <button [disabled]='form().invalid() || store.loading()' (click)='save()' color="primary" mat-raised-button>
+      <button [disabled]='form().invalid() || store.loading() || !selectedUser() || selectedUserInvalid()' (click)='save()' color="primary" mat-raised-button>
         @if (store.loading()) {
           <mat-icon><mat-spinner diameter='20' /></mat-icon>
         }
