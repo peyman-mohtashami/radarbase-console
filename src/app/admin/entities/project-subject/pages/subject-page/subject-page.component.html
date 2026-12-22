@@ -46,7 +46,7 @@
     </div>
 
     <ng-container
-      *appShowIfHasRole='[{role: "ROLE_SYS_ADMIN"}, {role: "ROLE_ORGANIZATION_ADMIN", entityName: entity.login}]'>
+      *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN, entityName: projectStore.selected()?.organization?.name}, {role: ROLES.PROJECT_ADMIN, entityName: projectStore.selected()?.projectName}]">
       <app-subject-actions [entity]="entity"/>
     </ng-container>
   </div>
