@@ -31,10 +31,9 @@ export class SourceDialogService {
   private async createDialogRef(mode: DialogMode, entity?: AppSource, restoredModel?: SourceForm): Promise<MatDialogRef<SourceDialogComponent>> {
     const project = this.projectStore.selected()!;
 
-    if (this.sourceTypeStore.items().length === 0) {
-      await this.sourceTypeStore.getAll();
-    }
-    const sourceTypeFullList = this.sourceTypeStore.items();
+    // Use the project's own source types: a source can only use a type registered on its project,
+    // and GET /api/source-types requires a global SOURCETYPE.READ permission (sys admin only).
+    const sourceTypeFullList = (project.sourceTypes ?? []).map(st => this.sourceTypeStore.toAppModel(st));
 
     const _data = {id: 'source-dialog', mode, entity, sourceTypeFullList, project, restoredModel};
 
