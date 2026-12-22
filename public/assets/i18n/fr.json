@@ -51,7 +51,8 @@
       "confirmPassword": "Password Confirmation",
       "submit": "Update",
       "success": "Password Updated Successfully",
-      "goToForgotPassword": "Go to Forgot Password Page"
+      "goToForgotPassword": "Go to Forgot Password Page",
+      "goToLogin": "Return to Login"
     },
     "ERROR": {
       "sessionExpired": "The session has been expired. Log in again.",
