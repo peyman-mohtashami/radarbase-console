@@ -113,7 +113,8 @@ export class SidebarNavComponent {
         ]).filter(item => !!item),
       },
     ];
-    return navGroupItems;
+    // Hide a group (including its header) when all of its items are disabled.
+    return navGroupItems.filter(group => group.navList.length > 0);
   }
 }
 
