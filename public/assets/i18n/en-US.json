@@ -1,3 +1,1280 @@
 {
-  "title": "Management Portal"
+  "title": "Management Portal",
+  "welcomeTitle": "Welcome to Management Portal",
+  "welcomeMessage": "With this app you can link subjects from RADAR-base Management Portal to External Device APIs",
+  "AUTH": {
+    "LOGIN": {
+      "title": "Login",
+      "subtitle": "Log in to Management Portal App",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Login",
+      "goToForgotPassword": "Forgot your password?"
+    },
+    "ACTIVATION": {
+      "title": "Activation",
+      "successMessage": "Your account has been activated.",
+      "errorMessage": "Your account could not be activated. The link is not valid. Contact support team and request activation link again.",
+      "gotToLogin": "Go to Login page"
+    },
+    "FORGOT_PASSWORD": {
+      "title": "Forgot Password?",
+      "subtitle": "Fill the form to reset your password",
+      "email": "Email",
+      "submit": "Send",
+      "success": "Submitted",
+      "successMessage": "A confirmation mail with instructions has been sent to your email address. Follow those instructions to confirm your email address and activate your account.",
+      "goToLogin": "Return to Login"
+    },
+    "PASSWORD": {
+      "title": "Change Your Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Password Confirmation",
+      "update": "Update",
+      "success": "Updated Successfully"
+    },
+    "PROFILE": {
+      "title": "Edit Profile",
+      "login": "Login",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "update": "Update",
+      "success": "Updated Successfully"
+    },
+    "RESET_PASSWORD": {
+      "title": "Reset Your Password",
+      "subtitle": "Create a new password for your account",
+      "successMessage": "Your password has been reset successfully.",
+      "errorMessage": "The link is invalid or expired. Go to Forgot Password Page and request the link again.",
+      "newPassword": "New Password",
+      "confirmPassword": "Password Confirmation",
+      "submit": "Update",
+      "success": "Password Updated Successfully",
+      "goToForgotPassword": "Go to Forgot Password Page"
+    },
+    "ERROR": {
+      "sessionExpired": "The session has been expired. Log in again.",
+      "authGuard": "You need to be logged in to see the requested page.",
+      "invalid_grant": "Invalid username or password",
+      "error.emailNotRegistered": "Email is not registered",
+      "undefined": "An error occurred"
+    }
+  },
+  "SHARED": {
+    "loading": "Loading",
+    "footer": "Powered by",
+    "nav": {
+      "dashboard": "Dashboard",
+      "entities": "Entities",
+      "organizations": "Organizations",
+      "projects": "Projects",
+      "details": "Details",
+      "subjects": "Subjects",
+      "authorizer": "Authorizer",
+      "sources": "Sources",
+      "groups": "Groups",
+      "app-config": "App Config",
+      "members": "Members",
+      "sourceTypes": "Source Types",
+      "sourceData": "Source Data",
+      "questionnaires": "Questionnaires",
+      "protocols": "Protocols",
+      "administrator": "Administrator",
+      "users": "User management",
+      "clients": "OAuth Clients",
+      "metrics": "Metrics",
+      "audits": "Audits",
+      "health": "Health",
+      "revisions": "Revisions",
+      "logs": "Logs",
+      "database": "Database",
+      "applications": "Applications",
+      "outcomesDashboard": "Outcomes Dashboard",
+      "restSourceAuthorizer": "REST Source Authorizer",
+      "appConfig": "App Config",
+      "help": "Help",
+      "support": "Support",
+      "docs": "Docs",
+      "q_a": "Q/A",
+      "externalLinks": "External Tools",
+      "coreManagement": "Workspace",
+      "systemConfiguration": "Advanced Settings",
+      "monitoring": "Monitoring & Logs",
+      "documentation": "Help & Support"
+    },
+    "dialog": {
+      "edit": "Edit",
+      "view": "View",
+      "add": "Create",
+      "delete": "Delete",
+      "no": "No",
+      "yes": "Yes",
+      "cancel": "Cancel",
+      "deletingButton": "Deleting",
+      "update": "Update",
+      "create": "Create",
+      "deleteMessage": "You are going to delete",
+      "deleteWarning": "Are you sure?"
+    },
+    "filter": {
+      "from": "From",
+      "to": "To",
+      "filterBy": "Filter by",
+      "all": "All"
+    },
+    "validatorHint": {
+      "requiredValidator": "",
+      "emailValidator": "Enter a valid email.",
+      "stringIdValidator": "Enter a valid string (Uppercase, lowercase and digits, min 2 max 50)",
+      "urlValidator": "Enter a valid URL",
+      "normalTextValidator": "Enter a valid string (Uppercase, lowercase and digits, min 2 max 20)",
+      "longTextValidator": "Enter a valid text (Uppercase, lowercase and digits, min 1 max 256)"
+    },
+    "validatorError": {
+      "required": "This field is required.",
+      "identifierValidator": "Enter a valid identifier (Characters and digits and '_')",
+      "wrongTemplateVariable": "Template variable is invalid.",
+      "duplicateName": "Already exists.",
+      "requiredValidator": "'{{value}}' is required.",
+      "emailValidator": "Enter a valid email address.",
+      "stringIdValidator": "Enter a valid string (Uppercase, lowercase and digits, min 2 max 20)",
+      "urlValidator": "Enter a valid URL",
+      "normalTextValidator": "Enter a valid string (Uppercase, lowercase and digits, min 2 max 20)",
+      "longTextValidator": "Enter a valid string (Uppercase, lowercase and digits, min 1 max 256)",
+      "duplicateValidator": "'{{value}}' already exists. Try another one.",
+      "duplicateValidatorShort": "'{{value}}' already exists.",
+      "dateOutOfMinRange": "Date is out of range. It should be after {{value}}.",
+      "dateOutOfMaxRange": "Date is out of range. It should be before {{value}}.",
+      "numberOutOfMinRange": "Number is out of range. It should be greater than {{value}}.",
+      "numberOutOfMaxRange": "Number is out of range. It should be less than {{value}}.",
+      "regexInvalid": "Invalid regular expression.",
+      "rangeStepPositive": "This field must be a positive number",
+      "maxGreaterThanMin": "Max must be greater than min",
+      "minLessThanMax": "Min must be less than max"
+    },
+    "UNIT": {
+      "week": "week",
+      "weeks": "weeks",
+      "day": "day",
+      "days": "days",
+      "hour": "hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds"
+    }
+  },
+  "ADMIN": {
+    "SHARED": {
+      "validatorError": {
+        "required": "This field is required.",
+        "identifierValidator": "Identifier must be alphanumeric and can contain underscores.",
+        "normalTextValidator": "Must contain at least one letter; letters/digits/_.,- and space, 2-40 chars.",
+        "longTextValidator": "Any characters, 1-255 chars (multiline).",
+        "wrongTemplateVariable": "Wrong template variable",
+        "duplicateName": "Duplicate name",
+        "minLessThanMax": "Min must be less than max",
+        "maxGreaterThanMin": "Max must be greater than min",
+        "rangeStepPositive": "This field must be a positive number",
+        "regexInvalid": "Invalid regular expression",
+        "emailValidator": "Must be a valid email address",
+        "passwordMismatch": "Passwords do not match",
+        "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters"
+      }
+    },
+    "appConfig": {
+      "title.singular": "App Config",
+      "title.plural": "App Config",
+      "global.title": "Global App Config"
+    },
+    "audit": {
+      "title.singular": "Audit",
+      "title.plural": "Audits",
+      "timestamp": "Date",
+      "principal": "User",
+      "type": "Status",
+      "extra": "Extra Data",
+      "actions": "Actions",
+      "noItemFound": "No Audit Found"
+    },
+    "client": {
+      "title.singular": "OAuth Client",
+      "title.plural": "OAuth Clients",
+      "clientId": "Client ID",
+      "id": "Client ID",
+      "enableEmptySecret": "Empty Secret for Public Client",
+      "enableEmptySecret.hint": "Enable it to set empty client secret. Public clients do not need a secret.",
+      "clientSecret": "Client Secret",
+      "clientSecret.generateKey": "Generate Key",
+      "scope": "Scope",
+      "scope.hint": "Comma separated list of scopes. Scopes should have the following structure: ENTITY.OPERATION. See the radar-auth library documentation for more information.\nENTITY is any of SOURCETYPE, SOURCEDATA, SOURCE, SUBJECT, USER, ROLE, PROJECT, OAUTHCLIENTS, AUDIT, AUTHORITY, MEASUREMENT and OPERATION is any of CREATE, UPDATE, READ, WRITE.",
+      "resourceIds": "Resource IDs",
+      "resourceIds.hint": "Comma separated list of allowed resource IDs.",
+      "authorizedGrantTypes": "Grant Types",
+      "authorizedGrantTypes.refreshToken": "Refresh Token",
+      "authorizedGrantTypes.password": "Password",
+      "authorizedGrantTypes.authorization_code": "Authorization Code",
+      "authorizedGrantTypes.client_credentials": "Client Credentials",
+      "authorizedGrantTypes.implicit": "Implicit",
+      "registeredRedirectUri": "Redirect URIs",
+      "registeredRedirectUri.hint": "Comma separated list of resolvable redirect URIs.",
+      "autoApproveScopes": "Auto Approve Scopes",
+      "autoApproveScopes.hint": "Comma separated list of scopes that do not require explicit user approval in the authorization code grant.",
+      "accessTokenValiditySeconds": "Access Token Validity (Seconds)",
+      "accessTokenValiditySeconds.hint": "Token validity period in seconds.",
+      "refreshTokenValiditySeconds": "Refresh Token Validity (Seconds)",
+      "refreshTokenValiditySeconds.hint": "Token validity period in seconds.",
+      "additionalInformation": "Additional Information",
+      "dynamic_registration": "Dynamic Registration",
+      "dynamic_registration.dynamic": "Dynamic",
+      "dynamic_registration.manual": "Manual",
+      "selectClient": "Select an OAuth Client",
+      "details": "Details",
+      "actions": "Actions",
+      "create": "Add OAuth Client",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete OAuth Client",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No OAuth Client found",
+      "noItemFoundWithTheFilter": "No OAuth Client found with the filter",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "view": "View"
+    },
+    "database": {
+      "title": {
+        "singular": "Database",
+        "plural": "Databases"
+      }
+    },
+    "detail": {
+      "title": {
+        "plural": "Details",
+        "singular": "Detail"
+      }
+    },
+    "group": {
+      "title.singular": "Group",
+      "title.plural": "Groups",
+      "id": "ID",
+      "name": "Name",
+      "projectName": "Project Name",
+      "actions": "Actions",
+      "create": "Add Group",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete OAuth Client",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Group found",
+      "noItemFoundWithTheFilter": "No Group found with the filter"
+    },
+    "health": {
+      "title.singular": "Health Check",
+      "title.plural": "Health Checks",
+      "refresh": "Refresh",
+      "service": "Service",
+      "status": "Status",
+      "properties": "Properties"
+    },
+    "log": {
+      "title.singular": "Log",
+      "title.plural": "Logs",
+      "name": "Name",
+      "level": {
+        "TRACE": "TRACE",
+        "DEBUG": "DEBUG",
+        "INFO": "INFO",
+        "WARN": "WARN",
+        "ERROR": "ERROR"
+      },
+      "actions": "Level",
+      "create": "Add Project",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Project",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Log Found"
+    },
+    "metrics": {
+      "title.singular": "Application Metrics",
+      "title.plural": "Metrics",
+      "subTitle": "JVM Metrics",
+      "jvm": {
+        "title": "Memory",
+        "committed": "Committed"
+      },
+      "threads": {
+        "title": "Threads",
+        "runnable": "Runnable",
+        "timedWaiting": "Timed Waiting",
+        "waiting": "Waiting",
+        "blocked": "Blocked",
+        "total": "Total",
+        "expand": "Expand",
+        "threadsDump": "Threads dump",
+        "all": "All",
+        "threadId": "ID",
+        "showStackTrace": "Show StackTrace",
+        "hideStackTrace": "Hide StackTrace",
+        "blockedTime": "Blocked Time",
+        "blockedCount": "Blocked Count",
+        "waitedTime": "Waited Time",
+        "waitedCount": "Waited Count",
+        "lockName": "Lock Name"
+      },
+      "processMetrics": {
+        "title": "System",
+        "process.uptime": "Uptime",
+        "process.start.time": "Start time",
+        "process.cpu.usage": "Process CPU usage",
+        "system.cpu.usage": "System CPU usage",
+        "system.cpu.count": "System CPU count",
+        "system.load.average.1m": "System 1m Load average",
+        "process.files.max": "Process files max",
+        "process.files.open": "Process files open"
+      },
+      "garbageCollector": {
+        "title": "Garbage collector statistics",
+        "max.data.size": "GC Live Data Size/GC Max Data Size",
+        "memory.allocated": "GC Memory Promoted/GC Memory Allocated",
+        "classesLoaded": "Classes loaded",
+        "classesUnloaded": "Classes unloaded"
+      },
+      "http.server.requests": {
+        "title": "HTTP requests (time in millisecond)"
+      },
+      "services": {
+        "title": "Endpoints requests (time in millisecond)"
+      },
+      "cache": {
+        "title": "Cache statistics",
+        "name": "Cache name",
+        "hits": "Cache Hits",
+        "misses": "Cache Misses",
+        "gets": "Cache Gets",
+        "puts": "Cache Puts",
+        "removals": "Cache Removals",
+        "evictions": "Cache Evictions",
+        "hitPercent": "Cache Hit %",
+        "missPercent": "Cache Miss %"
+      },
+      "databases": {
+        "title": "DataSource statistics (time in millisecond)",
+        "connectionPoolUsage": "Connection Pool Usage",
+        "active": "active",
+        "idle": "idle",
+        "acquire": "Acquire",
+        "creation": "Creation",
+        "usage": "Usage"
+      },
+      "refresh": "Refresh"
+    },
+    "organization": {
+      "title.singular": "Organization",
+      "title.plural": "Organizations",
+      "subtitle": "Select an Organization",
+      "id": "ID",
+      "name": "Name",
+      "location": "Location",
+      "description": "Description",
+      "projects": "Projects",
+      "projectCount": "Project Count",
+      "details": "Details",
+      "viewAll": "View all {{count}} projects",
+      "viewLess": "View less",
+      "actions": "Actions",
+      "create": "Add Organization",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Organization",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Organization found",
+      "noItemFoundWithTheFilter": "No Organization found with the filter",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "permission": {
+      "title.singular": "User",
+      "title.plural": "Users",
+      "id": "ID",
+      "login": "Login",
+      "email": "Email",
+      "searchByEmail": "Search by login or email",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "activated": "Activated",
+      "roles": "Roles",
+      "hasPermission": "Has Permission",
+      "doesntHavePermission": "Doesn't Have Permission",
+      "langKey": "Language",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "authority": "Authority",
+      "projectOrOrganization": "Organization Or Project",
+      "activate": {
+        "title": "Confirm sending activation link",
+        "message": "Are you sure you want to resend activation link for User {{user}} to {{email}}?",
+        "send": "Send",
+        "sending": "Sending",
+        "cancel": "Cancel"
+      },
+      "role": {
+        "add": {
+          "title": "Add User Role",
+          "message": "You are going to add this User as {{role}} for {{entityName}}",
+          "adding": "Adding Role ...",
+          "add": "Add Role"
+        },
+        "remove": {
+          "title": "Remove User Role",
+          "message": "You are going to remove this User as {{role}} for {{entityName}}",
+          "removing": "Removing Role ...",
+          "remove": "Remove Role"
+        },
+        "confirmationMessage": "Are you sure?",
+        "no": "No"
+      },
+      "actions": {
+        "tableLabel": "Actions",
+        "label": "Actions"
+      },
+      "create": "Add User",
+      "edit": "Edit",
+      "remove": "Remove User",
+      "sendActivationLink": "Send Activation Link",
+      "removeMessage": "You are going to remove User",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No User Found",
+      "noUserFound": "No user found with the provided email or login.",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "project": {
+      "title.singular": "Project",
+      "title.plural": "Projects",
+      "subtitle": "Select a Project",
+      "id": "ID",
+      "name": "Project Name",
+      "projectName": "Project Name",
+      "organization": "Organization",
+      "location": "Location",
+      "startDate": "Start Date",
+      "startDate.invalid": "Invalid Start Date",
+      "endDate": "End Date",
+      "endDate.invalid": "Invalid End Date",
+      "projectStatus": "Project Status",
+      "projectStatus.PLANNING": "PLANNING",
+      "projectStatus.ONGOING": "ONGOING",
+      "projectStatus.ENDED": "ENDED",
+      "sourceTypes": "Source Types",
+      "description": "Description",
+      "humanReadableProjectName": "Human Readable Project Name",
+      "humanReadableProjectName.hint": "Human readable project name that doesn't have to follow url pattern.<br/>If you leave it empty, the Project Name sets as the human readable name.",
+      "organizationName": "Organization (Deprecated)",
+      "attributes": "Attributes",
+      "attributes.workPackage": "Work Package",
+      "attributes.phase": "Phase",
+      "attributes.externalProjectUrl": "External Project URL",
+      "attributes.externalProjectId": "External Project ID",
+      "attributes.privacyPolicyUrl": "Privacy Policy URL",
+      "dateNotSet": "Date not set",
+      "noItemFound": "No Project Found",
+      "noItemFoundWithTheFilter": "No Project found with the filter",
+      "details": "Details",
+      "viewAll": "View all {{count}} source types",
+      "viewLess": "View less",
+      "actions": "Actions",
+      "create": "Add Project",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Project",
+      "deleteConfirmationMessage": "Are you sure?",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "revision": {
+      "title.singular": "Revision",
+      "title.plural": "Revisions",
+      "id": "No.",
+      "revisionType": "Revision Type",
+      "modifications": "Modifications",
+      "author": "Author",
+      "timestamp": "Date",
+      "entity": {
+        "project": "Project",
+        "subject": "Subject",
+        "source": "Source",
+        "sourceType": "Source Type",
+        "sourceData": "Source Data",
+        "user": "User"
+      },
+      "added": "ADDED",
+      "modified": "MODIFIED",
+      "deleted": "DELETED",
+      "actions": "Actions",
+      "create": "Add User",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete User",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Revision Found"
+    },
+    "source": {
+      "title.singular": "Source",
+      "title.plural": "Sources",
+      "id": "ID",
+      "sourceName": "Source Name",
+      "expectedSourceName": "Physical ID",
+      "sourceId": "Source ID",
+      "sourceType": "Source Type",
+      "project": "Project",
+      "assigned": "Assigned",
+      "attributes": "Attributes",
+      "attributes.External-identifier": "External Identifier",
+      "actions": "Actions",
+      "create": "Add Source",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Source",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Source Found"
+    },
+    "sourceData": {
+      "title.singular": "Source Data",
+      "title.plural": "Source Data",
+      "id": "ID",
+      "sourceDataType": "Source Data Type",
+      "sourceDataName": "Source Data Name",
+      "processingState": "Processing State",
+      "processingState.RAW": "RAW",
+      "processingState.DERIVED": "DERIVED",
+      "processingState.VENDOR": "VENDOR",
+      "processingState.RADAR": "RADAR",
+      "processingState.UNKNOWN": "UNKNOWN",
+      "processingState.NOT_STATED": "NOT_STATED",
+      "unit": "Unit",
+      "frequency": "Frequency",
+      "sourceType": "Source Type",
+      "topic": "Topic",
+      "keySchema": "Key Schema",
+      "valueSchema": "Value Schema",
+      "sourceTypes": "Source Types",
+      "description": "Description",
+      "details": "Details",
+      "actions": "Actions",
+      "create": "Add Source Data",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Project",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Source Data Found"
+    },
+    "sourceType": {
+      "title.singular": "Source Type",
+      "title.plural": "Source Types",
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "assessmentType": "Assessment Type",
+      "appProvider": "App provider",
+      "producer": "Producer",
+      "producerModelVersion": "Producer/Model/Version",
+      "model": "Model",
+      "catalogVersion": "Catalog Version",
+      "sourceTypeScope": "Source Type Scope",
+      "sourceTypeScope.PASSIVE": "Passive",
+      "sourceTypeScope.ACTIVE": "Active",
+      "canRegisterDynamically": "Source Registration",
+      "canRegisterDynamically.dynamic": "Dynamic",
+      "canRegisterDynamically.manual": "Manual",
+      "canRegisterDynamically.hint": "If enabled this will allow the OAuth client to dynamically register data sources.",
+      "sourceData": "Source Data",
+      "producerModelCatalogVersion": "Producer, Model, Catalog Version",
+      "error": {
+        "sourceTypeInUse": "Remove sourceType from these projects first:\n"
+      },
+      "details": "Details",
+      "actions": "Actions",
+      "create": "Add Source Type",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Source Type",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Source Type Found",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "subject": {
+      "title.singular": "Subject",
+      "title.plural": "Subjects",
+      "id": "ID",
+      "login": "Login",
+      "personName": "Name",
+      "externalId": "External ID",
+      "externalLink": "External Link",
+      "dateOfBirth": "Date of birth",
+      "project": "Project",
+      "organization": "Organization",
+      "group": "Group",
+      "attributes": "Attributes",
+      "attributes.humanReadableIdentifier": "Human Readable Name",
+      "attributes.participant_group": "Participant Group",
+      "sources": "Sources",
+      "status": "Status",
+      "roles": "Roles",
+      "enrollmentDate": "Enrollment Date",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "assignGroupDialog": {
+        "title": "Assign a Group to Selected Subjects",
+        "cancel": "Cancel",
+        "assign": "Assign",
+        "button": "Add To a Group",
+        "message": "{{numberOfItems}} item(s) selected."
+      },
+      "discontinue": {
+        "buttonLabel": "Discontinue",
+        "title": "Confirm discontinue operation",
+        "message": "",
+        "discontinue": "Discontinue",
+        "deleting": "Discontinuing",
+        "no": "No"
+      },
+      "pairApp": {
+        "buttonLabel": "Pair App",
+        "title": "Pair an Application",
+        "client": "Application",
+        "baseUrl": "Base URL",
+        "tokenName": "Token Name",
+        "validUntil": "Valid Until",
+        "validity": "Validity",
+        "cancel": "Cancel",
+        "generateQrCode": "Generate QR Code",
+        "generatePersistentQrCode": "Generate Persistent QR Code"
+      },
+      "pairSource": {
+        "buttonLabel": "Pair Source",
+        "title": "Assign or Remove sources",
+        "noItemAvailable": "No Source Available",
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "details": "Details",
+      "actions": "Actions",
+      "create": "Add Subject",
+      "edit": "Edit",
+      "delete": "Delete",
+      "history": "History",
+      "deleteMessage": "You are going to delete Subject",
+      "deleteConfirmationMessage": "Are you sure?",
+      "discontinueMessage": "Are you sure you want to discontinue this Subject? This operation cannot be undone.",
+      "cancel": "Cancel",
+      "update": "Update",
+      "noItemFound": "No Subject Found"
+    },
+    "subjectRevision": {
+      "title": {
+        "singular": "Revision",
+        "plural": "Revisions"
+      },
+      "id": {
+        "tableLabel": "Revision No.",
+        "label": "Revision No."
+      },
+      "revisionType": {
+        "tableLabel": "Revision Type",
+        "label": "Revision Type"
+      },
+      "auditor": {
+        "tableLabel": "Author",
+        "label": "Author"
+      },
+      "timestamp": {
+        "tableLabel": "Date",
+        "label": "Date"
+      },
+      "entity": {
+        "entity": {
+          "tableLabel": "Entity",
+          "label": "Entity"
+        },
+        "login": {
+          "tableLabel": "Login",
+          "label": "Login"
+        },
+        "externalId": {
+          "tableLabel": "External ID",
+          "label": "External ID"
+        },
+        "externalLink": {
+          "tableLabel": "External Link",
+          "label": "External Link"
+        },
+        "project": {
+          "tableLabel": "Project",
+          "label": "Project"
+        },
+        "sources": {
+          "tableLabel": "Sources",
+          "label": "Sources"
+        },
+        "attributes": {
+          "tableLabel": "Attributes",
+          "label": "Attributes"
+        }
+      },
+      "added": "ADDED",
+      "modified": "MODIFIED",
+      "deleted": "DELETED",
+      "actions": "Actions",
+      "create": "Add User",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete User",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Revision Found"
+    },
+    "user": {
+      "title.singular": "User",
+      "title.plural": "Users",
+      "id": "ID",
+      "login": "Login",
+      "email": "Email",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "activated": "Activated",
+      "notActivated": "Not Activated",
+      "roles": "Roles",
+      "hasPermission": "Has Permission",
+      "doesntHavePermission": "Doesn't Have Permission",
+      "langKey": "Language",
+      "createdBy": "Created By",
+      "createdDate": "Created Date",
+      "lastModifiedBy": "Last Modified By",
+      "lastModifiedDate": "Last Modified Date",
+      "authority": "Authority",
+      "projectOrOrganization": "Organization Or Project",
+      "activate": {
+        "title": "Confirm sending activation link",
+        "message": "Are you sure you want to resend activation link for User {{user}} to {{email}}?",
+        "send": "Send",
+        "sending": "Sending",
+        "cancel": "Cancel"
+      },
+      "role": {
+        "add": {
+          "title": "Add User Role",
+          "message": "You are going to add this User as {{role}} for {{entityName}}",
+          "adding": "Adding Role ...",
+          "add": "Add Role"
+        },
+        "remove": {
+          "title": "Remove User Role",
+          "message": "You are going to remove this User as {{role}} for {{entityName}}",
+          "removing": "Removing Role ...",
+          "remove": "Remove Role"
+        },
+        "confirmationMessage": "Are you sure?",
+        "no": "No",
+        "sysAdmin": "SYS ADMIN",
+        "organizationAdmin": "ORGANIZATION ADMIN",
+        "projectAdmin": "PROJECT ADMIN"
+      },
+      "details": "Details",
+      "actions": "Actions",
+      "create": "Add User",
+      "edit": "Edit",
+      "delete": "Delete",
+      "sendActivationLink": "Send Activation Link",
+      "deleteMessage": "You are going to delete User",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No User Found",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "role": {
+      "title": {
+        "singular": "Member",
+        "plural": "Members"
+      },
+      "id": {
+        "tableLabel": "ID",
+        "label": "ID"
+      },
+      "login": {
+        "tableLabel": "Login",
+        "label": "Login",
+        "duplicate": "Login exists"
+      },
+      "email": {
+        "tableLabel": "Email",
+        "label": "Email",
+        "duplicate": "Email exists"
+      },
+      "firstName": {
+        "tableLabel": "First Name",
+        "label": "First Name"
+      },
+      "lastName": {
+        "tableLabel": "Last Name",
+        "label": "Last Name"
+      },
+      "activated": {
+        "tableLabel": "Activated",
+        "label": "Activated"
+      },
+      "roles": {
+        "tableLabel": "Roles",
+        "label": "Roles",
+        "hasPermission": "Has Permission",
+        "doesntHavePermission": "Doesn't Have Permission"
+      },
+      "langKey": {
+        "tableLabel": "Language",
+        "label": "Language"
+      },
+      "createdBy": {
+        "tableLabel": "Created By",
+        "label": "Created By"
+      },
+      "createdDate": {
+        "tableLabel": "Created Date",
+        "label": "Created Date"
+      },
+      "lastModifiedBy": {
+        "tableLabel": "Last Modified By",
+        "label": "Last Modified By"
+      },
+      "lastModifiedDate": {
+        "tableLabel": "Last Modified Date",
+        "label": "Last Modified Date"
+      },
+      "authority": {
+        "tableLabel": "Authority"
+      },
+      "projectOrOrganization": {
+        "tableLabel": "Organization Or Project"
+      },
+      "activate": {
+        "title": "Confirm sending activation link",
+        "message": "Are you sure you want to resend activation link for User {{user}} to {{email}}?",
+        "send": "Send",
+        "sending": "Sending",
+        "cancel": "Cancel"
+      },
+      "role": {
+        "add": {
+          "title": "Add User Role",
+          "message": "You are going to add this User as {{role}} for {{entityName}}",
+          "adding": "Adding Role ...",
+          "add": "Add Role"
+        },
+        "remove": {
+          "title": "Remove User Role",
+          "message": "You are going to remove this User as {{role}} for {{entityName}}",
+          "removing": "Removing Role ...",
+          "remove": "Remove Role"
+        },
+        "confirmationMessage": "Are you sure?",
+        "no": "No"
+      },
+      "actions": "Actions",
+      "create": "Add Member",
+      "edit": "Edit",
+      "delete": "Delete",
+      "sendActivationLink": "Send Activation Link",
+      "deleteMessage": "You are going to delete User",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No User Found"
+    },
+    "questionnaire": {
+      "title.singular": "Questionnaire",
+      "title.plural": "Questionnaires",
+      "subtitle": "Select a Questionnaire",
+      "id": "ID",
+      "name": "Name",
+      "translations": "Translations",
+      "description": "Description",
+      "status": "Status",
+      "active": "Active",
+      "createdBy": "Created By",
+      "modifiedBy": "Modified By",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date",
+      "questionCount": "#Questions",
+      "type": "Type",
+      "repeatProtocol": "Schedule's Description",
+      "repeatProtocol.tableContent": "Every {{ amount }} {{ unit }}(s)",
+      "oneTimeProtocol.tableContent": "Once",
+      "completionWindow": "Completion Window",
+      "completionWindow.tableContent": "Expires after {{ amount }} {{ unit }}(s)",
+      "onDemand": "On Demand",
+      "scheduled": "Scheduled",
+      "availableLanguages": "Languages",
+      "actions": "Actions",
+      "create": "Add Questionnaire",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Questionnaire",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Questionnaire Found",
+      "filters": {
+        "search": "Search"
+      },
+      "dialog": {
+        "name": "Name",
+        "languages": "Languages",
+        "defaultLanguage": "Default Language",
+        "onDemand": "On Demand",
+        "estimatedCompletionTime": "Estimated Completion Time (Minutes)",
+        "autoNextQuestionEnabled": "Auto Next Question Enabled",
+        "previousQuestionEnabled": "Previous Question Enabled",
+        "editQuestionEnabled": "Edit Question Enabled",
+        "title": "Title",
+        "description": "Description",
+        "showIntroduction": "Show Introduction",
+        "showIntroductionNo": "No",
+        "showIntroductionOnce": "Once",
+        "showIntroductionAlways": "Always",
+        "startText": "Start Text",
+        "endText": "End Text",
+        "warningEnabled": "Warning Enabled",
+        "warningText": "Warning Text",
+        "relativeToReferenceTime": "Relative to Reference Time",
+        "referenceTime": "Reference Time",
+        "repeatedProtocol": "Repeated Protocol",
+        "repeatProtocol": "Repeat Protocol",
+        "repeatProtocolAmount": "Amount",
+        "repeatProtocolUnit": "Unit",
+        "timeOffsets": "Time Offsets",
+        "timeOffsetsDay": "Day",
+        "timeOffsetsTime": "Time",
+        "completionWindow": "Completion Window",
+        "completionWindowAmount": "Amount",
+        "completionWindowUnit": "Unit",
+        "notification": "Notification",
+        "notificationTitle": "Title",
+        "notificationMessage": "Message",
+        "remindersEnable": "Enable reminders",
+        "reminders": "Reminders",
+        "reminderRepeat": "Repeat",
+        "reminderAmount": "Amount",
+        "reminderUnit": "Unit",
+        "questions": "Questions",
+        "questionTypes": "Question Types",
+        "general": "General",
+        "scheduling": "Scheduling",
+        "customMessages": "Custom Messages",
+        "notifications": "Notifications",
+        "translations": "Translations",
+        "variables": "Variables",
+        "preview": "Preview",
+        "interventionFlow": "Intervention Flow",
+        "jsonEditor": "Advanced (JSON) Editor",
+        "question": {
+          "title": "Question",
+          "fieldName": "Field Name",
+          "isActive": "Active",
+          "fieldType": "Field Type",
+          "requiredField": "Required",
+          "fieldLabel": "Label",
+          "sectionHeader": "Section Header",
+          "fieldNote": "Note",
+          "choice": "Choice",
+          "choices": "Choices",
+          "choiceLabel": "Label",
+          "choiceCode": "Code",
+          "calculationFn": "Calculation Function",
+          "calculationArgs": "Calculation Arguments",
+          "dateType": "Date Type",
+          "dateTypeDate": "Date",
+          "dateTypeTime": "Time",
+          "textValidationMin": "Minimum",
+          "textValidationMax": "Maximum",
+          "showCode": "Show Code",
+          "showSelectedLabel": "Show Selected Label",
+          "range": "Range",
+          "rangeMin": "Minimum",
+          "rangeMax": "Maximum",
+          "rangeStep": "Step",
+          "rangeLabelLeft": "Left Label",
+          "rangeLabelRight": "Right Label",
+          "multiLineEnabled": "Multi-line Enabled",
+          "annotation": "Annotation",
+          "annotationTimer": "Timer",
+          "annotationTimerStart": "Start",
+          "annotationTimerEnd": "End",
+          "matrixGroupName": "Group Name",
+          "questionHasConditionalLogic": "This question has conditional logic",
+          "questionIsInvalid": "Question is invalid",
+          "questionIsValid": "Question is valid",
+          "validation": "Validation",
+          "variableType": "Variable Type",
+          "variableReservedVar": "Reserved Variable",
+          "textValidation": "Validation Regex",
+          "isInvalid": "Invalid",
+          "isValid": "Valid",
+          "conditionalLogic": {
+            "title": "Edit Conditional Logic of Question",
+            "message": "Show this question if",
+            "noConditionalLogic": "There is no conditional logic, always shows this question",
+            "and": "AND (&)",
+            "or": "Or (|)",
+            "invalid": "Invalid"
+          },
+          "notAvailable": "N/A"
+        },
+        "variable": {
+          "insert": "Insert",
+          "add": "Add",
+          "edit": "Edit",
+          "delete": "Delete",
+          "title": "Variable",
+          "deleteWarningMessage": "Are you sure you want to delete this variable?",
+          "select": "Select a Template Variable",
+          "create": "Create a new Variable",
+          "name": "Name",
+          "type": "Type",
+          "reservedVariable": "Reserved Variable",
+          "question": "Question",
+          "questionnaire": "Questionnaire",
+          "topic": "Topic",
+          "questionnaireId": "Questionnaire ID",
+          "questionId": "Question ID",
+          "topicVariable": "Topic Variable",
+          "method": "Method",
+          "start": "Start",
+          "end": "End",
+          "function": "Function",
+          "templateVariables": "Template Variables",
+          "noVariableFound": "No Variable Found",
+          "variables": "Variables",
+          "timeWindow": "Time Window",
+          "actions": "Actions"
+        }
+      }
+    },
+    "dataDownload": {
+      "title": {
+        "singular": "Download",
+        "plural": "Download"
+      }
+    },
+    "dataCompliance": {
+      "title": {
+        "singular": "Compliance",
+        "plural": "Compliance"
+      }
+    },
+    "dataVisualization": {
+      "title": {
+        "singular": "Data",
+        "plural": "Data"
+      }
+    },
+    "sourceAuthorizerSubject": {
+      "title": {
+        "singular": "Subject",
+        "plural": "Subjects"
+      },
+      "id": {
+        "tableLabel": "ID",
+        "label": "ID"
+      },
+      "login": {
+        "tableLabel": "login",
+        "label": "login"
+      },
+      "sourceType": {
+        "tableLabel": "sourceType",
+        "label": "sourceType"
+      },
+      "project": {
+        "tableLabel": "project",
+        "label": "project"
+      },
+      "authorized": {
+        "tableLabel": "authorized",
+        "label": "authorized",
+        "yes": "Yes",
+        "no": "No",
+        "pending": "Pending",
+        "unset": "Unset"
+      },
+      "registrationCreatedAt": {
+        "tableLabel": "registrationCreatedAt",
+        "label": "registrationCreatedAt"
+      },
+      "sourceId": {
+        "tableLabel": "sourceId",
+        "label": "sourceId"
+      },
+      "hasValidToken": {
+        "tableLabel": "hasValidToken",
+        "label": "hasValidToken",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "serviceUserId": {
+        "tableLabel": "serviceUserId",
+        "label": "serviceUserId"
+      },
+      "timesReset": {
+        "tableLabel": "timesReset",
+        "label": "timesReset"
+      },
+      "startEndDate": {
+        "tableLabel": "startEndDate",
+        "label": "startEndDate"
+      },
+      "actions": "Actions",
+      "create": "Add Organization",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Organization",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Organization Found"
+    },
+    "config": {
+      "title.singular": "Config",
+      "title.plural": "Configs",
+      "name": "Name",
+      "value": "Value",
+      "defaultValue": "Default Value",
+      "defaultSource": "Default Source",
+      "type": "Type",
+      "discardDialog": {
+        "title": "Discard changes",
+        "discard": "Discard",
+        "discarding": "Discarding",
+        "discardAll": "Discard all",
+        "confirmationMessage": "Are you sure you want to discard these changes?",
+        "cancel": "Cancel"
+      },
+      "publishDialog": {
+        "title": "Publish changes",
+        "publish": "Publish",
+        "publishing": "Publishing",
+        "unpublishedMessage": "Unpublished changes",
+        "confirmationMessage": "Are you sure you want to publish these changes?",
+        "message": "After you publish, these changes are available to users.",
+        "changes": "Changes",
+        "created": "Created",
+        "modified": "Modified",
+        "deleted": "Deleted",
+        "cancel": "Cancel"
+      },
+      "actions": "Actions",
+      "create": "Add Config",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMessage": "You are going to delete Config",
+      "deleteConfirmationMessage": "Are you sure?",
+      "noItemFound": "No Config Found",
+      "filters": {
+        "search": "Search"
+      }
+    },
+    "PAGINATOR": {
+      "ITEMS_PER_PAGE": "Items per page",
+      "NEXT_PAGE": "Next page",
+      "PREVIOUS_PAGE": "Previous page",
+      "OF_LABEL": "of"
+    },
+    "uploadPortal": {
+      "title": {
+        "singular": "Upload Portal",
+        "plural": "Upload Portal"
+      }
+    },
+    "dataStorage": {
+      "title": {
+        "singular": "Data storage",
+        "plural": "Data storage"
+      }
+    },
+    "grafana": {
+      "title": {
+        "singular": "Grafana",
+        "plural": "Grafana"
+      }
+    },
+    "systemMonitor": {
+      "title": {
+        "singular": "System Monitor",
+        "plural": "System Monitor"
+      }
+    },
+    "systemStatus": {
+      "title": {
+        "singular": "System Monitor",
+        "plural": "System Monitor"
+      }
+    },
+    "systemLogs": {
+      "title": {
+        "singular": "System logs",
+        "plural": "System logs"
+      }
+    },
+    "website": {
+      "title": {
+        "singular": "RADAR-base website",
+        "plural": "RADAR-base website"
+      }
+    },
+    "wiki": {
+      "title": {
+        "singular": "RADAR-base wiki",
+        "plural": "User's guide"
+      }
+    }
+  },
+  "ERROR": {
+    "clientError": "Client Error",
+    "unknownError": "Unknown error occurred.",
+    "serverDown": "(Backend server is down.)",
+    "contactSupport": "Retry again or contact support.",
+    "loginRequired": "You need to log in to view requested page.",
+    "sessionExpired": "The session is expired. Log in again.",
+    "invalid_grant": "Invalid username or password",
+    "500": "Internal Server Error",
+    "error": {
+      "emailNotRegistered": "Email address not registered",
+      "internalServerError": "Internal Server Error",
+      "sourceDataNameAvailable": "Source Data Name exists",
+      "sourceTypeExists": "Source Type (Producer, model and catalog version) exists",
+      "nameexists": "Organization Name exists"
+    },
+    "ValidatorError": {
+      "requiredValidator": "'{{value}}' is required."
+    },
+    "group": {
+      "error.validation": "Group has subjects. Do you still want to delete this group?"
+    },
+    "source": {
+      "error.sourceNameExists": "Source Name exists. Enter another Source Name."
+    },
+    "userManagement": {
+      "error": {
+        "emailNotRegistered": "This email is not registered."
+      }
+    }
+  }
 }
