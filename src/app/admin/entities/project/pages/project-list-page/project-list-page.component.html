@@ -12,7 +12,7 @@
     <button type='button' mat-icon-button color="primary" (click)="toggleViewMode()">
       <mat-icon>{{ _gridView ? 'list' : 'grid_view' }}</mat-icon>
     </button>
-    <button *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}]"
+    <button *appShowIfHasRole="[{role: ROLES.SYS_ADMIN}, {role: ROLES.ORGANIZATION_ADMIN}]"
             (click)="openDialog(DialogMode.ADD)"
             mat-stroked-button
             color="primary"

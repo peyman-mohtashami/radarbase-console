@@ -11,12 +11,16 @@ import {
   StoredProjectDialog
 } from '../dialogs/project-dialog/project-dialog.component';
 import {SourceTypeStore} from '../../source-type/services/source-type.store';
+import {AppSourceType} from '../../source-type/models/source-type';
+import {AuthService} from '../../../../core/auth/services/auth.service';
+import {APP_ROLES} from '../../../../core/auth/models/auth.model';
 
 @Injectable({providedIn: 'root'})
 export class ProjectDialogService {
   private store = inject(ProjectStore);
   private organizationStore = inject(OrganizationStore);
   private sourceTypeStore = inject(SourceTypeStore);
+  private authService = inject(AuthService);
   private dialog = inject(MatDialog);
   private configService = inject(ProjectConfigService);
 
@@ -43,12 +47,29 @@ export class ProjectDialogService {
     if (!this.organizationStore.allItems().length) {
       await this.organizationStore.getAll();
     }
-    const organizationFullList = this.organizationStore.allItems();
+    const isSysAdmin = this.authService.isAuthorized([APP_ROLES.SYS_ADMIN]);
 
-    if (!this.sourceTypeStore.allItems().length) {
-      await this.sourceTypeStore.getAll();
+    // Non-sys-admins may only create/move projects in organizations they administer.
+    const adminOrgNames = new Set(
+      (this.authService.user()?.roles ?? [])
+        .filter(r => r.authorityName === APP_ROLES.ORGANIZATION_ADMIN)
+        .map(r => r.organizationName)
+    );
+    const organizationFullList = isSysAdmin
+      ? this.organizationStore.allItems()
+      : this.organizationStore.allItems().filter(o => adminOrgNames.has(o.name));
+
+    // GET /api/source-types requires a global SOURCETYPE.READ permission (sys admin only);
+    // other roles can only keep the project's current source types.
+    let sourceTypeFullList: AppSourceType[];
+    if (isSysAdmin) {
+      if (!this.sourceTypeStore.allItems().length) {
+        await this.sourceTypeStore.getAll();
+      }
+      sourceTypeFullList = this.sourceTypeStore.allItems();
+    } else {
+      sourceTypeFullList = (entity?.sourceTypes ?? []).map(st => this.sourceTypeStore.toAppModel(st));
     }
-    const sourceTypeFullList = this.sourceTypeStore.allItems();
 
     const organization = this.organizationStore.selected();
 
