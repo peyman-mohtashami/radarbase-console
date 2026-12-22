@@ -14,29 +14,30 @@
         }
 
         <form novalidate (submit)="onSubmit($event)">
-          <app-input-form-field [field]="form.login" [label]=`${_i18nProfile}.login` appearance='fill'/>
+          <app-input-form-field [field]="form.login" [label]="`${_i18nProfile}.login`" appearance='fill'/>
           <app-input-form-field [field]="form.firstName" [label]="`${_i18nProfile}.firstName`"/>
           <app-input-form-field [field]="form.lastName" [label]="`${_i18nProfile}.lastName`"/>
           <app-input-form-field [field]="form.email" [label]="`${_i18nProfile}.email`" appearance='fill'/>
+
+          <button mat-raised-button
+                  type="submit"
+                  class="w-full my-4"
+                  [class]="success() ? 'bg-green-200! text-green-700!' : ''"
+                  color='primary'
+                  name='update'
+                  [disabled]='formSubmitDisabled()'>
+            @if (loading()) {
+              <mat-icon>
+                <mat-spinner diameter='20'/>
+              </mat-icon>
+            }
+
+            @if (success()) {
+              <mat-icon>check</mat-icon>
+            }
+            {{ success() ? (`${_i18nProfile}.success` | translate) : (`${_i18nProfile}.update` | translate) }}
+          </button>
         </form>
-
-        <button mat-raised-button
-                class="w-full my-4"
-                [class]="success() ? 'bg-green-200! text-green-700!' : ''"
-                color='primary'
-                name='update'
-                [disabled]='formSubmitDisabled()'>
-          @if (loading()) {
-            <mat-icon>
-              <mat-spinner diameter='20'/>
-            </mat-icon>
-          }
-
-          @if (success()) {
-            <mat-icon>check</mat-icon>
-          }
-          {{ success() ? (`${_i18nProfile}.success` | translate) : (`${_i18nProfile}.update` | translate) }}
-        </button>
       </mat-card-content>
     </mat-card>
   </div>
