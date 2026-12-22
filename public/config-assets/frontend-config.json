@@ -23,19 +23,19 @@
       "_systemStatus": {
         "url": "http://graylog.localhost"
       },
-      "uploadPortal": {
+      "_uploadPortal": {
         "url": "http://localhost/upload"
       },
-      "dataStorage": {
+      "_dataStorage": {
         "url": "https://s3.localhost"
       },
-      "grafana": {
+      "_grafana": {
         "url": "http://grafana.localhost"
       },
       "website": {
         "url": "https://radar-base.org/"
       },
-      "wiki": {
+      "_wiki": {
         "url": "https://radar-base.atlassian.net/wiki/spaces/RAD/overview"
       }
     }
