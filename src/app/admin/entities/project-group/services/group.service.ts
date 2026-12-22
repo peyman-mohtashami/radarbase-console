@@ -25,6 +25,6 @@ export class GroupService {
   }
 
   delete(entity: AppGroup) {
-    return this.http.delete<GroupDto>(`${this.apiUrl()}/${entity.id}`);
+    return this.http.delete<GroupDto>(`${this.apiUrl()}/${entity.name}`);
   }
 }
