@@ -8,8 +8,8 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import {AuthService} from "../../services/auth.service";
 import {HttpErrorResponse} from "@angular/common/http";
 import {ErrorMessageBoxComponent} from '../../../../shared/components/message-box/error-message-box.component';
-import {normalTextField, requiredField} from '../../../../shared/utils/signal-form-validators';
-import {disabled, email, form} from '@angular/forms/signals';
+import {normalTextField} from '../../../../shared/utils/signal-form-validators';
+import {disabled, form} from '@angular/forms/signals';
 import {ReactiveFormsModule} from '@angular/forms';
 import {
   InputFormFieldComponent
@@ -53,10 +53,9 @@ export class ProfilePageComponent {
 
   protected readonly form = form(this.model, (schema) => {
     disabled(schema.login);
+    disabled(schema.email);
     normalTextField(schema.firstName);
     normalTextField(schema.lastName);
-    requiredField(schema.email);
-    email(schema.email);
   });
 
   protected onSubmit(event: SubmitEvent): void {
