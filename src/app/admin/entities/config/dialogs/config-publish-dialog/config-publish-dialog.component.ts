@@ -47,7 +47,7 @@ export class ConfigPublishDialogComponent implements AfterViewInit {
     configs: AppConfig[];
   };
 
-  formFields = this.configService.getFormFields();
+  get formFields() { return this.configService.getFormFields(); }
 
   ngAfterViewInit() {
     animateDialogIn(this.dialogData.id);

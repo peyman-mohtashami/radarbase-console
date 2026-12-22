@@ -1,7 +1,7 @@
 import {
   Component,
+  computed,
   inject,
-  signal,
   OnInit,
 } from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
@@ -54,7 +54,7 @@ export class OrganizationListPageComponent implements OnInit {
 
   readonly entities = this.store.items;
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppOrganization>(true, []);

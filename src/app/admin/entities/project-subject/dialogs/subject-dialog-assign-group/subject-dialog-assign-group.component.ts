@@ -72,8 +72,8 @@ export class SubjectDialogAssignGroupComponent implements AfterViewInit {
   };
 
 
-  tableFields = this.configService.getTableFields();
-  formFields = this.configService.getFormFields();
+  get tableFields() { return this.configService.getTableFields(); }
+  get formFields() { return this.configService.getFormFields(); }
 
   private model = signal<AssignSubjectsToGroupForm>(this.dialogData.restoredModel ?? {
     group: null,

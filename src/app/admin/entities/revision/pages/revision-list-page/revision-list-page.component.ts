@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
 import {TranslatePipe} from "@ngx-translate/core";
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {RevisionConfigService} from '../../services/revision-config.service';
@@ -43,7 +43,7 @@ export class RevisionListPageComponent {
   readonly entities = this.store.items;
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppRevision>(true, []);

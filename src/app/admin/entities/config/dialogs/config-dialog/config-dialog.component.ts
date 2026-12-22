@@ -70,8 +70,8 @@ export class ConfigDialogComponent implements AfterViewInit {
   private dialogRef = inject(MatDialogRef<ConfigDialogComponent>);
   protected activatedRoute = inject(ActivatedRoute);
 
-  tableFields = this.configService.getTableFields();
-  extraFields = this.configService.getExtraFields();
+  get tableFields() { return this.configService.getTableFields(); }
+  get extraFields() { return this.configService.getExtraFields(); }
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
@@ -80,7 +80,7 @@ export class ConfigDialogComponent implements AfterViewInit {
     restoredModel: ConfigForm;
   };
 
-  formFields = this.configService.getFormFields();
+  get formFields() { return this.configService.getFormFields(); }
 
   private model = signal<ConfigForm>(this.dialogData.restoredModel ?? {
     ...this.dialogData.entity,

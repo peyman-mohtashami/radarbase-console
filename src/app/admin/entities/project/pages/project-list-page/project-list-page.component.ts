@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, computed, inject, OnInit} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {ProjectConfigService} from '../../services/project-config.service';
 import {ProjectDialogService} from '../../services/project-dialog.service';
@@ -49,7 +49,7 @@ export class ProjectListPageComponent implements OnInit {
 
   readonly entities = this.store.items;
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppProject>(true, []);

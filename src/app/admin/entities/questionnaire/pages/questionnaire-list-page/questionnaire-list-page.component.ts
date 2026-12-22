@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, computed, inject, OnInit} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {
   DataTableFilterComponent, FilterEvent,
@@ -52,7 +52,7 @@ export class QuestionnaireListPageComponent implements OnInit {
 
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppConfig>(true, []);

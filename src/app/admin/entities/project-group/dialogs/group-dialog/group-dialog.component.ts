@@ -71,8 +71,8 @@ export class GroupDialogComponent implements AfterViewInit {
   private dialogRef = inject(MatDialogRef<GroupDialogComponent>);
   private router = inject(Router);
 
-  tableFields = this.configService.getTableFields();
-  extraFields = this.configService.getExtraFields();
+  get tableFields() { return this.configService.getTableFields(); }
+  get extraFields() { return this.configService.getExtraFields(); }
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;

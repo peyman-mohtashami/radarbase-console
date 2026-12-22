@@ -52,7 +52,7 @@ export class SubjectDialogDiscontinueComponent implements AfterViewInit {
     project: AppProject;
   };
 
-  formFields = this.configService.getFormFields();
+  get formFields() { return this.configService.getFormFields(); }
 
   ngAfterViewInit() {
     animateDialogIn(this.dialogData.id);

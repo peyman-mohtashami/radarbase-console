@@ -1,4 +1,4 @@
- import {Component, inject, signal} from '@angular/core';
+ import {Component, computed, inject} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {SubjectConfigService} from '../../services/subject-config.service';
 import {SubjectDialogService} from '../../services/subject-dialog.service';
@@ -51,7 +51,7 @@ export class SubjectListPageComponent {
   readonly entities = this.store.items;
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
 

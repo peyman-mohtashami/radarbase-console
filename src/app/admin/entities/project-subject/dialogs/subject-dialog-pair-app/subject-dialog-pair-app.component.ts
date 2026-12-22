@@ -83,7 +83,7 @@ export class SubjectDialogPairAppComponent implements OnInit, AfterViewInit, OnD
     restoredModel?: PairAppForm;
   };
 
-  formFields = this.configService.getFormFields();
+  get formFields() { return this.configService.getFormFields(); }
 
   private model = signal<PairAppForm>(this.dialogData.restoredModel ?? {
     ...this.dialogData.entity,

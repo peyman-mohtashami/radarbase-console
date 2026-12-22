@@ -7,6 +7,9 @@ import {firstValueFrom} from 'rxjs';
 import {CustomConfiguration} from '../../../../core/configuration/models/deployment-configuration.model';
 import {ProjectStore} from '../../project/services/project.store';
 import {RadarbaseAppConfigService} from '../../../../core/configuration/services/radarbase-app-config.service';
+import {HttpContext} from '@angular/common/http';
+import {SKIP_ERROR} from '../../../../core/auth/interceptors/server-error.interceptor';
+import {deepMerge} from '../../../../core/configuration/utils/deep-merge.util';
 
 export const TableElements: TableElement[] = [
   {name: 'checkbox', width: 'w-12', tableClass: "block", extensionClass: "hidden", editable: true},
@@ -84,24 +87,39 @@ export class SubjectConfigService extends BaseConfigService {
   override filters = filters;
   override entityMetadata = ENTITY_REGISTRY.subject;
 
-  customEntitiesConfig = resource({
+  /**
+   * Layer 3: project-specific remote entities config from the app-config server.
+   * Resolves to `undefined` when there is no project, no remote config, or the request/parsing fails,
+   * so the merged default + file configuration is used instead.
+   */
+  private remoteEntitiesConfig = resource({
     params: () => {
       const project = this.projectStore.selected() ?? undefined;
       return project ? { projectName: project.projectName } : undefined;
     },
 
-    loader: async ({ params }) => {
-      const customEntitiesConfig = this.configurationService.customConfiguration()?.entities;
-      const configBundleDto = await firstValueFrom(this.radarbaseAppConfigService.getRadarConfigBundle('ManagementPortalapp', params.projectName));
-      const configDto = this.radarbaseAppConfigService.getConfig(configBundleDto,'configs');
-
-      const customConfiguration = (!configDto ?  customEntitiesConfig : JSON.parse(configDto.value)) as CustomConfiguration;
-      return customConfiguration.entities;
+    loader: async ({ params }): Promise<Partial<CustomConfiguration['entities']> | undefined> => {
+      try {
+        const context = new HttpContext().set(SKIP_ERROR, true);
+        const configBundleDto = await firstValueFrom(
+          this.radarbaseAppConfigService.getRadarConfigBundle('ManagementPortalapp', params.projectName, undefined, context)
+        );
+        const configDto = this.radarbaseAppConfigService.getConfig(configBundleDto, 'configs');
+        if (!configDto?.value) return undefined;
+        return (JSON.parse(configDto.value) as Partial<CustomConfiguration>)?.entities;
+      } catch {
+        return undefined;
+      }
     },
   });
 
+  private mergedEntitiesConfig = computed(() => {
+    const remote = this.remoteEntitiesConfig.hasValue() ? this.remoteEntitiesConfig.value() : undefined;
+    return deepMerge(this.configurationService.customEntitiesConfig(), remote);
+  });
+
   protected override config = computed(() => {
-    return (this.customEntitiesConfig.value() as Record<string, any>)?.[this.entityMetadata?.name];
+    return (this.mergedEntitiesConfig() as Record<string, any>)?.[this.entityMetadata?.name];
   });
 }
 

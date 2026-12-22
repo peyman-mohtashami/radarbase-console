@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {SourceConfigService} from '../../services/source-config.service';
 import {SourceDialogService} from '../../services/source-dialog.service';
@@ -49,7 +49,7 @@ export class SourceListPageComponent {
   readonly entities = this.store.items;
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppSource>(true, []);

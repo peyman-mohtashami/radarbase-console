@@ -1,7 +1,7 @@
 import {
   Component,
+  computed,
   inject,
-  signal,
   OnInit
 } from '@angular/core';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
@@ -52,7 +52,7 @@ export class SourceTypeListPageComponent implements OnInit {
   readonly entities = this.store.items;
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppSourceType>(true, []);

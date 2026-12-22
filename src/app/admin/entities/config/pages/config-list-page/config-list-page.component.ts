@@ -1,4 +1,4 @@
-import {Component, computed, inject, signal} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
 import { DialogMode } from '../../../../shared/enums/dialog';
 import {AppConfig} from "../../models/config";
 import {ReactiveFormsModule} from "@angular/forms";
@@ -50,7 +50,7 @@ export class ConfigListPageComponent {
 
   protected gridView = this.configService.getViewMode() === 'grid';
 
-  readonly extensionClass = signal(getHighestPriorityClass(this.configService.getTableFields()));
+  readonly extensionClass = computed(() => getHighestPriorityClass(this.configService.getTableFields()));
 
   protected isFilterOpened = true;
   protected selection = new SelectionModel<AppConfig>(true, []);

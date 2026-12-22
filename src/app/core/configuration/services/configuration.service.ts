@@ -21,7 +21,7 @@ import {
 import {CustomConfiguration} from '../models/deployment-configuration.model';
 import {RadarbaseAppConfigService} from './radarbase-app-config.service';
 import {SKIP_ERROR} from '../../auth/interceptors/server-error.interceptor';
-import {ProjectStore} from '../../../admin/entities/project/services/project.store';
+import {deepMerge} from '../utils/deep-merge.util';
 
 @Injectable({providedIn: 'root'})
 export class ConfigurationService {
@@ -98,16 +98,13 @@ export class ConfigurationService {
 
   private async applyDeploymentConfiguration() {
     try {
-      const config = await firstValueFrom(this.http.get<unknown>(DEFAULT_CONFIGURATION_URL));
-      console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 69 config', config);
-      // const validatedConfig = sanitizeDeploymentConfiguration(config, DEFAULT_DEPLOYMENT_CONFIGURATION)
+      const fileConfig = await firstValueFrom(this.http.get<unknown>(DEFAULT_CONFIGURATION_URL));
       //TODO sanitize
-      const validatedConfig = Object.keys(config as Record<string, unknown>).length > 0 ? config as CustomConfiguration : DEFAULT_CONFIGURATION;
-      console.log('Class: ConfigurationService, Function: applyDeploymentConfiguration, Line 72 validatedConfig', validatedConfig);
-      this.customConfiguration.set(validatedConfig);
-      // this.setNavGroupItems(validatedConfig);
+      // Layer 2: the deployment JSON file only overrides the keys it sets on top of the defaults.
+      this.customConfiguration.set(deepMerge(DEFAULT_CONFIGURATION, isRecord(fileConfig) ? fileConfig : undefined));
     } catch {
-      // this.setNavGroupItems(DEFAULT_DEPLOYMENT_CONFIGURATION);
+      // Layer 1: keep the defaults when the file is missing or invalid.
+      this.customConfiguration.set(DEFAULT_CONFIGURATION);
     }
   }
 

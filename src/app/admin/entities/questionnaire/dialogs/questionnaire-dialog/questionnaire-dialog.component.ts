@@ -96,8 +96,8 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
   private dialogRef = inject(MatDialogRef<QuestionnaireDialogComponent>);
   protected activatedRoute = inject(ActivatedRoute);
 
-  tableFields = this.configService.getTableFields();
-  extraFields = this.configService.getExtraFields();
+  get tableFields() { return this.configService.getTableFields(); }
+  get extraFields() { return this.configService.getExtraFields(); }
 
   protected dialogData = inject(MAT_DIALOG_DATA) as {
     id: string;
@@ -107,7 +107,7 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
     restoredModel?: QuestionnaireForm;
   };
 
-  formFields = this.configService.getFormFields();
+  get formFields() { return this.configService.getFormFields(); }
 
   protected isLoading = false;
 

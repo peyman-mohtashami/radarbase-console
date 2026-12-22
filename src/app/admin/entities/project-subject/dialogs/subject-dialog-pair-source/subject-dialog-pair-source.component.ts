@@ -66,8 +66,8 @@ export class SubjectDialogPairSourceComponent implements AfterViewInit {
   };
 
 
-  formFields = this.configService.getFormFields();
-  tableFields = this.configService.getTableFields();
+  get formFields() { return this.configService.getFormFields(); }
+  get tableFields() { return this.configService.getTableFields(); }
 
   unAssignedSources = [...this.dialogData.sourcesFullList.filter(s => !s.assigned)];
 

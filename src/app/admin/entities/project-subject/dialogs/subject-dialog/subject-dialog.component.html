@@ -28,25 +28,25 @@
         <app-input-form-field [field]="form.login" [label]=`${_i18nEntity}.login` [appearance]='"fill"'/>
       }
 
-      @if (formFields?.personName) {
+      @if (formFields?.personName !== false) {
         <app-input-form-field [field]="form.personName" [label]="`${_i18nEntity}.personName`"/>
       }
 
-      @if (formFields?.dateOfBirth) {
+      @if (formFields?.dateOfBirth !== false) {
         <app-date-form-field [field]="form.dateOfBirth"
                              [label]=`${_i18nEntity}.dateOfBirth`
                              [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'/>
       }
 
-      @if (formFields?.externalId) {
+      @if (formFields?.externalId !== false) {
         <app-input-form-field [field]="form.externalId" [label]="`${_i18nEntity}.externalId`"/>
       }
 
-      @if (formFields?.externalLink) {
+      @if (formFields?.externalLink !== false) {
         <app-input-form-field [field]="form.externalLink" [label]="`${_i18nEntity}.externalLink`"/>
       }
 
-      @if (formFields?.group) {
+      @if (formFields?.group !== false) {
         <app-searchable-multi-select [field]="form.group"
                                      [label]="`${_i18nEntity}.group`"
                                      [valueKey]="'name'"
@@ -67,15 +67,15 @@
           }
         }
 
-        @if (formFields?.attributes) {
+        @if (formFields?.attributes !== false) {
           <label for="subject-attributes" class="text-sm">{{ `${_i18nEntity}.attributes` | translate }}</label>
           <fieldset class="rounded-sm border px-4">
-            @if (formFields?.["attributes.humanReadableIdentifier"]) {
+            @if (formFields?.["attributes.humanReadableIdentifier"] !== false) {
               <app-input-form-field [field]="form.attributes?.['humanReadableIdentifier']"
                                     [label]="`${_i18nEntity}.attributes.humanReadableIdentifier`"/>
             }
 
-            @if (formFields?.["attributes.participant_group"]) {
+            @if (formFields?.["attributes.participant_group"] !== false) {
               <app-input-form-field [field]="form.attributes?.['participant_group']"
                                     [label]="`${_i18nEntity}.attributes.participant_group`"/>
             }
