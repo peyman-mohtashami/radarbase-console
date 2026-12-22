@@ -4,6 +4,6 @@
 
 export const environment = {
   production: false,
-  version: "2.1.8-dev",
+  version: "2.1.9-dev",
   apiUrl: '/managementportal/',
 };
