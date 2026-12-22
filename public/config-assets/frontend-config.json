@@ -23,21 +23,13 @@
       "_systemStatus": {
         "url": "http://graylog.localhost"
       },
-      "_uploadPortal": {
-        "url": "http://localhost/upload"
-      },
-      "_dataStorage": {
-        "url": "https://s3.localhost"
-      },
-      "_grafana": {
-        "url": "http://grafana.localhost"
-      },
+      "uploadPortal": false,
+      "dataStorage": false,
+      "grafana": false,
       "website": {
         "url": "https://radar-base.org/"
       },
-      "_wiki": {
-        "url": "https://radar-base.atlassian.net/wiki/spaces/RAD/overview"
-      }
+      "wiki": false
     }
   },
   "localization": {
@@ -100,9 +92,9 @@
     },
     "subject": {
       "fields": {
-        "personName": false,
-        "externalLink": false,
-        "dateOfBirth": false,
+        "personName": true,
+        "externalLink": true,
+        "dateOfBirth": true,
         "group": true,
         "status": true,
         "sources": true,
