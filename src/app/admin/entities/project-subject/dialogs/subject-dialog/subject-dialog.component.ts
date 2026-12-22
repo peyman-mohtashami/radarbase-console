@@ -22,7 +22,7 @@ import {ErrorMessageBoxComponent} from '../../../../../shared/components/message
 import {ActivatedRoute, Router} from '@angular/router';
 import {animateDialogIn, animateDialogOut} from '../../../../shared/utils/dialog.util';
 import {SubjectStore} from '../../services/subject.store';
-import {form} from '@angular/forms/signals';
+import {disabled, form} from '@angular/forms/signals';
 import {DetailType} from '../../../../shared/enums/detail-type';
 import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
@@ -122,7 +122,11 @@ export class SubjectDialogComponent implements AfterViewInit {
     },
   });
 
-  protected form = form(this.model);
+  // ID and login identify the subject and cannot be changed after creation.
+  protected form = form(this.model, (schema) => {
+    disabled(schema.id);
+    disabled(schema.login);
+  });
 
   constructor() {
     effect(() => {
