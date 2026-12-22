@@ -198,7 +198,8 @@
       "type": "Status",
       "extra": "Extra Data",
       "actions": "Actions",
-      "noItemFound": "No Audit Found"
+      "noItemFound": "No Audit Found",
+      "noItemFoundWithTheFilter": "No Audit found with the filter"
     },
     "client": {
       "title.singular": "OAuth Client",
@@ -301,7 +302,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete Project",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Log Found"
+      "noItemFound": "No Log Found",
+      "noItemFoundWithTheFilter": "No Log found with the filter"
     },
     "metrics": {
       "title.singular": "Application Metrics",
@@ -456,6 +458,7 @@
       "removeMessage": "You are going to remove User",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No User Found",
+      "noItemFoundWithTheFilter": "No User found with the filter",
       "noUserFound": "No user found with the provided email or login.",
       "filters": {
         "search": "Search"
@@ -530,7 +533,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete User",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Revision Found"
+      "noItemFound": "No Revision Found",
+      "noItemFoundWithTheFilter": "No Revision found with the filter"
     },
     "source": {
       "title.singular": "Source",
@@ -550,7 +554,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete Source",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Source Found"
+      "noItemFound": "No Source Found",
+      "noItemFoundWithTheFilter": "No Source found with the filter"
     },
     "sourceData": {
       "title.singular": "Source Data",
@@ -580,7 +585,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete Project",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Source Data Found"
+      "noItemFound": "No Source Data Found",
+      "noItemFoundWithTheFilter": "No Source Data found with the filter"
     },
     "sourceType": {
       "title.singular": "Source Type",
@@ -614,6 +620,7 @@
       "deleteMessage": "You are going to delete Source Type",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No Source Type Found",
+      "noItemFoundWithTheFilter": "No Source Type found with the filter",
       "filters": {
         "search": "Search"
       }
@@ -686,7 +693,8 @@
       "discontinueMessage": "Are you sure you want to discontinue this Subject? This operation cannot be undone.",
       "cancel": "Cancel",
       "update": "Update",
-      "noItemFound": "No Subject Found"
+      "noItemFound": "No Subject Found",
+      "noItemFoundWithTheFilter": "No Subject found with the filter"
     },
     "subjectRevision": {
       "title": {
@@ -748,7 +756,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete User",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Revision Found"
+      "noItemFound": "No Revision Found",
+      "noItemFoundWithTheFilter": "No Revision found with the filter"
     },
     "user": {
       "title.singular": "User",
@@ -805,6 +814,7 @@
       "deleteMessage": "You are going to delete User",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No User Found",
+      "noItemFoundWithTheFilter": "No User found with the filter",
       "filters": {
         "search": "Search"
       }
@@ -902,7 +912,8 @@
       "sendActivationLink": "Send Activation Link",
       "deleteMessage": "You are going to delete User",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No User Found"
+      "noItemFound": "No User Found",
+      "noItemFoundWithTheFilter": "No User found with the filter"
     },
     "questionnaire": {
       "title.singular": "Questionnaire",
@@ -935,6 +946,7 @@
       "deleteMessage": "You are going to delete Questionnaire",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No Questionnaire Found",
+      "noItemFoundWithTheFilter": "No Questionnaire found with the filter",
       "filters": {
         "search": "Search"
       },
@@ -1150,7 +1162,8 @@
       "delete": "Delete",
       "deleteMessage": "You are going to delete Organization",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Organization Found"
+      "noItemFound": "No Organization Found",
+      "noItemFoundWithTheFilter": "No Organization found with the filter"
     },
     "config": {
       "title.singular": "Config",
@@ -1188,6 +1201,7 @@
       "deleteMessage": "You are going to delete Config",
       "deleteConfirmationMessage": "Are you sure?",
       "noItemFound": "No Config Found",
+      "noItemFoundWithTheFilter": "No Config found with the filter",
       "filters": {
         "search": "Search"
       }
