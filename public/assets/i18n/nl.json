@@ -1085,6 +1085,14 @@
           "variables": "Variables",
           "timeWindow": "Time Window",
           "actions": "Actions"
+        },
+        "topic": {
+          "loadingTopics": "Topics laden...",
+          "noTopics": "Geen topics gevonden voor de brontypen van het project.",
+          "noProject": "Selecteer een project om de topics te zien.",
+          "loadingFields": "Topicvelden laden...",
+          "noSchema": "Geen schema gevonden voor dit topic in de Schema Registry.",
+          "noFields": "Dit topic heeft geen selecteerbare velden."
         }
       }
     },

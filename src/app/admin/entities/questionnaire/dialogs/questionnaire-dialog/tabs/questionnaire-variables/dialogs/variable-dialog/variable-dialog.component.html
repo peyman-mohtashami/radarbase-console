@@ -1,4 +1,5 @@
 @let _prefix = 'ADMIN.questionnaire.dialog.variable';
+@let _topicI18n = 'ADMIN.questionnaire.dialog.topic';
 
 <h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
   <span>{{ `${_prefix}.${dialogData.mode}` | translate }} </span>
@@ -181,10 +182,17 @@
             </label>
             <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
               <mat-select [formField]='form.topic'>
-                @for (topic of TOPICS | keyvalue; track $index) {
-                  <mat-option [value]="topic.key">{{ topic.key }}</mat-option>
+                @for (topic of topicOptions.topics(); track topic) {
+                  <mat-option [value]="topic">{{ topic }}</mat-option>
                 }
               </mat-select>
+              @if (!topicOptions.hasProject()) {
+                <mat-hint>{{ `${_topicI18n}.noProject` | translate }}</mat-hint>
+              } @else if (topicOptions.topicsLoading()) {
+                <mat-hint>{{ `${_topicI18n}.loadingTopics` | translate }}</mat-hint>
+              } @else if (topicOptions.topics().length === 0) {
+                <mat-hint>{{ `${_topicI18n}.noTopics` | translate }}</mat-hint>
+              }
               <mat-error>
                 @if (form.topic().invalid()) {
                   @for (error of form.topic().errors(); track error.kind) {
@@ -201,10 +209,17 @@
             </label>
             <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
               <mat-select [formField]='form.topicVariable'>
-                @for (topicVariable of TOPICS[form.topic().value()]; track $index) {
-                  <mat-option [value]="topicVariable.name">{{ topicVariable.name }}</mat-option>
+                @for (field of topicOptions.fields(); track field.name) {
+                  <mat-option [value]="field.name" [title]="field.doc ?? ''">{{ field.name }}</mat-option>
                 }
               </mat-select>
+              @if (topicOptions.fieldsLoading()) {
+                <mat-hint>{{ `${_topicI18n}.loadingFields` | translate }}</mat-hint>
+              } @else if (topicOptions.noSchema()) {
+                <mat-hint>{{ `${_topicI18n}.noSchema` | translate }}</mat-hint>
+              } @else if (topicOptions.noFields()) {
+                <mat-hint>{{ `${_topicI18n}.noFields` | translate }}</mat-hint>
+              }
               <mat-error>
                 @if (form.topicVariable().invalid()) {
                   @for (error of form.topicVariable().errors(); track error.kind) {

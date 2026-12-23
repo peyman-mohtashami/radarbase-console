@@ -1085,6 +1085,14 @@
           "variables": "Variables",
           "timeWindow": "Time Window",
           "actions": "Actions"
+        },
+        "topic": {
+          "loadingTopics": "Chargement des topics...",
+          "noTopics": "Aucun topic trouvé pour les types de source du projet.",
+          "noProject": "Sélectionnez un projet pour voir ses topics.",
+          "loadingFields": "Chargement des champs du topic...",
+          "noSchema": "Aucun schéma trouvé pour ce topic dans le Schema Registry.",
+          "noFields": "Ce topic n'a aucun champ sélectionnable."
         }
       }
     },
