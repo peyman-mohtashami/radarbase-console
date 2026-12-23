@@ -11,7 +11,6 @@ import {
   StoredProjectDialog
 } from '../dialogs/project-dialog/project-dialog.component';
 import {SourceTypeStore} from '../../source-type/services/source-type.store';
-import {AppSourceType} from '../../source-type/models/source-type';
 import {AuthService} from '../../../../core/auth/services/auth.service';
 import {APP_ROLES} from '../../../../core/auth/models/auth.model';
 
@@ -59,17 +58,10 @@ export class ProjectDialogService {
       ? this.organizationStore.allItems()
       : this.organizationStore.allItems().filter(o => adminOrgNames.has(o.name));
 
-    // GET /api/source-types requires a global SOURCETYPE.READ permission (sys admin only);
-    // other roles can only keep the project's current source types.
-    let sourceTypeFullList: AppSourceType[];
-    if (isSysAdmin) {
-      if (!this.sourceTypeStore.allItems().length) {
-        await this.sourceTypeStore.getAll();
-      }
-      sourceTypeFullList = this.sourceTypeStore.allItems();
-    } else {
-      sourceTypeFullList = (entity?.sourceTypes ?? []).map(st => this.sourceTypeStore.toAppModel(st));
+    if (!this.sourceTypeStore.allItems().length) {
+      await this.sourceTypeStore.getAll();
     }
+    const sourceTypeFullList = this.sourceTypeStore.allItems();
 
     const organization = this.organizationStore.selected();
 
