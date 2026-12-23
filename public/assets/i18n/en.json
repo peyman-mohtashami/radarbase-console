@@ -1043,6 +1043,11 @@
           "textValidation": "Validation Regex",
           "isInvalid": "Invalid",
           "isValid": "Valid",
+          "variableQuestionnaireId": "Questionnaire Name",
+          "variableQuestionnaireQuestion": "Question",
+          "variableTopic": "Topic",
+          "variableTopicVar": "Topic field",
+          "variableMethod": "Method",
           "conditionalLogic": {
             "title": "Edit Conditional Logic of Question",
             "message": "Show this question if",
