@@ -31,3 +31,13 @@ export interface RadarPairInfo {
   timeOutDate?: string;
   timeoutString?: string;
 }
+
+/** OAuth clients whose configuration can be managed on the app config pages. */
+export const APP_CONFIG_CLIENT_IDS = [
+  'ManagementPortalapp',
+  'pRMT',
+  'aRMT',
+  'questionnaire-service',
+  'protocol-service',
+  'intervention_rules',
+];

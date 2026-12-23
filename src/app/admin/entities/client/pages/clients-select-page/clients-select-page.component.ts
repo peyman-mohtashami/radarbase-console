@@ -1,7 +1,7 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, computed, inject, OnInit} from '@angular/core';
 import {ActivatedRoute, Router, RouterOutlet} from '@angular/router';
 import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
-import { AppClient } from "../../models/client";
+import {APP_CONFIG_CLIENT_IDS} from "../../models/client";
 import {MatFormField} from "@angular/material/input";
 import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
@@ -28,6 +28,10 @@ export class ClientsSelectPageComponent implements OnInit {
 
   protected store = inject(ClientStore);
 
+  protected clients = computed(() =>
+    this.store.allItems().filter(c => APP_CONFIG_CLIENT_IDS.includes(c.clientId))
+  );
+
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
@@ -40,7 +44,7 @@ export class ClientsSelectPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.form.controls.client.valueChanges.subscribe(value => {
-      const client = this.store.allItems().find(c => c.clientId === value);
+      const client = this.clients().find(c => c.clientId === value);
       if (client) {
         this.store.selected.set(client);
       } else {
