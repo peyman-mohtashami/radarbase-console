@@ -1,10 +1,10 @@
-import {Component, computed, effect, inject, input, output, signal,} from '@angular/core';
+import {Component, computed, effect, inject, input, output, signal, untracked} from '@angular/core';
 import {
   AppQuestion,
   AppQuestionnaire, AppQuestionnaireLanguage,
 } from '../../../../../../models/questionnaire';
 import {TranslatePipe} from '@ngx-translate/core';
-import {MatError, MatFormField, MatHint} from '@angular/material/input';
+import {MatError, MatFormField, MatHint, MatInput, MatSuffix} from '@angular/material/input';
 import {MatIcon} from '@angular/material/icon';
 import {MatOption, MatSelect} from '@angular/material/select';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
@@ -13,13 +13,22 @@ import {
   requiredField,
   validateDuplicate,
 } from '../../../../../../../../../shared/utils/signal-form-validators';
-import {disabled, form, FormField} from '@angular/forms/signals';
+import {disabled, form, FormField, validate} from '@angular/forms/signals';
 import {QuestionnaireStore} from '../../../../../../services/questionnaire.store';
 import {MatTooltip} from '@angular/material/tooltip';
 import {QuestionsStore} from '../../services/questions.store';
 import {PreviewStore} from '../../../questionnaire-preview/services/preview.store';
 import {QUESTION_TYPES, QUESTION_TYPES_OPTIONS} from '../../../../services/utils';
 import {injectTopicOptions} from '../../../../../../services/topic.service';
+import {
+  fromDuration,
+  isRelativeBound,
+  RELATIVE_UNITS,
+  RelativeBound,
+  relativeBoundMs,
+  TimeWindowMode,
+  toDuration,
+} from './time-window';
 import {
   SelectFormFieldComponent
 } from '../../../../../../../../../shared/components/app-form-fields/select-form-field/select-form-field.component';
@@ -52,6 +61,8 @@ export interface QuestionnaireVariableQuestionForm extends Record<string, unknow
     MatFormField,
     MatError,
     MatHint,
+    MatInput,
+    MatSuffix,
     MatIcon,
     MatSelect,
     MatOption,
@@ -111,7 +122,49 @@ export class VariableQuestionComponent {
 
     requiredField(schema.field_type);
     disabled(schema.field_type);
+
+    validate(schema.variable.end, ({value, valueOf}) => {
+      const start = valueOf(schema.variable.start);
+      const end = value();
+      if (this.windowMode() !== 'absolute' || !start || !end) return null;
+      return new Date(end).getTime() > new Date(start).getTime() ? null : END_AFTER_START_ERROR;
+    });
   });
+
+  /** Whether the start/end inputs are absolute date-times or durations before the answer time. */
+  protected windowMode = signal<TimeWindowMode>(
+    isRelativeBound(this.model().variable.start) || isRelativeBound(this.model().variable.end) ? 'relative' : 'absolute'
+  );
+
+  /** Editable parts of a relative window; written to variable.start/end as durations. */
+  protected relativeModel = signal<{start: RelativeBound; end: RelativeBound}>({
+    start: fromDuration(this.model().variable.start),
+    end: fromDuration(this.model().variable.end),
+  });
+
+  protected relativeForm = form(this.relativeModel, (schema) => {
+    validate(schema.start.amount, ({value}) => wholeNumberError(value()));
+    validate(schema.end.amount, ({value, valueOf}) => {
+      const error = wholeNumberError(value());
+      if (error) return error;
+      const startAgo = relativeBoundMs(valueOf(schema.start));
+      const endAgo = relativeBoundMs(valueOf(schema.end));
+      return startAgo !== null && endAgo !== null && endAgo >= startAgo ? END_AFTER_START_ERROR : null;
+    });
+  });
+
+  /** The time window only applies to aggregated topic/questionnaire variables. */
+  protected showTimeWindow = computed(() => {
+    const {type, method} = this.model().variable;
+    return (type === 'topic' || type === 'questionnaire') && !!method;
+  });
+
+  protected isValid = computed(() =>
+    this.form().valid() &&
+    (!this.showTimeWindow() || this.windowMode() !== 'relative' || this.relativeForm().valid())
+  );
+
+  protected readonly RELATIVE_UNITS = RELATIVE_UNITS;
 
   questionnaireQuestions = computed(() => {
     return this.store.allItems().find(quest => (quest.name === this.form.variable.questionnaireId()?.value()))?.questions;
@@ -153,9 +206,33 @@ export class VariableQuestionComponent {
       }
     });
 
+    // Keep variable.start/end in sync with the relative inputs.
+    effect(() => {
+      if (this.windowMode() !== 'relative') return;
+      const {start, end} = this.relativeModel();
+      this.setWindow(toDuration(start), toDuration(end));
+    });
+
+    // Without a method there is nothing to aggregate, so drop the window.
+    effect(() => {
+      if (!this.showTimeWindow()) this.setWindow('', '');
+    });
+
     effect(() => {
       this.valueChange.emit(this.toAppQuestion(this.form().value()));
     });
+  }
+
+  protected setWindowMode(relative: boolean) {
+    this.windowMode.set(relative ? 'relative' : 'absolute');
+    this.relativeModel.set({start: fromDuration(''), end: fromDuration('')});
+    this.setWindow('', '');
+  }
+
+  private setWindow(start: string, end: string) {
+    const variable = untracked(this.model).variable;
+    if (variable.start === start && variable.end === end) return;
+    this.model.update(m => ({...m, variable: {...m.variable, start, end}}));
   }
 
   toAppQuestion(model: QuestionnaireVariableQuestionForm): AppQuestion {
@@ -163,7 +240,7 @@ export class VariableQuestionComponent {
     return this.normalizeQuestion({
       ...entity,
       ...model,
-      isValid: this.form().valid()
+      isValid: this.isValid()
     });
   }
 
@@ -182,4 +259,12 @@ export class VariableQuestionComponent {
     }
     return updatedQuestion;
   }
+}
+
+const END_AFTER_START_ERROR = {kind: 'endAfterStart', message: 'ADMIN.SHARED.validatorError.endAfterStart'};
+
+function wholeNumberError(value: string) {
+  return value === '' || /^\d+$/.test(value)
+    ? null
+    : {kind: 'wholeNumber', message: 'ADMIN.SHARED.validatorError.wholeNumber'};
 }

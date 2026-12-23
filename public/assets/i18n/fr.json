@@ -182,7 +182,9 @@
         "regexInvalid": "Invalid regular expression",
         "emailValidator": "Must be a valid email address",
         "passwordMismatch": "Passwords do not match",
-        "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters"
+        "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters",
+        "endAfterStart": "La fin doit être après le début",
+        "wholeNumber": "Doit être un nombre entier"
       }
     },
     "appConfig": {
@@ -1056,7 +1058,20 @@
             "or": "Or (|)",
             "invalid": "Invalid"
           },
-          "notAvailable": "N/A"
+          "notAvailable": "N/A",
+          "variableWindow": "Fenêtre temporelle",
+          "variableWindowRelative": "Relatif au moment de la réponse",
+          "variableWindowAbsoluteHint": "Utiliser uniquement les données entre ces moments. Laissez un champ vide pour aucune limite.",
+          "variableWindowRelativeHint": "Utiliser uniquement les données de cette période avant la réponse au questionnaire. Laissez un champ vide pour aucune limite ; utilisez 0 pour « maintenant ».",
+          "variableWindowStart": "Début",
+          "variableWindowEnd": "Fin",
+          "variableWindowAgo": "avant",
+          "variableWindowUnits": {
+            "minutes": "Minutes",
+            "hours": "Heures",
+            "days": "Jours",
+            "weeks": "Semaines"
+          }
         },
         "variable": {
           "insert": "Insert",

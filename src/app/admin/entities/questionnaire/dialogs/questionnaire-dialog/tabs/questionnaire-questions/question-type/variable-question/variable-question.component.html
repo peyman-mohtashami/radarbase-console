@@ -15,7 +15,7 @@
           {{ `${_i18nQuestion}.isActive` | translate }}
         </mat-slide-toggle>
         <div class="flex items-center gap-1">
-          @if (form().valid()) {
+          @if (isValid()) {
             <mat-icon class=" text-green-700! cursor-pointer"
                       [matTooltip]="`${_i18nQuestion}.questionIsValid` | translate">
               check_circle
@@ -203,6 +203,105 @@
             }
           </mat-error>
         </mat-form-field>
+      </div>
+    }
+    @if (showTimeWindow()) {
+      <div class="flex flex-col gap-2 mt-2">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium">{{ `${_i18nQuestion}.variableWindow` | translate }}</span>
+          <mat-slide-toggle color="primary"
+                            [checked]="windowMode() === 'relative'"
+                            (change)="setWindowMode($event.checked)">
+            {{ `${_i18nQuestion}.variableWindowRelative` | translate }}
+          </mat-slide-toggle>
+        </div>
+        <p class="text-xs text-neutral-500 m-0">
+          {{ `${_i18nQuestion}.${windowMode() === 'relative' ? 'variableWindowRelativeHint' : 'variableWindowAbsoluteHint'}` | translate }}
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+        @if (windowMode() === 'absolute') {
+          <div>
+            <label for="variable_window_start" class="text-sm"
+                   [class]="form.variable.start().invalid() ? 'text-red-700' : ''">
+              {{ `${_i18nQuestion}.variableWindowStart` | translate }}
+            </label>
+            <mat-form-field class='small-input w-full' appearance="outline" subscriptSizing="fixed">
+              <input id="variable_window_start" matInput type="datetime-local" [formField]="form.variable.start"/>
+              <mat-error>
+                @if (form.variable.start().invalid()) {
+                  {{ form.variable.start().errors()[0].message | translate }}
+                }
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div>
+            <label for="variable_window_end" class="text-sm"
+                   [class]="form.variable.end().invalid() ? 'text-red-700' : ''">
+              {{ `${_i18nQuestion}.variableWindowEnd` | translate }}
+            </label>
+            <mat-form-field class='small-input w-full' appearance="outline" subscriptSizing="fixed">
+              <input id="variable_window_end" matInput type="datetime-local" [formField]="form.variable.end"/>
+              <mat-error>
+                @if (form.variable.end().invalid()) {
+                  {{ form.variable.end().errors()[0].message | translate }}
+                }
+              </mat-error>
+            </mat-form-field>
+          </div>
+        } @else {
+          <div>
+            <label for="variable_window_start_amount" class="text-sm"
+                   [class]="relativeForm.start.amount().invalid() ? 'text-red-700' : ''">
+              {{ `${_i18nQuestion}.variableWindowStart` | translate }}
+            </label>
+            <div class="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
+              <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
+                <input id="variable_window_start_amount" matInput inputmode="numeric"
+                       [formField]="relativeForm.start.amount"/>
+                <span matTextSuffix class="text-sm text-neutral-500">{{ `${_i18nQuestion}.variableWindowAgo` | translate }}</span>
+                <mat-error>
+                  @if (relativeForm.start.amount().invalid()) {
+                    {{ relativeForm.start.amount().errors()[0].message | translate }}
+                  }
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
+                <mat-select [formField]="relativeForm.start.unit">
+                  @for (unit of RELATIVE_UNITS; track unit) {
+                    <mat-option [value]="unit">{{ `${_i18nQuestion}.variableWindowUnits.${unit}` | translate }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div>
+            <label for="variable_window_end_amount" class="text-sm"
+                   [class]="relativeForm.end.amount().invalid() ? 'text-red-700' : ''">
+              {{ `${_i18nQuestion}.variableWindowEnd` | translate }}
+            </label>
+            <div class="grid grid-cols-[7rem_minmax(0,1fr)] gap-2">
+              <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
+                <input id="variable_window_end_amount" matInput inputmode="numeric"
+                       [formField]="relativeForm.end.amount"/>
+                <span matTextSuffix class="text-sm text-neutral-500">{{ `${_i18nQuestion}.variableWindowAgo` | translate }}</span>
+                <mat-error>
+                  @if (relativeForm.end.amount().invalid()) {
+                    {{ relativeForm.end.amount().errors()[0].message | translate }}
+                  }
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
+                <mat-select [formField]="relativeForm.end.unit">
+                  @for (unit of RELATIVE_UNITS; track unit) {
+                    <mat-option [value]="unit">{{ `${_i18nQuestion}.variableWindowUnits.${unit}` | translate }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+        }
+        </div>
       </div>
     }
   </form>

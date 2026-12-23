@@ -182,7 +182,9 @@
         "regexInvalid": "Invalid regular expression",
         "emailValidator": "Must be a valid email address",
         "passwordMismatch": "Passwords do not match",
-        "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters"
+        "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters",
+        "endAfterStart": "Einde moet na start liggen",
+        "wholeNumber": "Moet een geheel getal zijn"
       }
     },
     "appConfig": {
@@ -1056,7 +1058,20 @@
             "or": "Or (|)",
             "invalid": "Invalid"
           },
-          "notAvailable": "N/A"
+          "notAvailable": "N/A",
+          "variableWindow": "Tijdvenster",
+          "variableWindowRelative": "Relatief aan antwoordtijd",
+          "variableWindowAbsoluteHint": "Gebruik alleen data tussen deze momenten. Laat een veld leeg voor geen limiet.",
+          "variableWindowRelativeHint": "Gebruik alleen data uit deze periode vóór het invullen van de vragenlijst. Laat een veld leeg voor geen limiet; gebruik 0 voor \"nu\".",
+          "variableWindowStart": "Start",
+          "variableWindowEnd": "Einde",
+          "variableWindowAgo": "geleden",
+          "variableWindowUnits": {
+            "minutes": "Minuten",
+            "hours": "Uren",
+            "days": "Dagen",
+            "weeks": "Weken"
+          }
         },
         "variable": {
           "insert": "Insert",
