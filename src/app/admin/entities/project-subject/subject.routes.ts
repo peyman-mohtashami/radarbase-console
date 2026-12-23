@@ -50,6 +50,12 @@ export const subjectRoutes: Routes = [
           import('../client/app-config.routes').then((m) => m.appConfigRoutes),
         data: {scope: 'subject'}
       },
+      {
+        path: 'questionnaires',
+        loadChildren: () =>
+          import('../questionnaire/questionnaires.route').then((m) => m.questionnaireRoutes),
+        data: {scope: 'subject'}
+      },
       // {
       //   path: 'protocols',
       //   loadChildren: () =>

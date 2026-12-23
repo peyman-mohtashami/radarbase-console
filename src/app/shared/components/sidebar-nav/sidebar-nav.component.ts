@@ -78,7 +78,7 @@ export class SidebarNavComponent {
           ENTITY_REGISTRY.sourceType,
           ENTITY_REGISTRY.sourceData,
           ENTITY_REGISTRY.appConfig,
-          enabled(config.internal.questionnaire, ENTITY_REGISTRY.questionnaire),
+          //enabled(config.internal.questionnaire, ENTITY_REGISTRY.questionnaire),
           enabled(config.internal.audit, ENTITY_REGISTRY.audit),
           enabled(config.internal.revision, ENTITY_REGISTRY.revision),
         ]).filter(item => !!item),
@@ -95,21 +95,21 @@ export class SidebarNavComponent {
           enabled(config.external.systemStatus, ENTITY_REGISTRY.systemStatus),
         ]).filter(item => !!item),
       },
-      {
-        close: true,
-        header: {icon: 'extension', name: 'externalLinks'},
-        navList: ([
-          enabled(config.external.uploadPortal, ENTITY_REGISTRY.uploadPortal),
-          enabled(config.external.dataStorage, ENTITY_REGISTRY.dataStorage),
-          enabled(config.external.grafana, ENTITY_REGISTRY.grafana),
-        ]).filter(item => !!item),
-      },
+      // {
+      //   close: true,
+      //   header: {icon: 'extension', name: 'externalLinks'},
+      //   navList: ([
+      //     enabled(config.external.uploadPortal, ENTITY_REGISTRY.uploadPortal),
+      //     enabled(config.external.dataStorage, ENTITY_REGISTRY.dataStorage),
+      //     enabled(config.external.grafana, ENTITY_REGISTRY.grafana),
+      //   ]).filter(item => !!item),
+      // },
       {
         close: false,
         header: {icon: 'help', name: 'documentation'},
         navList: ([
           enabled(config.external.website, ENTITY_REGISTRY.website),
-          enabled(config.external.wiki, ENTITY_REGISTRY.wiki),
+          // enabled(config.external.wiki, ENTITY_REGISTRY.wiki),
         ]).filter(item => !!item),
       },
     ];

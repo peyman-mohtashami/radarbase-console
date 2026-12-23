@@ -52,13 +52,6 @@ export const adminRoutes: Routes = [
         data: { allowedRoles: [APP_ROLES.SYS_ADMIN], scope: 'global' },
       },
       {
-        path: 'questionnaires',
-        loadChildren: () =>
-          import('./entities/questionnaire/questionnaires.route').then((m) => m.questionnaireRoutes),
-        canActivate: [roleGuard],
-        data: { allowedRoles: [APP_ROLES.SYS_ADMIN], scope: 'global' },
-      },
-      {
         path: 'logs',
         loadChildren: () => import('./entities/monitoring-scope/log/log.routes').then((m) => m.logRoutes),
         canActivate: [roleGuard],
