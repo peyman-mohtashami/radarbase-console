@@ -5,6 +5,11 @@ export const RESERVED_VARIABLES = [
   {value: 'projectId', label: 'Project ID'},
   {value: 'group', label: 'Group'},
   {value: 'login', label: 'Login'},
+  {value: 'personName', label: 'Person Name'},
+  {value: 'dateOfBirth', label: 'Date of Birth'},
+  {value: 'timezone', label: 'Timezone'},
+  {value: 'language', label: 'Language'},
+  {value: 'appVersion', label: 'App Version'},
   {value: 'attribute', label: 'Attribute'},
 ] as const;
 
