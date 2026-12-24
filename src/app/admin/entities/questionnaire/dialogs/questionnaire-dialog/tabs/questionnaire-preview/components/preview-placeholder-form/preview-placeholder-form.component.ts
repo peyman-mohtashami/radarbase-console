@@ -3,11 +3,15 @@ import {MatFormField, MatInput} from '@angular/material/input';
 import {QuestionnaireStore} from '../../../../../../services/questionnaire.store';
 import {form, FormField} from '@angular/forms/signals'
 import {PreviewStore} from '../../services/preview.store';
+import {
+  normalizeReservedVar
+} from '../../../questionnaire-questions/question-type/variable-question/reserved-variable';
 
 export interface VariableInputForm {
   name: string;
   type: string;
   reserved_var: string;
+  attribute_key: string;
   topic: string;
   topic_var: string;
   questionnaireId: string;
@@ -50,7 +54,8 @@ export class PreviewPlaceholderFormComponent implements OnInit {
       return {
         name: v.name,
         type: v.type ?? '',
-        reserved_var: v.reserved_var ?? '',
+        reserved_var: normalizeReservedVar(v.reserved_var),
+        attribute_key: v.attribute_key ?? '',
         topic: v.topic ?? '',
         topic_var: v.topic_var ?? '',
         questionnaireId: v.questionnaireId ?? '',

@@ -1043,6 +1043,7 @@
           "validation": "Validation",
           "variableType": "Variable Type",
           "variableReservedVar": "Reserved Variable",
+          "variableAttributeKey": "Attribuutsleutel",
           "textValidation": "Validation Regex",
           "isInvalid": "Invalid",
           "isValid": "Valid",

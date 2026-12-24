@@ -108,6 +108,8 @@ export interface AppQuestion {
   variable?: {
     type?: string;
     reserved_var?: string;
+    /** Subject attribute to read when reserved_var is "attribute". */
+    attribute_key?: string;
     topic?: string;
     topic_var?: string;
     questionnaireId?: string;

@@ -10,8 +10,11 @@
             <p>Questionnaire ID: <code class="text-secondary">{{ variable.questionnaireId().value() }}</code></p>
             <p>Question ID: <code class="text-secondary">{{ variable.questionnaire_question().value() }}</code></p>
               }
-              @case ('reservedVariable') {
+              @case ('reserved_variables') {
             <p>Reserved Variable: <code class="text-secondary">{{ variable.reserved_var().value() }}</code></p>
+                @if (variable.attribute_key().value()) {
+            <p>Attribute Key: <code class="text-secondary">{{ variable.attribute_key().value() }}</code></p>
+                }
               }
               @case ('topic') {
             <p>Topic: <code class="text-secondary">{{ variable.topic().value() }}</code></p>

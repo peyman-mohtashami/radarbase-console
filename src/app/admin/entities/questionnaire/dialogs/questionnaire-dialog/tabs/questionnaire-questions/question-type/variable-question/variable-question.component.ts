@@ -31,6 +31,7 @@ import {
   toInstant,
   toLocalDateTime,
 } from './time-window';
+import {ATTRIBUTE_RESERVED_VAR, normalizeReservedVar, RESERVED_VARIABLES} from './reserved-variable';
 import {hasAnswer, isNumericMethod, isNumericQuestion, normalizeMethod, VARIABLE_METHODS} from './variable-method';
 import {
   SelectFormFieldComponent
@@ -46,6 +47,7 @@ export interface QuestionnaireVariableQuestionForm extends Record<string, unknow
   variable: {
     type: string;
     reserved_var: string;
+    attribute_key: string;
     topic: string;
     topic_var: string;
     questionnaireId: string;
@@ -106,7 +108,8 @@ export class VariableQuestionComponent {
     field_type: this._question.field_type ?? '',
     variable: {
       type: this._question.variable?.type ?? '',
-      reserved_var: this._question.variable?.reserved_var ?? '',
+      reserved_var: normalizeReservedVar(this._question.variable?.reserved_var),
+      attribute_key: this._question.variable?.attribute_key ?? '',
       topic: this._question.variable?.topic ?? '',
       topic_var: this._question.variable?.topic_var ?? '',
       questionnaireId: this._question.variable?.questionnaireId ?? '',
@@ -129,6 +132,10 @@ export class VariableQuestionComponent {
     const variable = schema.variable;
     requiredField(variable.type);
     requiredField(variable.reserved_var, {when: ({valueOf}) => valueOf(variable.type) === 'reserved_variables'});
+    requiredField(variable.attribute_key, {
+      when: ({valueOf}) =>
+        valueOf(variable.type) === 'reserved_variables' && valueOf(variable.reserved_var) === ATTRIBUTE_RESERVED_VAR,
+    });
     requiredField(variable.topic, {when: ({valueOf}) => valueOf(variable.type) === 'topic'});
     requiredField(variable.topic_var, {when: ({valueOf}) => valueOf(variable.type) === 'topic'});
     requiredField(variable.questionnaireId, {when: ({valueOf}) => valueOf(variable.type) === 'questionnaire'});
@@ -206,10 +213,13 @@ export class VariableQuestionComponent {
     {value: 'questionnaire', label: 'Questionnaire'},
   ];
 
-  protected RESERVED_VARIABLES = [
-    {value: "enrolmentDate", label: "Enrolment Date"},
-    {value: "subjectId", label: "Subject ID"},
-  ];
+  protected readonly RESERVED_VARIABLES = RESERVED_VARIABLES;
+
+  /** Whether the selected reserved variable reads a subject attribute, which needs its key. */
+  protected isAttributeVar = computed(() => {
+    const {type, reserved_var} = this.model().variable;
+    return type === 'reserved_variables' && reserved_var === ATTRIBUTE_RESERVED_VAR;
+  });
 
   protected METHODS = VARIABLE_METHODS;
 
@@ -260,9 +270,11 @@ export class VariableQuestionComponent {
 
   toAppQuestion(model: QuestionnaireVariableQuestionForm): AppQuestion {
     const entity = this._question;
-    const variable = this.windowMode() === 'absolute'
+    const window = this.windowMode() === 'absolute'
       ? {...model.variable, start: toInstant(model.variable.start), end: toInstant(model.variable.end)}
       : model.variable;
+    // attribute_key only belongs to the "attribute" reserved variable; don't save a stale one.
+    const variable = {...window, attribute_key: this.isAttributeVar() ? model.variable.attribute_key.trim() : undefined};
     return this.normalizeQuestion({
       ...entity,
       ...model,

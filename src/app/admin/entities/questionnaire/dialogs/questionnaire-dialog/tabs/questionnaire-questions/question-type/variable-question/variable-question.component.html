@@ -79,6 +79,12 @@
           </mat-error>
         </mat-form-field>
       </div>
+
+      @if (isAttributeVar()) {
+        <app-input-form-field [field]="form.variable.attribute_key"
+                              [label]="`${_i18nQuestion}.variableAttributeKey`"
+                              [required]="true"/>
+      }
     }
 
     @if (form.variable.type().value() === 'questionnaire') {
