@@ -184,7 +184,8 @@
         "passwordMismatch": "Passwords do not match",
         "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters",
         "endAfterStart": "La fin doit être après le début",
-        "wholeNumber": "Doit être un nombre entier"
+        "wholeNumber": "Doit être un nombre entier",
+        "numericQuestion": "Choisissez une question à réponses numériques pour cette méthode"
       }
     },
     "appConfig": {
@@ -1061,7 +1062,8 @@
           "notAvailable": "N/A",
           "variableWindow": "Fenêtre temporelle",
           "variableWindowRelative": "Relatif au moment de la réponse",
-          "variableWindowAbsoluteHint": "Utiliser uniquement les données entre ces moments. Laissez un champ vide pour aucune limite.",
+          "variableWindowAbsoluteHint": "Utiliser uniquement les données entre ces moments. Laissez un champ vide pour aucune limite. Les heures sont dans votre fuseau horaire local et enregistrées en UTC.",
+          "variableNumericOnlyHint": "Questions numériques uniquement : cette méthode ignore les réponses textuelles.",
           "variableWindowRelativeHint": "Utiliser uniquement les données de cette période avant la réponse au questionnaire. Laissez un champ vide pour aucune limite ; utilisez 0 pour « maintenant ».",
           "variableWindowStart": "Début",
           "variableWindowEnd": "Fin",

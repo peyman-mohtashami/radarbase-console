@@ -54,3 +54,22 @@ export function relativeBoundMs({amount, unit}: RelativeBound): number | null {
   if (!/^\d+$/.test(amount)) return null;
   return Number(amount) * UNIT_MS[unit];
 }
+
+/**
+ * Absolute bounds are saved as UTC instants (e.g. "2026-12-01T07:00:00.000Z"), which the data dashboard
+ * backend accepts as `since`/`until`. The date-time input works in the editor's local time.
+ */
+export function toInstant(localDateTime: string): string {
+  if (!localDateTime) return '';
+  const date = new Date(localDateTime);
+  return isNaN(date.getTime()) ? localDateTime : date.toISOString();
+}
+
+/** Formats a saved bound for a datetime-local input. Values without a zone (older questionnaires) are kept as is. */
+export function toLocalDateTime(value: string): string {
+  if (!value || !/(Z|[+-]\d{2}:?\d{2})$/.test(value)) return value;
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return value;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

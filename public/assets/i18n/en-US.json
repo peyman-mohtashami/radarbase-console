@@ -184,7 +184,8 @@
         "passwordMismatch": "Passwords do not match",
         "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters",
         "endAfterStart": "End must be after start",
-        "wholeNumber": "Must be a whole number"
+        "wholeNumber": "Must be a whole number",
+        "numericQuestion": "Choose a question with numeric answers for this method"
       }
     },
     "appConfig": {
@@ -1061,7 +1062,8 @@
           "notAvailable": "N/A",
           "variableWindow": "Time window",
           "variableWindowRelative": "Relative to answer time",
-          "variableWindowAbsoluteHint": "Only use data between these moments. Leave a field empty for no limit.",
+          "variableWindowAbsoluteHint": "Only use data between these moments. Leave a field empty for no limit. Times are in your local time zone and saved as UTC.",
+          "variableNumericOnlyHint": "Only numeric questions: this method skips text answers.",
           "variableWindowRelativeHint": "Only use data from this period before the questionnaire is answered. Leave a field empty for no limit; use 0 for \"now\".",
           "variableWindowStart": "Start",
           "variableWindowEnd": "End",

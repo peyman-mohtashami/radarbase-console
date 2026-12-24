@@ -18,7 +18,7 @@ import {QuestionnaireStore} from '../../../../../../services/questionnaire.store
 import {MatTooltip} from '@angular/material/tooltip';
 import {QuestionsStore} from '../../services/questions.store';
 import {PreviewStore} from '../../../questionnaire-preview/services/preview.store';
-import {QUESTION_TYPES, QUESTION_TYPES_OPTIONS} from '../../../../services/utils';
+import {QUESTION_TYPES_OPTIONS} from '../../../../services/utils';
 import {injectTopicOptions} from '../../../../../../services/topic.service';
 import {
   fromDuration,
@@ -28,7 +28,10 @@ import {
   relativeBoundMs,
   TimeWindowMode,
   toDuration,
+  toInstant,
+  toLocalDateTime,
 } from './time-window';
+import {hasAnswer, isNumericMethod, isNumericQuestion, normalizeMethod, VARIABLE_METHODS} from './variable-method';
 import {
   SelectFormFieldComponent
 } from '../../../../../../../../../shared/components/app-form-fields/select-form-field/select-form-field.component';
@@ -108,9 +111,9 @@ export class VariableQuestionComponent {
       topic_var: this._question.variable?.topic_var ?? '',
       questionnaireId: this._question.variable?.questionnaireId ?? '',
       questionnaire_question: this._question.variable?.questionnaire_question ?? '',
-      start: this._question.variable?.start ?? '',
-      end: this._question.variable?.end ?? '',
-      method: this._question.variable?.method ?? ''
+      start: toLocalDateTime(this._question.variable?.start ?? ''),
+      end: toLocalDateTime(this._question.variable?.end ?? ''),
+      method: normalizeMethod(this._question.variable?.method)
     },
     isActive: this._question.isActive ?? false,
   });
@@ -122,6 +125,22 @@ export class VariableQuestionComponent {
 
     requiredField(schema.field_type);
     disabled(schema.field_type);
+
+    const variable = schema.variable;
+    requiredField(variable.type);
+    requiredField(variable.reserved_var, {when: ({valueOf}) => valueOf(variable.type) === 'reserved_variables'});
+    requiredField(variable.topic, {when: ({valueOf}) => valueOf(variable.type) === 'topic'});
+    requiredField(variable.topic_var, {when: ({valueOf}) => valueOf(variable.type) === 'topic'});
+    requiredField(variable.questionnaireId, {when: ({valueOf}) => valueOf(variable.type) === 'questionnaire'});
+    requiredField(variable.questionnaire_question, {when: ({valueOf}) => valueOf(variable.type) === 'questionnaire'});
+    requiredField(variable.method, {when: ({valueOf}) => ['topic', 'questionnaire'].includes(valueOf(variable.type))});
+
+    // min/max/avg/sum skip text answers on the backend, so they need a numeric question.
+    validate(variable.questionnaire_question, ({value, valueOf}) => {
+      if (valueOf(variable.type) !== 'questionnaire' || !isNumericMethod(valueOf(variable.method))) return null;
+      const question = this.questionnaireQuestions()?.find(q => q.field_name === value());
+      return !question || isNumericQuestion(question) ? null : NUMERIC_QUESTION_ERROR;
+    });
 
     validate(schema.variable.end, ({value, valueOf}) => {
       const start = valueOf(schema.variable.start);
@@ -170,6 +189,17 @@ export class VariableQuestionComponent {
     return this.store.allItems().find(quest => (quest.name === this.form.variable.questionnaireId()?.value()))?.questions;
   });
 
+  /** Questions that can feed the selected method; the current selection stays listed so its error is visible. */
+  protected questionOptions = computed(() => {
+    const numericOnly = isNumericMethod(this.model().variable.method);
+    const selected = this.model().variable.questionnaire_question;
+    return (this.questionnaireQuestions() ?? []).filter(q =>
+      q.field_name === selected || (hasAnswer(q) && (!numericOnly || isNumericQuestion(q)))
+    );
+  });
+
+  protected numericOnly = computed(() => isNumericMethod(this.model().variable.method));
+
   protected VARIABLE_TYPES = [
     {value: 'reserved_variables', label: 'Reserved Variables'},
     {value: 'topic', label: 'Topic'},
@@ -181,14 +211,7 @@ export class VariableQuestionComponent {
     {value: "subjectId", label: "Subject ID"},
   ];
 
-  protected METHODS = [
-    {value: 'average', label: 'Average'},
-    {value: 'sum', label: 'Sum'},
-    {value: 'min', label: 'Minimum'},
-    {value: 'max', label: 'Maximum'},
-    {value: 'first', label: 'First'},
-    {value: 'last', label: 'Last'}
-  ];
+  protected METHODS = VARIABLE_METHODS;
 
   protected topicOptions = injectTopicOptions(
     () => this.model().variable.topic,
@@ -237,9 +260,13 @@ export class VariableQuestionComponent {
 
   toAppQuestion(model: QuestionnaireVariableQuestionForm): AppQuestion {
     const entity = this._question;
+    const variable = this.windowMode() === 'absolute'
+      ? {...model.variable, start: toInstant(model.variable.start), end: toInstant(model.variable.end)}
+      : model.variable;
     return this.normalizeQuestion({
       ...entity,
       ...model,
+      variable,
       isValid: this.isValid()
     });
   }
@@ -261,6 +288,7 @@ export class VariableQuestionComponent {
   }
 }
 
+const NUMERIC_QUESTION_ERROR = {kind: 'numericQuestion', message: 'ADMIN.SHARED.validatorError.numericQuestion'};
 const END_AFTER_START_ERROR = {kind: 'endAfterStart', message: 'ADMIN.SHARED.validatorError.endAfterStart'};
 
 function wholeNumberError(value: string) {

@@ -184,7 +184,8 @@
         "passwordMismatch": "Passwords do not match",
         "passwordStrength": "Password must contain one lowercase, uppercase, digit, special character, and minimum 8 characters",
         "endAfterStart": "Einde moet na start liggen",
-        "wholeNumber": "Moet een geheel getal zijn"
+        "wholeNumber": "Moet een geheel getal zijn",
+        "numericQuestion": "Kies voor deze methode een vraag met numerieke antwoorden"
       }
     },
     "appConfig": {
@@ -1061,7 +1062,8 @@
           "notAvailable": "N/A",
           "variableWindow": "Tijdvenster",
           "variableWindowRelative": "Relatief aan antwoordtijd",
-          "variableWindowAbsoluteHint": "Gebruik alleen data tussen deze momenten. Laat een veld leeg voor geen limiet.",
+          "variableWindowAbsoluteHint": "Gebruik alleen data tussen deze momenten. Laat een veld leeg voor geen limiet. Tijden zijn in je lokale tijdzone en worden als UTC opgeslagen.",
+          "variableNumericOnlyHint": "Alleen numerieke vragen: deze methode slaat tekstantwoorden over.",
           "variableWindowRelativeHint": "Gebruik alleen data uit deze periode vóór het invullen van de vragenlijst. Laat een veld leeg voor geen limiet; gebruik 0 voor \"nu\".",
           "variableWindowStart": "Start",
           "variableWindowEnd": "Einde",

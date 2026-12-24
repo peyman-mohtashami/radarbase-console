@@ -51,7 +51,7 @@
         <mat-error>
           @if (form.variable.type().invalid()) {
             @for (error of form.variable.type().errors(); track error.kind) {
-              {{ error.message }}
+              {{ error.message | translate }}
             }
           }
         </mat-error>
@@ -73,7 +73,7 @@
           <mat-error>
             @if (form.variable.reserved_var().invalid()) {
               @for (error of form.variable.reserved_var().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
@@ -96,7 +96,7 @@
           <mat-error>
             @if (form.variable.questionnaireId().invalid()) {
               @for (error of form.variable.questionnaireId().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
@@ -110,14 +110,17 @@
         </label>
         <mat-form-field class='small-input' appearance="outline" subscriptSizing="fixed">
           <mat-select [formField]='form.variable.questionnaire_question'>
-            @for (item of questionnaireQuestions(); track item.field_name) {
+            @for (item of questionOptions(); track item.field_name) {
               <mat-option [value]="item.field_name">{{ item.field_name }}</mat-option>
             }
           </mat-select>
+          @if (numericOnly() && !form.variable.questionnaire_question().invalid()) {
+            <mat-hint>{{ `${_i18nQuestion}.variableNumericOnlyHint` | translate }}</mat-hint>
+          }
           <mat-error>
             @if (form.variable.questionnaire_question().invalid()) {
               @for (error of form.variable.questionnaire_question().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
@@ -147,7 +150,7 @@
           <mat-error>
             @if (form.variable.topic().invalid()) {
               @for (error of form.variable.topic().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
@@ -175,7 +178,7 @@
           <mat-error>
             @if (form.variable.topic_var().invalid()) {
               @for (error of form.variable.topic_var().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
@@ -198,7 +201,7 @@
           <mat-error>
             @if (form.variable.method().invalid()) {
               @for (error of form.variable.method().errors(); track error.kind) {
-                {{ error.message }}
+                {{ error.message | translate }}
               }
             }
           </mat-error>
